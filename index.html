@@ -28,15 +28,15 @@
   button:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px 0 #2a1a73}
   button:disabled{cursor:default}
   .ana{width:100%;margin-top:16px;color:#2b1500;background:linear-gradient(#ffe066,#ffb703);box-shadow:0 5px 0 #c27c00,0 8px 16px #0005}
-  #konular{display:grid;gap:4px}
-  #konular .ana{display:flex;align-items:center;gap:16px;text-align:left;font:800 23px "Baloo 2",system-ui,sans-serif;padding:16px 22px;color:#fff;background:linear-gradient(135deg,#ff8a3d,#f2542d);box-shadow:0 6px 0 #a8321a,0 10px 18px #0005}
-  #konular .ana:nth-child(2){background:linear-gradient(135deg,#27c2a0,#128c8c);box-shadow:0 6px 0 #0a5c5e,0 10px 18px #0005}
-  #konular .ana:nth-child(3){background:linear-gradient(135deg,#4aa8ff,#3566e8);box-shadow:0 6px 0 #21429f,0 10px 18px #0005}
-  #konular .ana{padding:10px 22px 10px 12px}
-  #konular .ana img{width:58px;height:58px;object-fit:contain;filter:drop-shadow(0 4px 6px #0005)}
+  #konular{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;padding-bottom:24px}
+  #konular h2{grid-column:1/-1;font:800 20px "Baloo 2",system-ui,sans-serif;text-align:left;margin:12px 4px -4px;color:#ffe066}
+  #konular .kart{margin:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 8px 10px;color:#fff;background:linear-gradient(145deg,var(--a),var(--k));box-shadow:0 6px 0 var(--g),0 10px 18px #0005;min-width:0}
+  #konular .kart img,#konular .kart .emoji{width:58px;height:58px;object-fit:contain;filter:drop-shadow(0 4px 6px #0005)}
+  #konular .kart .emoji{font-size:44px;line-height:58px}
+  #konular .kart b{font:800 19px/1.15 "Baloo 2",system-ui,sans-serif;text-shadow:0 2px 0 #0003}
+  #konular .kart small{font-size:12px;opacity:.85}
   #maskot{display:block;height:150px;width:auto;margin:4px auto -6px;animation:zipla .6s ease-out}
   @keyframes zipla{from{transform:scale(.4) translateY(40px);opacity:0}}
-  #konular .ana::after{content:"›";margin-left:auto;font-size:30px}
 
   #cark{position:relative;width:min(92vw,43vh,390px);aspect-ratio:1;margin:4px auto;container-type:inline-size}
   .harf{position:absolute;width:9.2%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 28%,#8f78f5,#3c2696 75%);box-shadow:0 3px 6px #0007;display:grid;place-items:center;font-weight:800;font-size:4.8cqw;transform:translate(-50%,-50%);transition:transform .2s}
@@ -87,102 +87,35 @@
   </section>
 </main>
 <script>
+// soru dosyaları KONU("Ad", `harf|soru|doğru|yanlış1|yanlış2|yanlış3` satırları) çağırır
+const KONULAR = {};
+function KONU(ad, metin) {
+  const liste = KONULAR[ad] || (KONULAR[ad] = []);
+  for (const satir of metin.trim().split("\n")) {
+    const [h, soru, dogru, ...yanlis] = satir.split("|").map(s => s.trim());
+    liste.push([h, soru, dogru, yanlis]);
+  }
+}
+</script>
+<script src="sorular/tarih.js"></script>
+<script src="sorular/cografya.js"></script>
+<script src="sorular/bilim.js"></script>
+<script src="sorular/edebiyat.js"></script>
+<script src="sorular/kimya.js"></script>
+<script src="sorular/sinema.js"></script>
+<script src="sorular/muzik.js"></script>
+<script src="sorular/genel-kultur.js"></script>
+<script src="sorular/biyoloji.js"></script>
+<script src="sorular/spor.js"></script>
+<script src="sorular/besiktas.js"></script>
+<script src="sorular/fenerbahce.js"></script>
+<script src="sorular/galatasaray.js"></script>
+<script src="sorular/trabzonspor.js"></script>
+<script>
 const OYUN_ADI = "Harf Harf"; // geçici ad, yalnız buradan değiştir
 const SURE = 180;
 
-// [harf, soru, doğru cevap, yanlış şıklar]
-const KONULAR = {
- Tarih: [
- ["A","Roma'nın ilk imparatoru?","Augustus",["Attila","Aurelius","Antonius"]],
- ["B","1789'da basılan Paris hapishanesi?","Bastille",["Bastion","Bourbon","Belvedere"]],
- ["C","Moğol İmparatorluğu'nun kurucusu?","Cengiz Han",["Cem Sultan","Celaleddin Harzemşah","Cihan Şah"]],
- ["Ç","Akınlara karşı yapılan dev duvar?","Çin Seddi",["Çimpe Kalesi","Çatalhöyük","Çanakkale Kalesi"]],
- ["D","\"Türlerin Kökeni\"nin yazarı?","Darwin",["Descartes","Diderot","Dalton"]],
- ["E","1889'da Paris'te dikilen kule?","Eyfel Kulesi",["Elizabeth Kulesi","Eski Saat Kulesi","Eşek Kulesi"]],
- ["F","İstanbul'u fetheden padişah?","Fatih Sultan Mehmet",["Fetret Dönemi Mehmet","Fazıl Ahmet Paşa","Ferhat Paşa"]],
- ["G","Jüpiter'in uydularını ilk gözleyen?","Galileo",["Gutenberg","Gauss","Giordano Bruno"]],
- ["H","Başkenti Hattuşa olan uygarlık?","Hititler",["Hurriler","Hunlar","Hazarlar"]],
- ["I","Yerçekimi yasasını ortaya koyan İngiliz bilgin?","Isaac Newton",["Isaac Asimov","Ian Fleming","Immanuel Kant"]],
- ["İ","Çin'den Avrupa'ya ticaret yolu?","İpek Yolu",["İnci Yolu","İzci Yolu","İmparator Yolu"]],
- ["J","\"Geldim, gördüm, yendim\" kime atfedilir?","Julius Caesar",["Justinianus","Julianus","Jan Dark"]],
- ["K","Eski Mısır'ın ünlü son kraliçesi?","Kleopatra",["Kraliçe Victoria","Katerina","Kösem Sultan"]],
- ["L","Mona Lisa'nın ressamı?","Leonardo da Vinci",["Lucas Cranach","Lorenzo Ghiberti","Luca Signorelli"]],
- ["M","Sistina Şapeli'nin tavanını boyayan?","Michelangelo",["Monet","Matisse","Masaccio"]],
- ["N","Waterloo'da yenilen imparator?","Napolyon",["Neron","Nikola","Nerva"]],
- ["O","Antik Yunan'ın ünlü spor oyunları?","Olimpiyat Oyunları",["Olimpos Şenlikleri","Orfeus Oyunları","Odeon Yarışları"]],
- ["Ö","Fransa'nın ABD'ye hediye heykeli?","Özgürlük Heykeli",["Öncü Heykeli","Özveri Heykeli","Ödül Heykeli"]],
- ["P","Gize'deki dev anıt mezarlar?","Piramitler",["Panteonlar","Partenonlar","Pagodalar"]],
- ["R","Kolezyum hangi şehirde?","Roma",["Ravenna","Rimini","Rodos"]],
- ["S","Çivi yazısını geliştiren uygarlık?","Sümerler",["Selçuklular","Sasaniler","Spartalılar"]],
- ["Ş","Tac Mahal'i yaptıran hükümdar?","Şah Cihan",["Şah İsmail","Şah Abbas","Şah Tahmasb"]],
- ["T","Troya'ya sokulan tahta hayvan?","Truva Atı",["Truva Öküzü","Tahta Aslan","Turan Boğası"]],
- ["U","744'te kurulan Türk kağanlığı?","Uygurlar",["Uzlar","Urartular","Ubıhlar"]],
- ["Ü","Dias'ın 1488'de keşfettiği burun?","Ümit Burnu",["Üçler Burnu","Üçgen Burnu","Ülker Burnu"]],
- ["V","Uzun gemili Kuzeyli denizciler?","Vikingler",["Vandallar","Vizigotlar","Venedikliler"]],
- ["Y","1337'de başlayan İngiliz-Fransız savaşı?","Yüz Yıl Savaşları",["Yedi Yıl Savaşları","Yirmi Yıl Savaşları","Yıldırım Savaşları"]],
- ["Z","Yunan tanrılarının kralı?","Zeus",["Zefiros","Zerdüşt","Zagreus"]]
- ],
- Coğrafya: [
-  ["A","Kutuplardaki, buzullarla kaplı kıta?","Antarktika",["Avustralya","Asya","Afrika"]],
-  ["B","Güney Amerika'nın en geniş ülkesi?","Brezilya",["Bolivya","Belçika","Bulgaristan"]],
-  ["C","Afrika'nın yüzölçümü en büyük ülkesi?","Cezayir",["Cibuti","Cebelitarık","Cava"]],
-  ["Ç","Başkenti Prag olan ülke?","Çekya",["Çin","Çad","Çeçenistan"]],
-  ["D","Diyarbakır'dan geçen nehir?","Dicle",["Dinyeper","Don","Drina"]],
-  ["E","Dünyanın en yüksek dağı?","Everest",["Erciyes","Elbruz","Etna"]],
-  ["F","Başkenti Rabat olan Kuzey Afrika ülkesi?","Fas",["Filistin","Fildişi Sahili","Fiji"]],
-  ["G","Başkenti Seul olan ülke?","Güney Kore",["Gana","Gürcistan","Güney Afrika"]],
-  ["H","Başkenti Yeni Delhi olan ülke?","Hindistan",["Hollanda","Honduras","Hırvatistan"]],
-  ["I","Gülüyle ünlü, Göller Yöresi'ndeki ilimiz?","Isparta",["Iğdır","Ilgaz","Ilgın"]],
-  ["İ","Haritada çizmeye benzeyen ülke?","İtalya",["İspanya","İrlanda","İsveç"]],
-  ["J","Başkenti Tokyo olan ülke?","Japonya",["Jamaika","Jersey","Jibuti"]],
-  ["K","Bayrağında akçaağaç yaprağı olan ülke?","Kanada",["Kolombiya","Küba","Kenya"]],
-  ["L","Big Ben hangi şehirde?","Londra",["Lizbon","Lyon","Liverpool"]],
-  ["M","İspanya'nın başkenti?","Madrid",["Milano","Marsilya","Münih"]],
-  ["N","Mısır'dan geçip Akdeniz'e dökülen nehir?","Nil",["Nijer","Neretva","Narmada"]],
-  ["O","Norveç'in başkenti?","Oslo",["Ottawa","Odessa","Osaka"]],
-  ["Ö","Başkenti Taşkent olan ülke?","Özbekistan",["Ötüken","Öskemen","Ödemiş"]],
-  ["P","Dünyanın en büyük okyanusu?","Pasifik",["Pamir","Patagonya","Panama"]],
-  ["R","Yüzölçümü en büyük ülke?","Rusya",["Romanya","Ruanda","Reunion"]],
-  ["S","Afrika'daki dev sıcak çöl?","Sahra",["Sina","Sonora","Simpson"]],
-  ["Ş","Suriye'nin başkenti?","Şam",["Şiraz","Şanghay","Şumnu"]],
-  ["T","Viyana ve Budapeşte'den geçen nehir?","Tuna",["Thames","Tiber","Tajo"]],
-  ["U","Bursa'daki kış turizmi dağı?","Uludağ",["Ulus Dağı","Uşak Dağı","Uzun Dağ"]],
-  ["Ü","Başkenti Amman olan ülke?","Ürdün",["Ünye","Üsküp","Ürgüp"]],
-  ["V","Türkiye'nin en büyük gölü?","Van Gölü",["Victoria Gölü","Vänern Gölü","Volta Gölü"]],
-  ["Y","Başkenti Atina olan ülke?","Yunanistan",["Yemen","Yugoslavya","Yeni Zelanda"]],
-  ["Z","Taş kömürüyle bilinen Karadeniz ilimiz?","Zonguldak",["Zile","Zara","Zigana"]]
- ],
- Bilim: [
-  ["A","Elementin kimliğini taşıyan en küçük birim?","Atom",["Amip","Asit","Alyuvar"]],
-  ["B","Sinir sisteminin merkezi, kafatasındaki organ?","Beyin",["Böbrek","Bağırsak","Beyincik"]],
-  ["C","Eskiden termometrelerde kullanılan sıvı metal?","Cıva",["Cam","Cevher","Cüruf"]],
-  ["Ç","Atomun merkezindeki yoğun bölüm?","Çekirdek",["Çeper","Çember","Çökelti"]],
-  ["D","Güneş'e en yakın üçüncü gezegen?","Dünya",["Deimos","Dione","Draco"]],
-  ["E","Ampulü yakan enerji türü?","Elektrik",["Esneklik","Elektron","Erime"]],
-  ["F","Bitkilerin ışıkla besin üretme süreci?","Fotosentez",["Fermantasyon","Filtrasyon","Füzyon"]],
-  ["G","Sistemimizin merkezindeki yıldız?","Güneş",["Galaksi","Gezegen","Göktaşı"]],
-  ["H","Evrende en bol bulunan element?","Hidrojen",["Helyum","Hava","Hafniyum"]],
-  ["I","Saniyede yaklaşık 300 bin km yol alan şey?","Işık",["Isı","Işın kılıcı","Irmak"]],
-  ["İ","Kan şekerini düşüren pankreas hormonu?","İnsülin",["İyot","İnterferon","İyon"]],
-  ["J","Güneş Sistemi'nin en büyük gezegeni?","Jüpiter",["Juno","Japetus","Jeoit"]],
-  ["K","Kanı vücuda pompalayan organ?","Kalp",["Karaciğer","Kas","Kulak"]],
-  ["L","Tek renkli, dar ve güçlü ışın üreten aygıt?","Lazer",["Lamba","Lens","Lambader"]],
-  ["M","Kızıl Gezegen olarak bilinen gezegen?","Mars",["Merkür","Meteor","Mimas"]],
-  ["N","Atomda elektrik yükü olmayan parçacık?","Nötron",["Nötrofil","Nöron","Nükleer"]],
-  ["O","Havanın yaklaşık beşte birini oluşturan gaz?","Oksijen",["Ozon","Osmiyum","Oktan"]],
-  ["Ö","Sekiz bacaklı, ağ örerek avlanan canlı?","Örümcek",["Ördek","Öküz","Örümcek maymunu"]],
-  ["P","Fleming'in bulduğu ilk antibiyotik?","Penisilin",["Parasetamol","Pastörizasyon","Protein"]],
-  ["R","X ışınlarını bulan bilim insanı?","Röntgen",["Rutherford","Richter","Ramsay"]],
-  ["S","Güneş'ten altıncı, halkalarıyla ünlü gezegen?","Satürn",["Sirius","Seres","Selene"]],
-  ["Ş","Bulutlardaki elektrik boşalmasının parlak ışığı?","Şimşek",["Şafak","Şelale","Şerare"]],
-  ["T","Sıcaklığı ölçen alet?","Termometre",["Terazi","Teleskop","Takometre"]],
-  ["U","Yan yatmış hâlde dönen buz devi gezegen?","Uranüs",["Uranyum","Ufuk","Uydu"]],
-  ["Ü","Canlıların yeni bireyler oluşturmasına ne denir?","Üreme",["Üre","Üretim","Üflenme"]],
-  ["V","C ve D gibi harflerle anılan besin öğesi?","Vitamin",["Virüs","Vakum","Volkan"]],
-  ["Y","Zekâsıyla bilinen, memeli deniz canlısı?","Yunus",["Yılan balığı","Yengeç","Yosun"]],
-  ["Z","En uzun boylu kara hayvanı?","Zürafa",["Zebra","Zebu","Zargana"]]
- ]
-};
+const ALFABE = [..."ABCÇDEFGHIİJKLMNOÖPRSŞTUÜVYZ"];
 let SORULAR, konu;
 
 const $ = id => document.getElementById(id);
@@ -190,7 +123,44 @@ let durum, sira, kalan, kilit, saat, harfler;
 
 document.title = OYUN_ADI;
 document.querySelector(".ad img").alt = OYUN_ADI; // logo resmi: ad değişirse img/logo.webp de değişmeli
-const KONU_RESMI = { Tarih: "img/konu-tarih.webp", "Coğrafya": "img/konu-cografya.webp", Bilim: "img/konu-bilim.webp" };
+// konu kartları: resim (yoksa emoji) ve renkler [açık, koyu, gölge]
+const KONU_BILGI = {
+  "Tarih":        { resim: "img/konu-tarih.webp",    renk: ["#ff8a3d", "#f2542d", "#a8321a"] },
+  "Coğrafya":     { resim: "img/konu-cografya.webp", renk: ["#27c2a0", "#128c8c", "#0a5c5e"] },
+  "Bilim":        { resim: "img/konu-bilim.webp",    renk: ["#4aa8ff", "#3566e8", "#21429f"] },
+  "Edebiyat":     { emoji: "📚", renk: ["#c56cf0", "#8e44ad", "#5b2470"] },
+  "Kimya":        { emoji: "⚗️", renk: ["#51cf66", "#2b8a3e", "#1a5c28"] },
+  "Sinema":       { emoji: "🎬", renk: ["#ff6b81", "#e84160", "#99223a"] },
+  "Müzik":        { emoji: "🎵", renk: ["#ffa94d", "#f76707", "#a34404"] },
+  "Genel Kültür": { emoji: "💡", renk: ["#fcc419", "#e67700", "#9c5100"] },
+  "Biyoloji":     { emoji: "🧬", renk: ["#38d9a9", "#0ca678", "#087f5b"] },
+  "Spor":         { emoji: "🏅", renk: ["#74c0fc", "#1c7ed6", "#1458a0"] },
+  "Beşiktaş":     { emoji: "🦅", renk: ["#5c636a", "#212529", "#000000"], grup: "Takımlar" },
+  "Fenerbahçe":   { emoji: "🐤", renk: ["#fcc419", "#1e3a8a", "#0f1f4d"], grup: "Takımlar" },
+  "Galatasaray":  { emoji: "🦁", renk: ["#f59f00", "#c92a2a", "#7a1414"], grup: "Takımlar" },
+  "Trabzonspor":  { emoji: "🌊", renk: ["#a61e4d", "#1971c2", "#0b3d6e"], grup: "Takımlar" }
+};
+
+// soru havuzu: her harf için o konudaki sorulardan rastgele biri; yakın zamanda sorulanlar tekrar gelmesin
+const SON_KEY = "harfharf-sorulan";
+let sorulan = {};
+try { sorulan = JSON.parse(localStorage.getItem(SON_KEY) || "{}"); } catch (e) {}
+function soruSec(ad) {
+  const havuz = KONULAR[ad];
+  const eski = new Set(sorulan[ad] || []);
+  const secilen = ALFABE.map(h => {
+    const adaylar = havuz.map((s, i) => i).filter(i => havuz[i][0] === h);
+    if (!adaylar.length) return null;
+    let taze = adaylar.filter(i => !eski.has(i));
+    if (!taze.length) { adaylar.forEach(i => eski.delete(i)); taze = adaylar; }
+    const i = taze[Math.floor(Math.random() * taze.length)];
+    eski.add(i);
+    return havuz[i];
+  }).filter(Boolean);
+  sorulan[ad] = [...eski];
+  try { localStorage.setItem(SON_KEY, JSON.stringify(sorulan)); } catch (e) {}
+  return secilen;
+}
 // sonuç ekranı resimleri önceden yüklensin
 ["img/maskot-mutlu.webp", "img/maskot-uzgun.webp"].forEach(src => { new Image().src = src; });
 
@@ -200,6 +170,7 @@ const say = d => durum.filter(x => x===d).length;
 
 function basla(){
   clearInterval(saat);
+  SORULAR = soruSec(konu);
   durum = SORULAR.map(() => ""); sira = 0; kalan = SURE; kilit = false;
   document.querySelectorAll(".harf").forEach(e => e.remove());
   harfler = SORULAR.map(([h], i) => {
@@ -287,13 +258,26 @@ $("paylas").onclick = async () => {
   catch (e) { $("paylas").textContent = "Paylaşılamadı"; }
 };
 
-$("konular").replaceChildren(...Object.keys(KONULAR).map(ad => {
+let sonGrup;
+$("konular").replaceChildren(...Object.keys(KONULAR).flatMap(ad => {
+  const bilgi = KONU_BILGI[ad] || { emoji: "❓", renk: ["#7950f2", "#5f3dc4", "#3b2486"] };
+  const parcalar = [];
+  if ((bilgi.grup || "") !== (sonGrup ?? "")) {
+    sonGrup = bilgi.grup || "";
+    parcalar.push(Object.assign(document.createElement("h2"), { textContent: sonGrup }));
+  }
   const b = document.createElement("button");
-  b.className = "ana";
-  if (KONU_RESMI[ad]) b.append(Object.assign(document.createElement("img"), { src: KONU_RESMI[ad], alt: "" }));
-  b.append(ad);
-  b.onclick = () => { konu = ad; SORULAR = KONULAR[ad]; basla(); };
-  return b;
+  b.className = "ana kart";
+  const [a, k, g] = bilgi.renk;
+  b.style.cssText = `--a:${a};--k:${k};--g:${g}`;
+  b.append(bilgi.resim
+    ? Object.assign(document.createElement("img"), { src: bilgi.resim, alt: "" })
+    : Object.assign(document.createElement("span"), { className: "emoji", textContent: bilgi.emoji }));
+  b.append(Object.assign(document.createElement("b"), { textContent: ad }));
+  b.append(Object.assign(document.createElement("small"), { textContent: `${KONULAR[ad].length} soru` }));
+  b.onclick = () => { konu = ad; basla(); };
+  parcalar.push(b);
+  return parcalar;
 }));
 $("degistir").onclick = () => ekran("giris");
 // kendi sitesinde ana ekrana eklenebilsin; izin olmayan yerde (önizleme, claude.ai) sessizce geçer
