@@ -45,7 +45,6 @@ O|Yılmaz Erdoğan'ın 2005 dolandırıcılık komedisi?|Organize İşler|Oflu H
 O|"Tokyo Hikâyesi"nin Japon yönetmeni?|Ozu|Oshima|Ozon|Olmi
 O|Nolan'ın atom bombası filmi?|Oppenheimer|Odysseus|Othello|Olympus
 Ö|"Hamam" filminin yönetmeni Ferzan ...?|Özpetek|Özkul|Özgentürk|Öngören
-Ö|Mahmut Hoca'yı oynayan Münir'in soyadı?|Özkul|Özpetek|Özdemir|Öztürk
 Ö|"G.O.R.A." filminin yönetmeni?|Ömer Faruk Sorak|Ömer Kavur|Ömer Uğur|Özcan Deniz
 P|Jack Sparrow'lu seri "... of the Caribbean"?|Pirates|Princes|Pilots|Pioneers
 P|"Baba"da Michael Corleone'yi oynayan?|Pacino|Perkins|Peck|Pitt
@@ -62,10 +61,9 @@ T|Hababam Sınıfı'nda Damat Ferit'i oynayan?|Tarık Akan|Tuncel Kurtiz|Talat B
 T|1997'nin batan gemi filmi?|Titanik|Truva|Terminatör|Tenet
 T|"Forrest Gump"ın başrol oyuncusu?|Tom Hanks|Tom Cruise|Tim Robbins|Tommy Lee Jones
 U|"Eşkıya"da Cumali'yi oynayan?|Uğur Yücel|Uğur Polat|Umut Karadağ|Uğur Dündar
-U|"Kill Bill"in sarı tulumlu kahramanı?|Uma Thurman|Ursula Andress|Uma Paxton|Una Merkel
+U|"Kill Bill"in sarı tulumlu kahramanı?|Uma Thurman|Ursula Andress|Uzo Aduba|Una Merkel
 U|Pixar'ın balonlu ev filminin özgün adı?|Up|Us|Ugly|Unforgiven
 Ü|Kemal Sunal'ın 1981 dolandırıcılık komedisi?|Üç Kâğıtçı|Üç Arkadaş|Üç Harfliler|Ümit Kapısı
-V|"Ben senin babanım" diyen Darth ...?|Vader|Valter|Vandal|Venom
 V|Altın Aslan ödülünün verildiği şehir?|Venedik|Viyana|Valensiya|Varşova
 V|Türkan Şoray ile İzzet Günay'ın 1968 klasiği?|Vesikalı Yarim|Vurun Kahpeye|Vay Arkadaş|Vatan ve Namus
 Y|"Yol"un senaryosunu yazan usta?|Yılmaz Güney|Yavuz Turgul|Yılmaz Erdoğan|Yaşar Kemal

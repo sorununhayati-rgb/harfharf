@@ -5,11 +5,11 @@ A|Büyük İskender'in hocası olan filozof?|Aristoteles|Arşimet|Aristofanes|An
 B|Doğu Roma İmparatorluğu'nun yaygın adı?|Bizans|Babil|Bulgar Hanlığı|Bağdat Halifeliği
 B|Kanuni'nin 1521'de fethettiği şehir?|Belgrad|Budapeşte|Bükreş|Bosna
 B|1961'de ikiye bölen duvar örülen şehir?|Berlin|Bonn|Bern|Brüksel
-C|Padişahın cuma namazına gidiş töreni?|Cuma Selamlığı|Cülus|Cebeci Alayı|Cenk Alayı
+C|Padişahın haftalık namaz alayına verilen ad?|Cuma Selamlığı|Cülus|Cebeci Alayı|Cenk Alayı
 C|17. yüzyıl Anadolu'sunda çıkan büyük isyanlar?|Celali İsyanları|Cem İsyanları|Cizye İsyanları|Cuma İsyanları
 C|Altın Orda'nın atası sayılan Cengiz'in oğlu?|Cuci|Cebe|Celayir|Cürcan
 Ç|"Geçilmez" denilen 1915 savaşı?|Çanakkale|Çaldıran|Çorlu|Çatalca
-Ç|Cengiz Han'ın Orta Asya'yı alan oğlu?|Çağatay|Çandarlı|Çobanoğlu|Çaka Bey
+Ç|Cengiz'in, payına Orta Asya düşen oğlu?|Çağatay|Çandarlı|Çobanoğlu|Çaka Bey
 Ç|İzmir'de donanma kuran ilk Türk denizci bey?|Çaka Bey|Çandarlı|Çobanoğlu|Çağrı Bey
 D|Danişmendli Beyliği'nin kurucusu?|Danişment Gazi|Dilmaç Bey|Dursun Bey|Davut Bey
 D|"Düşünüyorum, öyleyse varım" diyen düşünür?|Descartes|Diderot|Dumas|Danton
@@ -44,12 +44,12 @@ M|Mustafa Kemal'in askerî idadiyi okuduğu şehir?|Manastır|Malta|Midilli|Mers
 M|Osmanlı'nın 1516'da Memlükleri yendiği savaş?|Mercidabık|Mohaç|Malazgirt|Miryokefalon
 M|1176'da Bizans'ın Selçuklulara yenildiği savaş?|Miryokefalon|Malazgirt|Mercidabık|Mohaç
 N|Babil'in asma bahçeleriyle anılan kralı?|Nebukadnezar|Nabonid|Nemrut|Ninus
-N|II. Dünya Savaşı'nda Almanya'yı yöneten parti?|Nazi Partisi|Nasyonal Birlik|Neo Parti|Nasır Partisi
+N|1944 Müttefik çıkarmasının yapıldığı bölge?|Normandiya|Navarra|Nice|Nantes
 N|1877-78'de Erzurum'da Ruslara direnen kadın?|Nene Hatun|Nezahat Hanım|Nigar Hanım|Nermin Hatun
 O|Osmanlı Devleti'nin kurucusu?|Osman Bey|Orhan Bey|Oğuz Kağan|Oruç Reis
 O|Antik Olimpiyatların yapıldığı kutsal alan?|Olimpia|Olimpos|Ostia|Odessa
-O|Yeniçeri birliklerine verilen genel ad?|Ocak|Oba|Otağ|Oymak
-Ö|Göktürklerin kutsal başkenti?|Ötüken|Özkent|Ördü|Öskemen
+O|Kapıkulu askerlerinin teşkilatına verilen ad?|Ocak|Oba|Otağ|Oymak
+Ö|Göktürklerin kutsal başkenti?|Ötüken|Özkent|Özgen|Öskemen
 Ö|Cengiz Han'dan sonra kağan olan oğlu?|Ögedey|Özbek|Ötemiş|Öljeytü
 Ö|Babür Şah'ın doğduğu Fergana bugün hangi ülkede?|Özbekistan|Ötüken|Özkent|Öskemen
 P|Gazi Osman Paşa'nın 1877'de savunduğu kale?|Plevne|Prizren|Pirot|Preveze
@@ -76,10 +76,10 @@ U|"Kuva-yi Milliye"nin bugünkü Türkçesi?|Ulusal Kuvvetler|Uluslararası Kuvv
 V|1683'te Osmanlı'nın kuşattığı şehir?|Viyana|Varşova|Venedik|Varna
 V|1444'te II. Murat'ın Haçlıları yendiği savaş?|Varna|Viyana|Vardar|Van
 V|Osmanlı'nın Akdeniz'deki deniz ticareti rakibi?|Venedik|Varşova|Valensiya|Vilnius
-Y|Mısır'ı fetheden Osmanlı padişahı?|Yavuz Sultan Selim|Yıldırım Bayezid|Yılmaz Han|Yusuf Paşa
+Y|Mısır'ı fetheden Osmanlı padişahı?|Yavuz Sultan Selim|Yıldırım Bayezid|Yusuf Paşa|Yakub Bey
 Y|Ankara Savaşı'nda yenilen padişahın lakabı?|Yıldırım|Yavuz|Yenilmez|Yüce
 Y|1826'da kaldırılan askerî ocak?|Yeniçeri Ocağı|Yaya Ocağı|Yörük Ocağı|Yüzbaşı Ocağı
 Z|Atatürk'ün annesi?|Zübeyde Hanım|Zeynep Hanım|Zehra Hanım|Zerrin Hanım
 Z|Kanuni'nin Macar kralı yaptığı Yanoş'un soyadı?|Zapolya|Zrinyi|Zagreb|Zenta
-Z|Kanuni'nin son seferinde öldüğü kale kuşatması?|Zigetvar|Zenta|Zadar|Zagreb
+Z|Kanuni'nin kuşatması sırasında öldüğü kale?|Zigetvar|Zenta|Zadar|Zagreb
 `);

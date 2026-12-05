@@ -13,13 +13,13 @@ C|"Üvercinka" şairi?|Cemal Süreya|Cahit Külebi|Cemil Meriç|Cevat Şakir
 D|"Suç ve Ceza"nın yazarı?|Dostoyevski|Dickens|Dumas|Dante
 D|"İlahi Komedya"nın yazarı?|Dante|Dostoyevski|Defoe|Dumas
 D|"Robinson Crusoe"nun yazarı?|Defoe|Dickens|Dante|Dumas
-E|Türklerin demir dağı eritip çıktığı destan?|Ergenekon|Er Töstük|Edige|Elif Destanı
+E|Türklerin demir dağı eritip çıktığı destan?|Ergenekon|Er Töstük|Edige|Er Samır
 E|"Masa da Masaymış Ha" şiirinin şairi?|Edip Cansever|Ece Ayhan|Enis Batur|Erdal Öz
 E|"Aşk" romanının yazarı?|Elif Şafak|Ece Temelkuran|Emine Işınsu|Erendiz Atasü
 F|"Çocuk ve Allah" şiir kitabının şairi?|Fazıl Hüsnü Dağlarca|Faruk Nafiz|Fikret Mualla|Feyzi Halıcı
 F|"Yılanların Öcü"nün yazarı?|Fakir Baykurt|Fazıl Hüsnü|Füruzan|Feridun Andaç
 F|"Parasız Yatılı"nın yazarı?|Füruzan|Fakir Baykurt|Fatma Aliye|Feyza Hepçilingirler
-G|Halk şiirinde sevgiliyi ve doğayı öven tür?|Güzelleme|Gazel|Gurbetname|Goşma
+G|Halk şiirinde sevgiliyi ve doğayı öven tür?|Güzelleme|Gazel|Gurbetname|Gülşenname
 G|"Ölü Canlar"ın Rus yazarı?|Gogol|Gorki|Gonçarov|Grimm
 G|Ünlü Alman masalcı kardeşler?|Grimm|Gogol|Goethe|Gorki
 H|"Sefiller"in yazarı?|Hugo|Hemingway|Hesse|Homeros
@@ -45,7 +45,7 @@ N|"Memleketimden İnsan Manzaraları"nın şairi?|Nazım Hikmet|Necip Fazıl|Ned
 N|"Hayriyye"nin Divan şairi?|Nabi|Nedim|Nefi|Necati
 N|Fıkralarıyla ünlü Akşehirli bilge?|Nasreddin Hoca|Nefi|Nabi|Necati Bey
 O|"Tutunamayanlar"ın yazarı?|Oğuz Atay|Orhan Pamuk|Orhan Kemal|Oktay Rifat
-O|Nobel ödüllü "Benim Adım Kırmızı"nın yazarı?|Orhan Pamuk|Orhan Kemal|Oğuz Atay|Orhan Veli
+O|"Benim Adım Kırmızı"nın Nobelli yazarı?|Orhan Pamuk|Orhan Kemal|Oğuz Atay|Orhan Veli
 O|"Bereketli Topraklar Üzerinde"nin yazarı?|Orhan Kemal|Orhan Pamuk|Oğuz Atay|Oktay Akbal
 Ö|"Rubailer"in İranlı şairi?|Ömer Hayyam|Ömer Seyfettin|Özdemir Asaf|Ömer Bedrettin
 Ö|Hikâyenin öz Türkçe karşılığı?|Öykü|Ölçü|Örnek|Özlem

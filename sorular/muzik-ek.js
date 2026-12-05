@@ -6,10 +6,9 @@ B|"Gülpembe"yi söyleyen efsane sanatçı?|Barış Manço|Bülent Ortaçgil|Bur
 B|Türk halk müziğinin en yaygın telli çalgısı?|Bağlama|Bendir|Balaban|Baraban
 B|Reggae'nin efsane ismi?|Bob Marley|Bob Dylan|Bono|Bruce Springsteen
 C|Hızlı rap'iyle ünlü Türk rapçi?|Ceza|Cem Adrian|Can Bonomo|Cengiz Kurtoğlu
-C|"Hep Yanımda Kal"ın sanatçısı?|Cengiz Kurtoğlu|Cem Karaca|Coşkun Sabah|Can Gox
 C|2012 Eurovision'da Türkiye'yi temsil eden?|Can Bonomo|Cem Adrian|Ceza|Candan Erçetin
 Ç|"Kuğu Gölü"nün Rus bestecisi?|Çaykovski|Çehov|Çelebi|Çopur
-Ç|Osmanlı'nın arpa benzeyen telli çalgısı?|Çeng|Çifte|Çöğür|Çalpara
+Ç|Osmanlı'nın harpı andıran telli çalgısı?|Çeng|Çifte|Çöğür|Çalpara
 D|Zurnanın eşlikçisi büyük vurmalı?|Davul|Def|Darbuka|Dombra
 D|Kazakların iki telli çalgısı?|Dombra|Davul|Def|Duduk
 D|"Senden Daha Güzel"in rock grubu?|Duman|Dedublüman|Deep Purple|Dolu Kadehi Ters Tut
@@ -25,7 +24,6 @@ G|Klarnetin halk müziğindeki adı?|Gırnata|Gong|Gusle|Gayda
 H|"Mesih" oratoryosunun bestecisi?|Händel|Haydn|Holst|Hindemith
 H|2009 Eurovision'da "Düm Tek Tek" ile yarışan?|Hadise|Hande Yener|Harun Kolçak|Hepsi
 H|Doğu'da el ele oynanan halk dansı?|Halay|Horon|Hora|Harmandalı
-İ|"Pencereden Kar Geçiyor"un sanatçısı?|İlhan İrem|İlhan Şeşen|İsmail Türüt|İzel
 İ|Gaydasıyla ünlü ülke?|İskoçya|İrlanda|İzlanda|İsveç
 J|"Baby" şarkısıyla tanınan Kanadalı şarkıcı?|Justin Bieber|Justin Timberlake|Jason Derulo|John Legend
 J|Woodstock'ta marşı gitarla çalan efsane?|Jimi Hendrix|Jim Morrison|Jimmy Page|Jeff Beck
@@ -51,19 +49,18 @@ P|Efsane İtalyan keman virtüözü?|Paganini|Puccini|Purcell|Prokofyev
 R|Mick Jagger'ın grubu?|Rolling Stones|Radiohead|Ramones|R.E.M.
 R|"Umbrella" şarkısının sanatçısı?|Rihanna|Rosalía|Rita Ora|R. Kelly
 R|Müzikte vuruşların düzeni?|Ritim|Repertuvar|Rapsodi|Rekor
-S|2003'te Eurovision'u kazanan Türk şarkıcı?|Sertab Erener|Sezen Aksu|Sibel Can|Sıla
 S|Bağlamaya halk arasında verilen ad?|Saz|Santur|Sitar|Sinekeman
 S|"Hips Don't Lie"ın Kolombiyalı sanatçısı?|Shakira|Selena Gomez|Sia|Shania Twain
-Ş|Türkçe rap "Susamam"ın öncü sesi?|Şanışer|Şehinşah|Şivan Perwer|Şam
+Ş|Türkçe rap "Susamam"ın öncü sesi?|Şanışer|Şehinşah|Şivan Perwer|Şevval Sam
 T|"Paramparça" ve "İki Çocuk"un rockçısı?|Teoman|Tarkan|Tanju Okan|Tuna Kiremitçi
 T|Kenarı zilli, elde çalınan vurmalı?|Tef|Trampet|Timpani|Tumba
 T|"Shake It Off"un sanatçısı?|Taylor Swift|Tina Turner|Tom Jones|The Weeknd
 U|Bono'nun İrlandalı rock grubu?|U2|UB40|Ultravox|Uriah Heep
 U|"Yeah!" şarkısıyla tanınan R&B yıldızı?|Usher|U2|Uriah Heep|UB40
-Ü|Ney, zurna ve kaval hangi çalgı grubu?|Üflemeli|Üç telli|Üstten vurmalı|Ünlü
+Ü|Ney, zurna ve kaval hangi çalgı grubu?|Üflemeli|Üç telli|Üstten vurmalı|Üç sesli
 V|Çellonun diğer adı?|Viyolonsel|Viyola|Vibrafon|Vokal
-V|Kemandan büyük, daha kalın sesli yaylı?|Viyola|Viyolonsel|Vibrafon|Varyete
-V|Grupta şarkı söyleyen ses?|Vokal|Viyola|Vals|Vibrato
+V|Kemandan biraz büyük, çene altında çalınan yaylı?|Viyola|Viyolonsel|Vibrafon|Varyete
+V|Müzikte insan sesiyle söylenen bölüm?|Vokal|Viyola|Vals|Vibrato
 Y|Keman ve çello hangi çalgı grubu?|Yaylı|Yassı|Yarım|Yüksek
 Z|Davulla çalınan keskin sesli üflemeli?|Zurna|Zil|Zilli Maşa|Zambak
 Z|Birbirine vurularak çalınan metal tabaklar?|Zil|Zurna|Zeybek|Zarf

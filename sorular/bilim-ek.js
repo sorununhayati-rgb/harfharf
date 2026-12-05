@@ -26,14 +26,14 @@ G|Milyarlarca yıldızdan oluşan dev yapı?|Gökada|Gezegen|Göktaşı|Gelgit
 H|Canlıların en küçük yapı birimi?|Hücre|Hormon|Hipofiz|Hemoglobin
 H|Yaklaşık 76 yılda bir görünen kuyruklu yıldız?|Halley|Hale-Bopp|Hubble|Herschel
 H|1990'da uzaya fırlatılan ünlü teleskop?|Hubble|Herschel|Halley|Hawking
-I|Işığın bir yılda aldığı yol?|Işık yılı|Isıl yıl|Iraksak yıl|Ilık yıl
-I|Işığı dağıtan, ortası ince mercek?|Iraksak mercek|Işık prizması|Isı merceği|Ince ayna
+I|Yıldızlar arası uzaklıkta kullanılan birim?|Işık yılı|Isıl yıl|Iraksak yıl|Ilık yıl
+I|Işığı dağıtan, ortası ince mercek?|Iraksak mercek|Işık prizması|Isı merceği|Islak mercek
 I|Isı geçişini azaltma işlemi?|Isı yalıtımı|Işıma|Isınma|Iraksama
 İ|Elektron kazanmış ya da kaybetmiş atom?|İyon|İzotop|İzomer|İndis
 İ|Gözün renkli kısmı?|İris|İç kulak|İskelet|İltihap
 İ|Sembolü I olan, tiroit için gerekli element?|İyot|İndiyum|İridyum|İtriyum
 J|Hareketi elektriğe çeviren makine?|Jeneratör|Jiroskop|Jet|Joule
-J|Uçak ve telefonlarda yönü algılayan dönen alet?|Jiroskop|Jeneratör|Jeton|Jet Motoru
+J|Uçak ve telefonlarda yönü algılayan düzenek?|Jiroskop|Jeneratör|Jeton|Jet Motoru
 J|Uçakları iten güçlü motor tipi?|Jet motoru|Jeneratör|Jiroskop|Joule motoru
 K|Güneş merkezli sistemi öneren astronom?|Kopernik|Kepler|Kant|Kelvin
 K|Vücudun en büyük iç organı?|Karaciğer|Kalp|Kolon|Kas
@@ -51,7 +51,7 @@ O|Işığı inceleyen fizik dalı?|Optik|Ortopedi|Oşinografi|Ozmoz
 O|Okyanusları inceleyen bilim?|Oşinografi|Ornitoloji|Onkoloji|Optik
 O|Kuşları inceleyen bilim?|Ornitoloji|Oşinografi|Onkoloji|Odontoloji
 Ö|Birim kütleyi 1 derece ısıtan ısı?|Öz ısı|Öz kütle|Ölçek|Örnek ısı
-Ö|"Elementler"i yazan Antik Yunan matematikçisi?|Öklid|Ömer Hayyam|Örs|Ölçer
+Ö|"Elementler"i yazan Antik Yunan matematikçisi?|Öklid|Ömer Hayyam|Öpik|Örsted
 P|Işığı renklerine ayıran üçgen cam?|Prizma|Pergel|Pipet|Projektör
 P|Kimyasal enerjiyi elektriğe çeviren küçük kaynak?|Pil|Panel|Piston|Pervane
 P|Sütü ısıtarak mikropları öldürme yöntemi?|Pastörizasyon|Pıhtılaşma|Parlatma|Pişirme

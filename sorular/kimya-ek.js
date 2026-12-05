@@ -15,9 +15,9 @@ D|Üstteki sıvıyı dökerek ayırma yöntemi?|Dekantasyon|Damıtma|Difüzyon|D
 D|Taneciklerin kendiliğinden yayılması?|Difüzyon|Dekantasyon|Damıtma|Donma
 E|Tek tür atomdan oluşan saf madde?|Element|Elektron|Emülsiyon|Ester
 E|Asit ve alkolden oluşan kokulu bileşik?|Ester|Eter|Element|Enzim
-E|Mayonez gibi birbirine karışmayan sıvı karışımı?|Emülsiyon|Ester|Element|Erime
+E|Mayonez gibi yağlı-sulu karışımlara ne denir?|Emülsiyon|Ester|Element|Erime
 F|Diş macunundaki, sembolü F olan element?|Flor|Fosfor|Fermiyum|Fransiyum
-F|Kibrit ucunda bulunan, sembolü P olan element?|Fosfor|Flor|Fermiyum|Fransiyum
+F|Kibrit kutusunun sürtme yüzeyindeki element?|Fosfor|Flor|Fermiyum|Fransiyum
 F|Süzgeçle katıyı sıvıdan ayırma?|Filtrasyon|Fermantasyon|Füzyon|Flotasyon
 G|Sembolü Ag olan metal?|Gümüş|Galyum|Germanyum|Gadolinyum
 G|Belirli şekli ve hacmi olmayan madde hâli?|Gaz|Gel|Granül|Grafit
@@ -25,8 +25,8 @@ G|Avuçta eriyebilen metal (29,8 °C)?|Galyum|Germanyum|Gümüş|Gadolinyum
 H|Periyodik tablonun 17. grubu?|Halojenler|Hidrürler|Hidroksitler|Helyumlar
 H|Suyla parçalanma tepkimesi?|Hidroliz|Hidrojenleme|Halojenleme|Homojenleme
 H|Su molekülleri arasındaki çekim?|Hidrojen bağı|Hidroksit bağı|Helyum bağı|Halojen bağı
-I|Ortama ısı veren tepkime?|Isıveren|Isıalan|Işımalı|Ilık
-I|Ortamdan ısı alan tepkime?|Isıalan|Isıveren|Işımalı|Ilık
+I|Ekzotermik tepkimenin Türkçe adı?|Isıveren|Isıalan|Işımalı|Ilık
+I|Endotermik tepkimenin Türkçe adı?|Isıalan|Isıveren|Işımalı|Ilık
 İ|Aynı formülde farklı yapıya sahip bileşikler?|İzomer|İzotop|İyon|İndikatör
 İ|Asit-baz belirteci madde?|İndikatör|İzomer|İyon|İzotop
 İ|Elektrik yüklü atom ya da grup?|İyon|İzotop|İzomer|İndis
@@ -39,7 +39,7 @@ L|Denge ilkesine adını veren Fransız kimyager?|Le Chatelier|Lavoisier|Lewis|L
 L|Nokta yapılarıyla bilinen Amerikalı kimyager?|Lewis|Lavoisier|Le Chatelier|Liebig
 M|Sembolü Mg olan element?|Magnezyum|Mangan|Molibden|Meitneriyum
 M|Sembolü Mn olan element?|Mangan|Magnezyum|Molibden|Moskovyum
-M|Bir mol maddenin gram cinsinden kütlesi?|Mol kütlesi|Molarite|Molalite|Monomer
+M|Avogadro sayısı kadar taneciğin kütlesi?|Mol kütlesi|Molarite|Molalite|Monomer
 N|Sembolü Ni olan metal?|Nikel|Neon|Niyobyum|Neodimyum
 N|Asit ile bazın tepkimesi?|Nötrleşme|Nitrasyon|Nükleer|Nem
 N|Atom çekirdeğindeki yüksüz tanecik?|Nötron|Nötrino|Nitrat|Nikel
@@ -55,7 +55,7 @@ R|Curie'lerin keşfettiği ışıyan element?|Radyum|Radon|Rodyum|Rutenyum
 R|Tepkimenin diğer adı?|Reaksiyon|Rezonans|Redoks|Rafinasyon
 S|Sembolü Na olan element?|Sodyum|Silisyum|Selenyum|Skandiyum
 S|Sembolü Si olan, çiplerde kullanılan element?|Silisyum|Sodyum|Selenyum|Samaryum
-S|Yağlardan sabun elde etme tepkimesi?|Sabunlaşma|Süblimleşme|Sentez|Süzme
+S|Yağların bazla verdiği tepkimeye ne denir?|Sabunlaşma|Süblimleşme|Sentez|Süzme
 Ş|Sakkarozun gündelik adı?|Şeker|Şap|Şerbet|Şıra
 T|Sembolü Ti olan dayanıklı metal?|Titanyum|Talyum|Teknesyum|Tellür
 T|Maddelerin birbirine dönüşmesi?|Tepkime|Tortu|Tanecik|Tuzlanma
