@@ -92,8 +92,8 @@
     <h1 class="ad"><img src="img/logo.webp" width="640" height="447" alt="Harf Harf"></h1>
     <div class="bilgi"><b>28 harf</b><b id="sureBilgi">3 dakika</b><b>Pas serbest</b></div>
     <div id="konular"></div>
-    <a class="ana destek" hidden target="_blank" rel="noopener">💛 Destek ol</a>
-    <p class="destek-not" hidden>Oyun ücretsiz kalsın, yeni konular gelsin diye destek olabilirsin.</p>
+    <a class="ana destek" hidden target="_blank" rel="noopener">💛 Mobil uygulama için destek ol</a>
+    <p class="destek-not" hidden>Harf Harf'ın Google Play ve App Store'da mobil uygulama olarak çıkması için destek ol! Her destek bizi bir adım yaklaştırır.</p>
   </section>
 
   <section id="oyun" hidden>
@@ -112,7 +112,7 @@
     <button class="ana" id="paylas">Skorumu paylaş</button>
     <button class="ana" id="tekrar">Tekrar oyna</button>
     <button class="ana" id="degistir">Başka konu seç</button>
-    <a class="ana destek" hidden target="_blank" rel="noopener">💛 Oyunu beğendiysen destek ol</a>
+    <a class="ana destek" hidden target="_blank" rel="noopener">💛 Beğendiysen mobil uygulamaya destek ol</a>
     <ul id="yanlislar"></ul>
   </section>
 </main>
@@ -140,7 +140,7 @@
     </div>
     <p class="not" id="sureNot" hidden>Yeni süre bir sonraki turda geçerli olur.</p>
     <button class="ana ikincil kucuk" id="gecmisSil">Sorulan soru geçmişini sıfırla</button>
-    <a class="ana destek kucuk" hidden target="_blank" rel="noopener">💛 Destek ol (Kreosus)</a>
+    <a class="ana destek kucuk" hidden target="_blank" rel="noopener">💛 Mobil uygulama için destek ol</a>
     <button class="ana" id="ayarKapat">Tamam</button>
   </div>
 </div>
@@ -223,17 +223,17 @@ const KONU_BILGI = {
   "Tarih":        { resim: "img/konu-tarih.webp",    renk: ["#ff8a3d", "#f2542d", "#a8321a"] },
   "Coğrafya":     { resim: "img/konu-cografya.webp", renk: ["#27c2a0", "#128c8c", "#0a5c5e"] },
   "Bilim":        { resim: "img/konu-bilim.webp",    renk: ["#4aa8ff", "#3566e8", "#21429f"] },
-  "Edebiyat":     { emoji: "📚", renk: ["#c56cf0", "#8e44ad", "#5b2470"] },
-  "Kimya":        { emoji: "⚗️", renk: ["#51cf66", "#2b8a3e", "#1a5c28"] },
-  "Sinema":       { emoji: "🎬", renk: ["#ff6b81", "#e84160", "#99223a"] },
-  "Müzik":        { emoji: "🎵", renk: ["#ffa94d", "#f76707", "#a34404"] },
-  "Genel Kültür": { emoji: "💡", renk: ["#fcc419", "#e67700", "#9c5100"] },
-  "Biyoloji":     { emoji: "🧬", renk: ["#38d9a9", "#0ca678", "#087f5b"] },
-  "Spor":         { emoji: "🏅", renk: ["#74c0fc", "#1c7ed6", "#1458a0"] },
-  "Beşiktaş":     { emoji: "🦅", renk: ["#5c636a", "#212529", "#000000"], grup: "Takımlar" },
-  "Fenerbahçe":   { emoji: "🐤", renk: ["#fcc419", "#1e3a8a", "#0f1f4d"], grup: "Takımlar" },
-  "Galatasaray":  { emoji: "🦁", renk: ["#f59f00", "#c92a2a", "#7a1414"], grup: "Takımlar" },
-  "Trabzonspor":  { emoji: "🌊", renk: ["#a61e4d", "#1971c2", "#0b3d6e"], grup: "Takımlar" }
+  "Edebiyat":     { resim: "img/konu-edebiyat.webp", renk: ["#c56cf0", "#8e44ad", "#5b2470"] },
+  "Kimya":        { resim: "img/konu-kimya.webp", renk: ["#51cf66", "#2b8a3e", "#1a5c28"] },
+  "Sinema":       { resim: "img/konu-sinema.webp", renk: ["#ff6b81", "#e84160", "#99223a"] },
+  "Müzik":        { resim: "img/konu-muzik.webp", renk: ["#ffa94d", "#f76707", "#a34404"] },
+  "Genel Kültür": { resim: "img/konu-genel-kultur.webp", renk: ["#fcc419", "#e67700", "#9c5100"] },
+  "Biyoloji":     { resim: "img/konu-biyoloji.webp", renk: ["#38d9a9", "#0ca678", "#087f5b"] },
+  "Spor":         { resim: "img/konu-spor.webp", renk: ["#74c0fc", "#1c7ed6", "#1458a0"] },
+  "Beşiktaş":     { resim: "img/konu-besiktas.webp", renk: ["#5c636a", "#212529", "#000000"], grup: "Takımlar" },
+  "Fenerbahçe":   { resim: "img/konu-fenerbahce.webp", renk: ["#fcc419", "#1e3a8a", "#0f1f4d"], grup: "Takımlar" },
+  "Galatasaray":  { resim: "img/konu-galatasaray.webp", renk: ["#f59f00", "#c92a2a", "#7a1414"], grup: "Takımlar" },
+  "Trabzonspor":  { resim: "img/konu-trabzonspor.webp", renk: ["#a61e4d", "#1971c2", "#0b3d6e"], grup: "Takımlar" }
 };
 
 // soru havuzu: her harf için o konudaki sorulardan rastgele biri; yakın zamanda sorulanlar tekrar gelmesin
