@@ -156,12 +156,19 @@ function KONU(ad, metin) {
 }
 </script>
 <script src="sorular/tarih.js"></script>
+<script src="sorular/tarih-ek.js"></script>
 <script src="sorular/cografya.js"></script>
+<script src="sorular/cografya-ek.js"></script>
 <script src="sorular/bilim.js"></script>
+<script src="sorular/bilim-ek.js"></script>
 <script src="sorular/edebiyat.js"></script>
+<script src="sorular/edebiyat-ek.js"></script>
 <script src="sorular/kimya.js"></script>
+<script src="sorular/kimya-ek.js"></script>
 <script src="sorular/sinema.js"></script>
+<script src="sorular/sinema-ek.js"></script>
 <script src="sorular/muzik.js"></script>
+<script src="sorular/muzik-ek.js"></script>
 <script src="sorular/genel-kultur.js"></script>
 <script src="sorular/biyoloji.js"></script>
 <script src="sorular/spor.js"></script>
@@ -376,7 +383,6 @@ $("konular").replaceChildren(...Object.keys(KONULAR).flatMap(ad => {
     ? Object.assign(document.createElement("img"), { src: bilgi.resim, alt: "" })
     : Object.assign(document.createElement("span"), { className: "emoji", textContent: bilgi.emoji }));
   b.append(Object.assign(document.createElement("b"), { textContent: ad }));
-  b.append(Object.assign(document.createElement("small"), { textContent: `${KONULAR[ad].length} soru` }));
   b.onclick = () => { konu = ad; basla(); };
   parcalar.push(b);
   return parcalar;
