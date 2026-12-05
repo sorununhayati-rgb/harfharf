@@ -83,6 +83,9 @@
   a.destek{color:#fff;background:linear-gradient(#ff6b9a,#e8457a);box-shadow:0 5px 0 #9c1f4a,0 8px 16px #0005}
   a.destek:active{transform:translateY(4px);box-shadow:0 1px 0 #9c1f4a}
   .destek-not{font-size:13px;margin:10px 0 24px}
+  .adimlar{text-align:left;margin-top:8px}
+  .adimlar h3{font:800 18px "Baloo 2",system-ui,sans-serif;color:#ffe066;margin:12px 0 4px}
+  .adimlar ol{padding-left:20px;line-height:1.7;font-size:15px}
 </style>
 </head>
 <body>
@@ -92,6 +95,8 @@
     <h1 class="ad"><img src="img/logo.webp" width="640" height="447" alt="Harf Harf"></h1>
     <div class="bilgi"><b>28 harf</b><b id="sureBilgi">3 dakika</b><b>Pas serbest</b></div>
     <div id="konular"></div>
+    <a class="ana ikincil" href="https://docs.google.com/forms/d/e/1FAIpQLSfW93w-iFR8BrzqcI-aM5j7tDmZzhJOBqOMice9qg1foQpmQQ/viewform" target="_blank" rel="noopener">💬 Görüş bildir</a>
+    <button class="ana ikincil" id="indirAc">📲 Telefona nasıl yüklenir?</button>
     <a class="ana destek" hidden target="_blank" rel="noopener">💛 Mobil uygulama için destek ol</a>
     <p class="destek-not" hidden>Harf Harf'ın Google Play ve App Store'da mobil uygulama olarak çıkması için destek ol! Her destek bizi bir adım yaklaştırır.</p>
   </section>
@@ -113,6 +118,7 @@
     <button class="ana" id="tekrar">Tekrar oyna</button>
     <button class="ana" id="degistir">Başka konu seç</button>
     <a class="ana destek" hidden target="_blank" rel="noopener">💛 Beğendiysen mobil uygulamaya destek ol</a>
+    <a class="ana ikincil" href="https://docs.google.com/forms/d/e/1FAIpQLSfW93w-iFR8BrzqcI-aM5j7tDmZzhJOBqOMice9qg1foQpmQQ/viewform" target="_blank" rel="noopener">💬 Görüş bildir</a>
     <ul id="yanlislar"></ul>
   </section>
 </main>
@@ -142,6 +148,29 @@
     <button class="ana ikincil kucuk" id="gecmisSil">Sorulan soru geçmişini sıfırla</button>
     <a class="ana destek kucuk" hidden target="_blank" rel="noopener">💛 Mobil uygulama için destek ol</a>
     <button class="ana" id="ayarKapat">Tamam</button>
+  </div>
+</div>
+
+<div class="perde" id="indir" hidden>
+  <div class="kutu" role="dialog" aria-modal="true" aria-labelledby="indirBaslik">
+    <h2 id="indirBaslik">Telefona yükle</h2>
+    <p class="not">Mağazaya gerek yok, ücretsiz. Oyun ana ekranına simge olarak gelir.</p>
+    <div class="adimlar">
+      <h3>Android (Chrome)</h3>
+      <ol>
+        <li>Sağ üstteki <b>⋮</b> menüsüne dokun.</li>
+        <li><b>Ana ekrana ekle</b> ya da <b>Uygulamayı yükle</b>'yi seç.</li>
+        <li><b>Yükle</b>'ye dokun.</li>
+      </ol>
+      <h3>iPhone (Safari)</h3>
+      <ol>
+        <li><b>Paylaş</b> düğmesine dokun (kare ve yukarı ok).</li>
+        <li><b>Ana Ekrana Ekle</b>'yi seç.</li>
+        <li>Sağ üstten <b>Ekle</b>'ye dokun.</li>
+      </ol>
+    </div>
+    <p class="not">Instagram'ın içinden açtıysan, menüden <b>tarayıcıda aç</b>'ı seç, sonra bu adımları uygula.</p>
+    <button class="ana" id="indirKapat">Tamam</button>
   </div>
 </div>
 <script>
@@ -443,6 +472,13 @@ if (DESTEK_URL) {
 }
 function sureBilgiYaz() { $("sureBilgi").textContent = AYAR.sure / 60 + " dakika"; }
 sureBilgiYaz();
+
+// "nasıl yüklenir" penceresi; uygulama olarak açılmışsa düğme gizlenir
+$("indirAc").onclick = () => ac("indir");
+$("indirKapat").onclick = () => kapat("indir");
+$("indir").addEventListener("click", e => { if (e.target === $("indir")) kapat("indir"); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") kapat("indir"); });
+if (matchMedia("(display-mode: standalone)").matches || navigator.standalone) $("indirAc").hidden = true;
 
 // perdeye (dışarıya) dokununca ya da Esc ile kapansın
 for (const id of ["menu", "ayarlar"]) {
