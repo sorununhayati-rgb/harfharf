@@ -1,5 +1,5 @@
 // Harf Harf çevrimdışı önbellek. Oyunu güncelleyince SURUM'ü artır.
-const SURUM = "harfharf-2";
+const SURUM = "harfharf-3";
 const DOSYALAR = [
   "./", "index.html", "manifest.json", "ikon-192.png", "ikon-512.png",
   "img/logo.webp", "img/arkaplan.jpg", "img/konu-tarih.webp", "img/konu-cografya.webp",

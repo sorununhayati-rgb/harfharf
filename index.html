@@ -58,17 +58,46 @@
   #skor{font:800 64px/1 "Baloo 2",system-ui,sans-serif;width:210px;height:210px;margin:14px auto;border-radius:50%;display:grid;place-items:center;white-space:nowrap;background:radial-gradient(closest-side,#1c0f52 84%,transparent 85%),conic-gradient(#2fcf72 var(--oran,0%),#ffffff1f 0)}
   #yanlislar{text-align:left;margin-top:22px;font-size:14px;list-style:none;display:grid;gap:8px}
   #yanlislar li{padding:10px 14px;border-radius:12px;background:#ffffff14;color:#e4ddff}
+
+  .ustbar{display:flex;align-items:center;justify-content:space-between;min-height:44px;margin-bottom:-4px}
+  .ustbar b{font:800 18px "Baloo 2",system-ui,sans-serif;color:#ffe066}
+  .ikon,.ikon-yer{width:44px;height:44px;flex:none}
+  .ikon{padding:0;border-radius:14px;font-size:22px;line-height:44px;background:#ffffff1f;box-shadow:0 3px 0 #0004}
+  .perde{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:16px;background:#0a0420cc;backdrop-filter:blur(4px)}
+  .kutu{width:min(100%,380px);max-height:calc(100vh - 32px);overflow:auto;padding:22px 18px 18px;border-radius:24px;background:linear-gradient(#3b2496,#24136b);box-shadow:0 0 0 2px #ffffff22,0 20px 40px #0008;text-align:center}
+  .kutu h2{font:800 26px "Baloo 2",system-ui,sans-serif;margin-bottom:6px}
+  .ana.ikincil{color:#fff;background:linear-gradient(#5b46c9,#4530a8);box-shadow:0 5px 0 #2a1a73,0 8px 16px #0005}
+  .ana.kucuk{font-size:14px;padding:10px}
+  .not{font-size:13px;margin:12px 0 0}
+  .satir{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 4px;border-bottom:1px solid #ffffff1a;text-align:left;font-weight:800}
+  .satir input[type=range]{width:50%;accent-color:#ffd23f}
+  .anahtar{appearance:none;width:52px;height:30px;border-radius:99px;background:#ffffff2e;position:relative;cursor:pointer;transition:background .2s;flex:none}
+  .anahtar::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 2px 4px #0005}
+  .anahtar:checked{background:#2fcf72}
+  .anahtar:checked::after{transform:translateX(22px)}
+  .anahtar:focus-visible,.secenek button:focus-visible,.ikon:focus-visible{outline:3px solid #ffe066;outline-offset:2px}
+  .secenek{display:flex;gap:6px}
+  .secenek button{padding:8px 10px;font-size:14px;border-radius:12px;box-shadow:none;background:#ffffff1f}
+  .secenek button.secili{background:#ffd23f;color:#2b1500}
+  a.ana{display:block;text-decoration:none;font:800 17px Nunito,system-ui,sans-serif;padding:14px;border-radius:18px;text-align:center}
+  a.destek{color:#fff;background:linear-gradient(#ff6b9a,#e8457a);box-shadow:0 5px 0 #9c1f4a,0 8px 16px #0005}
+  a.destek:active{transform:translateY(4px);box-shadow:0 1px 0 #9c1f4a}
+  .destek-not{font-size:13px;margin:10px 0 24px}
 </style>
 </head>
 <body>
 <main>
   <section id="giris">
+    <div class="ustbar"><span></span><button class="ikon" id="ayarAc" aria-label="Ayarlar">⚙️</button></div>
     <h1 class="ad"><img src="img/logo.webp" width="640" height="447" alt="Harf Harf"></h1>
-    <div class="bilgi"><b>28 harf</b><b>3 dakika</b><b>Pas serbest</b></div>
+    <div class="bilgi"><b>28 harf</b><b id="sureBilgi">3 dakika</b><b>Pas serbest</b></div>
     <div id="konular"></div>
+    <a class="ana destek" hidden target="_blank" rel="noopener">💛 Destek ol</a>
+    <p class="destek-not" hidden>Oyun ücretsiz kalsın, yeni konular gelsin diye destek olabilirsin.</p>
   </section>
 
   <section id="oyun" hidden>
+    <div class="ustbar"><button class="ikon" id="menuAc" aria-label="Menü">☰</button><b id="konuAdi"></b><span class="ikon-yer"></span></div>
     <div id="cark"><div id="orta"><div id="sure"></div><div id="puan"></div></div></div>
     <div id="soru"></div>
     <div id="siklar"></div>
@@ -83,9 +112,38 @@
     <button class="ana" id="paylas">Skorumu paylaş</button>
     <button class="ana" id="tekrar">Tekrar oyna</button>
     <button class="ana" id="degistir">Başka konu seç</button>
+    <a class="ana destek" hidden target="_blank" rel="noopener">💛 Oyunu beğendiysen destek ol</a>
     <ul id="yanlislar"></ul>
   </section>
 </main>
+
+<div class="perde" id="menu" hidden>
+  <div class="kutu" role="dialog" aria-modal="true" aria-labelledby="menuBaslik">
+    <h2 id="menuBaslik">Duraklatıldı</h2>
+    <button class="ana" id="devam">Devam et</button>
+    <button class="ana ikincil" id="menuAyar">Ayarlar</button>
+    <button class="ana ikincil" id="anaMenu">Ana menüye dön</button>
+    <p class="not">Ana menüye dönersen bu tur kaydedilmez.</p>
+  </div>
+</div>
+
+<div class="perde" id="ayarlar" hidden>
+  <div class="kutu" role="dialog" aria-modal="true" aria-labelledby="ayarBaslik">
+    <h2 id="ayarBaslik">Ayarlar</h2>
+    <label class="satir"><span>Ses efektleri</span><input type="checkbox" id="aSes" class="anahtar"></label>
+    <label class="satir"><span>Ses seviyesi</span><input type="range" id="aSeviye" min="0" max="100" step="5"></label>
+    <label class="satir" id="titresimSatir"><span>Titreşim</span><input type="checkbox" id="aTitresim" class="anahtar"></label>
+    <div class="satir"><span>Tur süresi</span>
+      <div class="secenek" id="aSure">
+        <button data-sn="120">2 dk</button><button data-sn="180">3 dk</button><button data-sn="300">5 dk</button>
+      </div>
+    </div>
+    <p class="not" id="sureNot" hidden>Yeni süre bir sonraki turda geçerli olur.</p>
+    <button class="ana ikincil kucuk" id="gecmisSil">Sorulan soru geçmişini sıfırla</button>
+    <a class="ana destek kucuk" hidden target="_blank" rel="noopener">💛 Destek ol (Kreosus)</a>
+    <button class="ana" id="ayarKapat">Tamam</button>
+  </div>
+</div>
 <script>
 // soru dosyaları KONU("Ad", `harf|soru|doğru|yanlış1|yanlış2|yanlış3` satırları) çağırır
 const KONULAR = {};
@@ -113,13 +171,50 @@ function KONU(ad, metin) {
 <script src="sorular/trabzonspor.js"></script>
 <script>
 const OYUN_ADI = "Harf Harf"; // geçici ad, yalnız buradan değiştir
-const SURE = 180;
+// bağış sayfası (Kreosus). Boşsa "Destek ol" düğmeleri gizli kalır.
+const DESTEK_URL = "https://kreosus.com/sorununhayati";
+// ---- ayarlar (bu cihazda saklanır) ----
+const AYAR_KEY = "harfharf-ayar";
+const AYAR = { ses: true, seviye: 70, titresim: true, sure: 180 };
+try { Object.assign(AYAR, JSON.parse(localStorage.getItem(AYAR_KEY) || "{}")); } catch (e) {}
+const ayarKaydet = () => { try { localStorage.setItem(AYAR_KEY, JSON.stringify(AYAR)); } catch (e) {} };
+let toplamSure = AYAR.sure;
+
+// ---- sesler: dosya yok, tarayıcı kendisi üretir ----
+let sesCtx;
+function ses(tur) {
+  if (!AYAR.ses || AYAR.seviye <= 0) return;
+  try {
+    sesCtx = sesCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if (sesCtx.state === "suspended") sesCtx.resume();
+    const notalar = {
+      dogru: [[660, 0, .09], [990, .09, .16]],
+      yanlis: [[200, 0, .12], [150, .12, .22]],
+      pas: [[520, 0, .08]],
+      tik: [[1200, 0, .03]],
+      bitti: [[523, 0, .12], [659, .12, .12], [784, .24, .12], [1047, .36, .3]],
+      tikla: [[800, 0, .025]]
+    }[tur] || [];
+    const t0 = sesCtx.currentTime, hacim = AYAR.seviye / 100 * .25;
+    for (const [frek, bas, sure] of notalar) {
+      const o = sesCtx.createOscillator(), g = sesCtx.createGain();
+      o.type = tur === "yanlis" ? "square" : "triangle";
+      o.frequency.value = frek;
+      g.gain.setValueAtTime(0, t0 + bas);
+      g.gain.linearRampToValueAtTime(hacim, t0 + bas + .01);
+      g.gain.exponentialRampToValueAtTime(.0001, t0 + bas + sure);
+      o.connect(g).connect(sesCtx.destination);
+      o.start(t0 + bas); o.stop(t0 + bas + sure + .02);
+    }
+  } catch (e) {}
+}
+const titret = desen => { if (AYAR.titresim && navigator.vibrate) try { navigator.vibrate(desen); } catch (e) {} };
 
 const ALFABE = [..."ABCÇDEFGHIİJKLMNOÖPRSŞTUÜVYZ"];
 let SORULAR, konu;
 
 const $ = id => document.getElementById(id);
-let durum, sira, kalan, kilit, saat, harfler;
+let durum, sira, kalan, kilit, saat, harfler, duraklat = false;
 
 document.title = OYUN_ADI;
 document.querySelector(".ad img").alt = OYUN_ADI; // logo resmi: ad değişirse img/logo.webp de değişmeli
@@ -171,7 +266,9 @@ const say = d => durum.filter(x => x===d).length;
 function basla(){
   clearInterval(saat);
   SORULAR = soruSec(konu);
-  durum = SORULAR.map(() => ""); sira = 0; kalan = SURE; kilit = false;
+  toplamSure = AYAR.sure;
+  durum = SORULAR.map(() => ""); sira = 0; kalan = toplamSure; kilit = false; duraklat = false;
+  $("konuAdi").textContent = konu;
   document.querySelectorAll(".harf").forEach(e => e.remove());
   harfler = SORULAR.map(([h], i) => {
     const e = document.createElement("div");
@@ -184,13 +281,14 @@ function basla(){
   });
   ekran("oyun"); goster(); sureYaz();
   saat = setInterval(() => {
-    if (kilit) return; // cevap gösterilirken süre durur
+    if (kilit || duraklat) return; // cevap gösterilirken ve menü açıkken süre durur
     kalan--; sureYaz();
+    if (kalan > 0 && kalan <= 10) ses("tik");
     if (kalan <= 0) bitir();
   }, 1000);
 }
 
-function sureYaz(){ $("orta").style.setProperty("--oran", kalan/SURE*100 + "%"); $("sure").textContent = Math.floor(kalan/60) + ":" + String(kalan%60).padStart(2,"0"); }
+function sureYaz(){ $("orta").style.setProperty("--oran", kalan/toplamSure*100 + "%"); $("sure").textContent = Math.floor(kalan/60) + ":" + String(kalan%60).padStart(2,"0"); }
 function boya(){ harfler.forEach((e,i) => e.className = "harf " + durum[i] + (i===sira ? " simdi" : "")); }
 
 function goster(){
@@ -208,9 +306,11 @@ function goster(){
 }
 
 function cevapla(buton, dogruMu){
-  if (kilit) return;
+  if (kilit || duraklat) return;
   kilit = true;
   durum[sira] = dogruMu ? "dogru" : "yanlis";
+  ses(dogruMu ? "dogru" : "yanlis");
+  if (!dogruMu) titret([60, 40, 60]);
   buton.classList.add(durum[sira]);
   if (!dogruMu) [...$("siklar").children].find(b => b.textContent === SORULAR[sira][2]).classList.add("dogru");
   $("pas").disabled = true;
@@ -227,11 +327,13 @@ function ilerle(){
   bitir();
 }
 
-$("pas").onclick = () => { if (!kilit){ durum[sira] = "pas"; ilerle(); } };
+$("pas").onclick = () => { if (!kilit && !duraklat){ durum[sira] = "pas"; ses("pas"); ilerle(); } };
 
 function bitir(){
   clearInterval(saat);
+  kapat("menu"); kapat("ayarlar");
   ekran("son");
+  ses("bitti"); titret(120);
   const d = say("dogru"), y = say("yanlis");
   $("sonbaslik").textContent = kalan <= 0 ? "Süre bitti!" : "Tur bitti!";
   $("skor").textContent = d + " / " + SORULAR.length;
@@ -283,6 +385,70 @@ $("degistir").onclick = () => ekran("giris");
 // kendi sitesinde ana ekrana eklenebilsin; izin olmayan yerde (önizleme, claude.ai) sessizce geçer
 try { if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {}); } catch (e) {}
 $("tekrar").onclick = basla;
+
+// ---- menü ve ayarlar ----
+let oncekiOdak;
+function ac(id) { oncekiOdak = document.activeElement; $(id).hidden = false; $(id).querySelector("button,input")?.focus(); }
+function kapat(id) { if ($(id).hidden) return; $(id).hidden = true; oncekiOdak?.focus?.(); }
+const oyunda = () => !$("oyun").hidden;
+
+$("menuAc").onclick = () => { duraklat = true; ses("tikla"); ac("menu"); };
+$("devam").onclick = () => { kapat("menu"); duraklat = false; };
+$("anaMenu").onclick = () => { clearInterval(saat); kapat("menu"); duraklat = false; ekran("giris"); };
+$("menuAyar").onclick = () => { $("menu").hidden = true; ayarGoster(); };
+$("ayarAc").onclick = () => { ses("tikla"); ayarGoster(); };
+$("ayarKapat").onclick = () => {
+  kapat("ayarlar");
+  if (oyunda() && duraklat) ac("menu"); // oyun içinden açıldıysa menüye dön
+};
+
+function ayarGoster() {
+  $("aSes").checked = AYAR.ses;
+  $("aSeviye").value = AYAR.seviye;
+  $("aSeviye").disabled = !AYAR.ses;
+  $("aTitresim").checked = AYAR.titresim;
+  $("titresimSatir").hidden = !("vibrate" in navigator);
+  [...$("aSure").children].forEach(b => b.classList.toggle("secili", +b.dataset.sn === AYAR.sure));
+  $("sureNot").hidden = true;
+  $("gecmisSil").textContent = "Sorulan soru geçmişini sıfırla";
+  ac("ayarlar");
+}
+$("aSes").onchange = e => { AYAR.ses = e.target.checked; $("aSeviye").disabled = !AYAR.ses; ayarKaydet(); ses("dogru"); };
+$("aSeviye").oninput = e => { AYAR.seviye = +e.target.value; ayarKaydet(); };
+$("aSeviye").onchange = () => ses("dogru");
+$("aTitresim").onchange = e => { AYAR.titresim = e.target.checked; ayarKaydet(); titret(80); };
+$("aSure").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return;
+  AYAR.sure = +b.dataset.sn; ayarKaydet(); sureBilgiYaz();
+  [...$("aSure").children].forEach(x => x.classList.toggle("secili", x === b));
+  $("sureNot").hidden = !oyunda();
+};
+$("gecmisSil").onclick = () => {
+  sorulan = {}; try { localStorage.removeItem(SON_KEY); } catch (e) {}
+  $("gecmisSil").textContent = "Sıfırlandı ✓";
+};
+// bağış düğmeleri: yalnız bağlantı varsa görünür
+if (DESTEK_URL) {
+  document.querySelectorAll("a.destek").forEach(a => { a.href = DESTEK_URL; a.hidden = false; });
+  document.querySelector(".destek-not").hidden = false;
+}
+function sureBilgiYaz() { $("sureBilgi").textContent = AYAR.sure / 60 + " dakika"; }
+sureBilgiYaz();
+
+// perdeye (dışarıya) dokununca ya da Esc ile kapansın
+for (const id of ["menu", "ayarlar"]) {
+  $(id).addEventListener("click", e => { if (e.target === $(id)) (id === "menu" ? $("devam") : $("ayarKapat")).click(); });
+}
+document.addEventListener("keydown", e => {
+  if (e.key !== "Escape") return;
+  if (!$("ayarlar").hidden) $("ayarKapat").click();
+  else if (!$("menu").hidden) $("devam").click();
+  else if (oyunda()) $("menuAc").click();
+});
+// uygulamadan çıkılınca (sekme gizlenince) oyun dursun
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden && oyunda() && $("menu").hidden && $("ayarlar").hidden) $("menuAc").click();
+});
 </script>
 </body>
 </html>
