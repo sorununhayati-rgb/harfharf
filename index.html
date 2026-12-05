@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harf Harf</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="ikon-192.png">
+<link rel="apple-touch-icon" href="ikon-192.png">
+<meta name="theme-color" content="#35198c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Harf Harf">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  body{background:url(img/arkaplan.jpg) center top/cover fixed,radial-gradient(circle at 50% 0,#6a3df0 0,#35198c 38%,#150a3d 100%) fixed #150a3d;color:#fff;font-family:Nunito,system-ui,sans-serif;font-weight:600;min-height:100vh}
+  main{max-width:460px;margin:0 auto;padding:16px;text-align:center}
+  [hidden]{display:none!important}
+  h1{font:800 34px/1.2 "Baloo 2",system-ui,sans-serif;margin:8px 0}
+  p{color:#cfc4ff;margin:8px 0}
+
+  h1.ad{margin:18px 0 10px}
+  h1.ad img{width:min(78vw,300px);height:auto;display:block;margin:0 auto;filter:drop-shadow(0 10px 18px #0007)}
+  .bilgi{display:flex;justify-content:center;gap:8px;margin:0 0 26px}
+  .bilgi b{background:#ffffff1a;border-radius:99px;padding:6px 14px;font-size:14px}
+
+  button{font:800 17px Nunito,system-ui,sans-serif;cursor:pointer;border:0;border-radius:18px;padding:14px;color:#fff;background:linear-gradient(#5b46c9,#4530a8);box-shadow:0 5px 0 #2a1a73,0 8px 16px #0005;transition:transform .08s,box-shadow .08s}
+  button:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px 0 #2a1a73}
+  button:disabled{cursor:default}
+  .ana{width:100%;margin-top:16px;color:#2b1500;background:linear-gradient(#ffe066,#ffb703);box-shadow:0 5px 0 #c27c00,0 8px 16px #0005}
+  #konular{display:grid;gap:4px}
+  #konular .ana{display:flex;align-items:center;gap:16px;text-align:left;font:800 23px "Baloo 2",system-ui,sans-serif;padding:16px 22px;color:#fff;background:linear-gradient(135deg,#ff8a3d,#f2542d);box-shadow:0 6px 0 #a8321a,0 10px 18px #0005}
+  #konular .ana:nth-child(2){background:linear-gradient(135deg,#27c2a0,#128c8c);box-shadow:0 6px 0 #0a5c5e,0 10px 18px #0005}
+  #konular .ana:nth-child(3){background:linear-gradient(135deg,#4aa8ff,#3566e8);box-shadow:0 6px 0 #21429f,0 10px 18px #0005}
+  #konular .ana{padding:10px 22px 10px 12px}
+  #konular .ana img{width:58px;height:58px;object-fit:contain;filter:drop-shadow(0 4px 6px #0005)}
+  #maskot{display:block;height:150px;width:auto;margin:4px auto -6px;animation:zipla .6s ease-out}
+  @keyframes zipla{from{transform:scale(.4) translateY(40px);opacity:0}}
+  #konular .ana::after{content:"›";margin-left:auto;font-size:30px}
+
+  #cark{position:relative;width:min(92vw,43vh,390px);aspect-ratio:1;margin:4px auto;container-type:inline-size}
+  .harf{position:absolute;width:9.2%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 28%,#8f78f5,#3c2696 75%);box-shadow:0 3px 6px #0007;display:grid;place-items:center;font-weight:800;font-size:4.8cqw;transform:translate(-50%,-50%);transition:transform .2s}
+  .harf.dogru{background:radial-gradient(circle at 35% 28%,#6ff0a0,#12934a 75%)}
+  .harf.yanlis{background:radial-gradient(circle at 35% 28%,#ff8d8d,#c92a3f 75%)}
+  .harf.pas{background:radial-gradient(circle at 35% 28%,#ffe58a,#e09400 75%)}
+  .harf.simdi{transform:translate(-50%,-50%) scale(1.45);box-shadow:0 0 0 3px #fff,0 0 18px 6px #ffe066aa;z-index:1}
+  #orta{position:absolute;inset:17%;border-radius:50%;display:flex;flex-direction:column;justify-content:center;pointer-events:none;background:radial-gradient(closest-side,#1c0f52 88%,transparent 89%),conic-gradient(#ffd23f var(--oran,100%),#ffffff1f 0)}
+  #sure{font:800 17cqw/1.1 "Baloo 2",system-ui,sans-serif}
+  #puan{font-size:5cqw;color:#8ff0b4}
+
+  #soru{font-size:19px;font-weight:800;line-height:1.35;min-height:76px;display:grid;place-items:center;margin:8px 0 12px;padding:12px 16px;border-radius:18px;background:#fff;color:#241468;box-shadow:0 8px 18px #0005}
+  #siklar{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  #siklar button{min-height:62px;font-size:16px;padding:10px}
+  #siklar button.dogru{background:linear-gradient(#2fcf72,#12934a);box-shadow:0 5px 0 #0a6232}
+  #siklar button.yanlis{background:linear-gradient(#f4616f,#c92a3f);box-shadow:0 5px 0 #861a29}
+  #pas{width:100%;margin-top:16px;background:transparent;box-shadow:inset 0 0 0 2px #ffd23f;color:#ffd23f}
+
+  #skor{font:800 64px/1 "Baloo 2",system-ui,sans-serif;width:210px;height:210px;margin:14px auto;border-radius:50%;display:grid;place-items:center;white-space:nowrap;background:radial-gradient(closest-side,#1c0f52 84%,transparent 85%),conic-gradient(#2fcf72 var(--oran,0%),#ffffff1f 0)}
+  #yanlislar{text-align:left;margin-top:22px;font-size:14px;list-style:none;display:grid;gap:8px}
+  #yanlislar li{padding:10px 14px;border-radius:12px;background:#ffffff14;color:#e4ddff}
+</style>
+</head>
+<body>
+<main>
+  <section id="giris">
+    <h1 class="ad"><img src="img/logo.webp" width="640" height="447" alt="Harf Harf"></h1>
+    <div class="bilgi"><b>28 harf</b><b>3 dakika</b><b>Pas serbest</b></div>
+    <div id="konular"></div>
+  </section>
+
+  <section id="oyun" hidden>
+    <div id="cark"><div id="orta"><div id="sure"></div><div id="puan"></div></div></div>
+    <div id="soru"></div>
+    <div id="siklar"></div>
+    <button id="pas">Pas</button>
+  </section>
+
+  <section id="son" hidden>
+    <img id="maskot" alt="">
+    <h1 id="sonbaslik"></h1>
+    <div id="skor"></div>
+    <p id="ozet"></p>
+    <button class="ana" id="paylas">Skorumu paylaş</button>
+    <button class="ana" id="tekrar">Tekrar oyna</button>
+    <button class="ana" id="degistir">Başka konu seç</button>
+    <ul id="yanlislar"></ul>
+  </section>
+</main>
+<script>
+const OYUN_ADI = "Harf Harf"; // geçici ad, yalnız buradan değiştir
+const SURE = 180;
+
+// [harf, soru, doğru cevap, yanlış şıklar]
+const KONULAR = {
+ Tarih: [
+ ["A","Roma'nın ilk imparatoru?","Augustus",["Attila","Aurelius","Antonius"]],
+ ["B","1789'da basılan Paris hapishanesi?","Bastille",["Bastion","Bourbon","Belvedere"]],
+ ["C","Moğol İmparatorluğu'nun kurucusu?","Cengiz Han",["Cem Sultan","Celaleddin Harzemşah","Cihan Şah"]],
+ ["Ç","Akınlara karşı yapılan dev duvar?","Çin Seddi",["Çimpe Kalesi","Çatalhöyük","Çanakkale Kalesi"]],
+ ["D","\"Türlerin Kökeni\"nin yazarı?","Darwin",["Descartes","Diderot","Dalton"]],
+ ["E","1889'da Paris'te dikilen kule?","Eyfel Kulesi",["Elizabeth Kulesi","Eski Saat Kulesi","Eşek Kulesi"]],
+ ["F","İstanbul'u fetheden padişah?","Fatih Sultan Mehmet",["Fetret Dönemi Mehmet","Fazıl Ahmet Paşa","Ferhat Paşa"]],
+ ["G","Jüpiter'in uydularını ilk gözleyen?","Galileo",["Gutenberg","Gauss","Giordano Bruno"]],
+ ["H","Başkenti Hattuşa olan uygarlık?","Hititler",["Hurriler","Hunlar","Hazarlar"]],
+ ["I","Yerçekimi yasasını ortaya koyan İngiliz bilgin?","Isaac Newton",["Isaac Asimov","Ian Fleming","Immanuel Kant"]],
+ ["İ","Çin'den Avrupa'ya ticaret yolu?","İpek Yolu",["İnci Yolu","İzci Yolu","İmparator Yolu"]],
+ ["J","\"Geldim, gördüm, yendim\" kime atfedilir?","Julius Caesar",["Justinianus","Julianus","Jan Dark"]],
+ ["K","Eski Mısır'ın ünlü son kraliçesi?","Kleopatra",["Kraliçe Victoria","Katerina","Kösem Sultan"]],
+ ["L","Mona Lisa'nın ressamı?","Leonardo da Vinci",["Lucas Cranach","Lorenzo Ghiberti","Luca Signorelli"]],
+ ["M","Sistina Şapeli'nin tavanını boyayan?","Michelangelo",["Monet","Matisse","Masaccio"]],
+ ["N","Waterloo'da yenilen imparator?","Napolyon",["Neron","Nikola","Nerva"]],
+ ["O","Antik Yunan'ın ünlü spor oyunları?","Olimpiyat Oyunları",["Olimpos Şenlikleri","Orfeus Oyunları","Odeon Yarışları"]],
+ ["Ö","Fransa'nın ABD'ye hediye heykeli?","Özgürlük Heykeli",["Öncü Heykeli","Özveri Heykeli","Ödül Heykeli"]],
+ ["P","Gize'deki dev anıt mezarlar?","Piramitler",["Panteonlar","Partenonlar","Pagodalar"]],
+ ["R","Kolezyum hangi şehirde?","Roma",["Ravenna","Rimini","Rodos"]],
+ ["S","Çivi yazısını geliştiren uygarlık?","Sümerler",["Selçuklular","Sasaniler","Spartalılar"]],
+ ["Ş","Tac Mahal'i yaptıran hükümdar?","Şah Cihan",["Şah İsmail","Şah Abbas","Şah Tahmasb"]],
+ ["T","Troya'ya sokulan tahta hayvan?","Truva Atı",["Truva Öküzü","Tahta Aslan","Turan Boğası"]],
+ ["U","744'te kurulan Türk kağanlığı?","Uygurlar",["Uzlar","Urartular","Ubıhlar"]],
+ ["Ü","Dias'ın 1488'de keşfettiği burun?","Ümit Burnu",["Üçler Burnu","Üçgen Burnu","Ülker Burnu"]],
+ ["V","Uzun gemili Kuzeyli denizciler?","Vikingler",["Vandallar","Vizigotlar","Venedikliler"]],
+ ["Y","1337'de başlayan İngiliz-Fransız savaşı?","Yüz Yıl Savaşları",["Yedi Yıl Savaşları","Yirmi Yıl Savaşları","Yıldırım Savaşları"]],
+ ["Z","Yunan tanrılarının kralı?","Zeus",["Zefiros","Zerdüşt","Zagreus"]]
+ ],
+ Coğrafya: [
+  ["A","Kutuplardaki, buzullarla kaplı kıta?","Antarktika",["Avustralya","Asya","Afrika"]],
+  ["B","Güney Amerika'nın en geniş ülkesi?","Brezilya",["Bolivya","Belçika","Bulgaristan"]],
+  ["C","Afrika'nın yüzölçümü en büyük ülkesi?","Cezayir",["Cibuti","Cebelitarık","Cava"]],
+  ["Ç","Başkenti Prag olan ülke?","Çekya",["Çin","Çad","Çeçenistan"]],
+  ["D","Diyarbakır'dan geçen nehir?","Dicle",["Dinyeper","Don","Drina"]],
+  ["E","Dünyanın en yüksek dağı?","Everest",["Erciyes","Elbruz","Etna"]],
+  ["F","Başkenti Rabat olan Kuzey Afrika ülkesi?","Fas",["Filistin","Fildişi Sahili","Fiji"]],
+  ["G","Başkenti Seul olan ülke?","Güney Kore",["Gana","Gürcistan","Güney Afrika"]],
+  ["H","Başkenti Yeni Delhi olan ülke?","Hindistan",["Hollanda","Honduras","Hırvatistan"]],
+  ["I","Gülüyle ünlü, Göller Yöresi'ndeki ilimiz?","Isparta",["Iğdır","Ilgaz","Ilgın"]],
+  ["İ","Haritada çizmeye benzeyen ülke?","İtalya",["İspanya","İrlanda","İsveç"]],
+  ["J","Başkenti Tokyo olan ülke?","Japonya",["Jamaika","Jersey","Jibuti"]],
+  ["K","Bayrağında akçaağaç yaprağı olan ülke?","Kanada",["Kolombiya","Küba","Kenya"]],
+  ["L","Big Ben hangi şehirde?","Londra",["Lizbon","Lyon","Liverpool"]],
+  ["M","İspanya'nın başkenti?","Madrid",["Milano","Marsilya","Münih"]],
+  ["N","Mısır'dan geçip Akdeniz'e dökülen nehir?","Nil",["Nijer","Neretva","Narmada"]],
+  ["O","Norveç'in başkenti?","Oslo",["Ottawa","Odessa","Osaka"]],
+  ["Ö","Başkenti Taşkent olan ülke?","Özbekistan",["Ötüken","Öskemen","Ödemiş"]],
+  ["P","Dünyanın en büyük okyanusu?","Pasifik",["Pamir","Patagonya","Panama"]],
+  ["R","Yüzölçümü en büyük ülke?","Rusya",["Romanya","Ruanda","Reunion"]],
+  ["S","Afrika'daki dev sıcak çöl?","Sahra",["Sina","Sonora","Simpson"]],
+  ["Ş","Suriye'nin başkenti?","Şam",["Şiraz","Şanghay","Şumnu"]],
+  ["T","Viyana ve Budapeşte'den geçen nehir?","Tuna",["Thames","Tiber","Tajo"]],
+  ["U","Bursa'daki kış turizmi dağı?","Uludağ",["Ulus Dağı","Uşak Dağı","Uzun Dağ"]],
+  ["Ü","Başkenti Amman olan ülke?","Ürdün",["Ünye","Üsküp","Ürgüp"]],
+  ["V","Türkiye'nin en büyük gölü?","Van Gölü",["Victoria Gölü","Vänern Gölü","Volta Gölü"]],
+  ["Y","Başkenti Atina olan ülke?","Yunanistan",["Yemen","Yugoslavya","Yeni Zelanda"]],
+  ["Z","Taş kömürüyle bilinen Karadeniz ilimiz?","Zonguldak",["Zile","Zara","Zigana"]]
+ ],
+ Bilim: [
+  ["A","Elementin kimliğini taşıyan en küçük birim?","Atom",["Amip","Asit","Alyuvar"]],
+  ["B","Sinir sisteminin merkezi, kafatasındaki organ?","Beyin",["Böbrek","Bağırsak","Beyincik"]],
+  ["C","Eskiden termometrelerde kullanılan sıvı metal?","Cıva",["Cam","Cevher","Cüruf"]],
+  ["Ç","Atomun merkezindeki yoğun bölüm?","Çekirdek",["Çeper","Çember","Çökelti"]],
+  ["D","Güneş'e en yakın üçüncü gezegen?","Dünya",["Deimos","Dione","Draco"]],
+  ["E","Ampulü yakan enerji türü?","Elektrik",["Esneklik","Elektron","Erime"]],
+  ["F","Bitkilerin ışıkla besin üretme süreci?","Fotosentez",["Fermantasyon","Filtrasyon","Füzyon"]],
+  ["G","Sistemimizin merkezindeki yıldız?","Güneş",["Galaksi","Gezegen","Göktaşı"]],
+  ["H","Evrende en bol bulunan element?","Hidrojen",["Helyum","Hava","Hafniyum"]],
+  ["I","Saniyede yaklaşık 300 bin km yol alan şey?","Işık",["Isı","Işın kılıcı","Irmak"]],
+  ["İ","Kan şekerini düşüren pankreas hormonu?","İnsülin",["İyot","İnterferon","İyon"]],
+  ["J","Güneş Sistemi'nin en büyük gezegeni?","Jüpiter",["Juno","Japetus","Jeoit"]],
+  ["K","Kanı vücuda pompalayan organ?","Kalp",["Karaciğer","Kas","Kulak"]],
+  ["L","Tek renkli, dar ve güçlü ışın üreten aygıt?","Lazer",["Lamba","Lens","Lambader"]],
+  ["M","Kızıl Gezegen olarak bilinen gezegen?","Mars",["Merkür","Meteor","Mimas"]],
+  ["N","Atomda elektrik yükü olmayan parçacık?","Nötron",["Nötrofil","Nöron","Nükleer"]],
+  ["O","Havanın yaklaşık beşte birini oluşturan gaz?","Oksijen",["Ozon","Osmiyum","Oktan"]],
+  ["Ö","Sekiz bacaklı, ağ örerek avlanan canlı?","Örümcek",["Ördek","Öküz","Örümcek maymunu"]],
+  ["P","Fleming'in bulduğu ilk antibiyotik?","Penisilin",["Parasetamol","Pastörizasyon","Protein"]],
+  ["R","X ışınlarını bulan bilim insanı?","Röntgen",["Rutherford","Richter","Ramsay"]],
+  ["S","Güneş'ten altıncı, halkalarıyla ünlü gezegen?","Satürn",["Sirius","Seres","Selene"]],
+  ["Ş","Bulutlardaki elektrik boşalmasının parlak ışığı?","Şimşek",["Şafak","Şelale","Şerare"]],
+  ["T","Sıcaklığı ölçen alet?","Termometre",["Terazi","Teleskop","Takometre"]],
+  ["U","Yan yatmış hâlde dönen buz devi gezegen?","Uranüs",["Uranyum","Ufuk","Uydu"]],
+  ["Ü","Canlıların yeni bireyler oluşturmasına ne denir?","Üreme",["Üre","Üretim","Üflenme"]],
+  ["V","C ve D gibi harflerle anılan besin öğesi?","Vitamin",["Virüs","Vakum","Volkan"]],
+  ["Y","Zekâsıyla bilinen, memeli deniz canlısı?","Yunus",["Yılan balığı","Yengeç","Yosun"]],
+  ["Z","En uzun boylu kara hayvanı?","Zürafa",["Zebra","Zebu","Zargana"]]
+ ]
+};
+let SORULAR, konu;
+
+const $ = id => document.getElementById(id);
+let durum, sira, kalan, kilit, saat, harfler;
+
+document.title = OYUN_ADI;
+document.querySelector(".ad img").alt = OYUN_ADI; // logo resmi: ad değişirse img/logo.webp de değişmeli
+const KONU_RESMI = { Tarih: "img/konu-tarih.webp", "Coğrafya": "img/konu-cografya.webp", Bilim: "img/konu-bilim.webp" };
+// sonuç ekranı resimleri önceden yüklensin
+["img/maskot-mutlu.webp", "img/maskot-uzgun.webp"].forEach(src => { new Image().src = src; });
+
+const karistir = a => { for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const ekran = id => ["giris","oyun","son"].forEach(e => $(e).hidden = e!==id);
+const say = d => durum.filter(x => x===d).length;
+
+function basla(){
+  clearInterval(saat);
+  durum = SORULAR.map(() => ""); sira = 0; kalan = SURE; kilit = false;
+  document.querySelectorAll(".harf").forEach(e => e.remove());
+  harfler = SORULAR.map(([h], i) => {
+    const e = document.createElement("div");
+    const aci = i / SORULAR.length * 2 * Math.PI - Math.PI/2;
+    e.className = "harf"; e.textContent = h;
+    e.style.left = 50 + 44*Math.cos(aci) + "%";
+    e.style.top = 50 + 44*Math.sin(aci) + "%";
+    $("cark").appendChild(e);
+    return e;
+  });
+  ekran("oyun"); goster(); sureYaz();
+  saat = setInterval(() => {
+    if (kilit) return; // cevap gösterilirken süre durur
+    kalan--; sureYaz();
+    if (kalan <= 0) bitir();
+  }, 1000);
+}
+
+function sureYaz(){ $("orta").style.setProperty("--oran", kalan/SURE*100 + "%"); $("sure").textContent = Math.floor(kalan/60) + ":" + String(kalan%60).padStart(2,"0"); }
+function boya(){ harfler.forEach((e,i) => e.className = "harf " + durum[i] + (i===sira ? " simdi" : "")); }
+
+function goster(){
+  const [harf, soru, dogru, yanlis] = SORULAR[sira];
+  boya();
+  $("puan").textContent = say("dogru") + " doğru";
+  $("soru").textContent = harf + " · " + soru;
+  $("siklar").replaceChildren(...karistir([dogru, ...yanlis]).map(metin => {
+    const b = document.createElement("button");
+    b.textContent = metin;
+    b.onclick = () => cevapla(b, metin === dogru);
+    return b;
+  }));
+  $("pas").disabled = false;
+}
+
+function cevapla(buton, dogruMu){
+  if (kilit) return;
+  kilit = true;
+  durum[sira] = dogruMu ? "dogru" : "yanlis";
+  buton.classList.add(durum[sira]);
+  if (!dogruMu) [...$("siklar").children].find(b => b.textContent === SORULAR[sira][2]).classList.add("dogru");
+  $("pas").disabled = true;
+  boya();
+  const tur = durum;
+  setTimeout(() => { if (tur !== durum) return; kilit = false; ilerle(); }, dogruMu ? 500 : 1200);
+}
+
+function ilerle(){
+  for (let k=1; k<=SORULAR.length; k++){
+    const i = (sira+k) % SORULAR.length;
+    if (durum[i] === "" || durum[i] === "pas"){ sira = i; goster(); return; }
+  }
+  bitir();
+}
+
+$("pas").onclick = () => { if (!kilit){ durum[sira] = "pas"; ilerle(); } };
+
+function bitir(){
+  clearInterval(saat);
+  ekran("son");
+  const d = say("dogru"), y = say("yanlis");
+  $("sonbaslik").textContent = kalan <= 0 ? "Süre bitti!" : "Tur bitti!";
+  $("skor").textContent = d + " / " + SORULAR.length;
+  $("skor").style.setProperty("--oran", d/SORULAR.length*100 + "%");
+  $("maskot").src = d >= SORULAR.length / 2 ? "img/maskot-mutlu.webp" : "img/maskot-uzgun.webp";
+  $("maskot").style.animation = "none"; $("maskot").offsetWidth; $("maskot").style.animation = "";
+  $("ozet").textContent = d + " doğru · " + y + " yanlış · " + (SORULAR.length-d-y) + " boş";
+  $("paylas").textContent = "Skorumu paylaş";
+  $("yanlislar").replaceChildren(...SORULAR.flatMap(([h,s,c], i) => {
+    if (durum[i] === "dogru") return [];
+    const li = document.createElement("li");
+    li.textContent = h + " · " + s + " → " + c;
+    return [li];
+  }));
+}
+
+$("paylas").onclick = async () => {
+  const metin = OYUN_ADI + " (" + konu + "): 28'de " + say("dogru") + " yaptım. Sen kaç yaparsın?";
+  if (navigator.share) {
+    try { await navigator.share({ text: metin }); return; }
+    catch (e) { if (e.name === "AbortError") return; } // izin yoksa kopyalamayı dene
+  }
+  try { await navigator.clipboard.writeText(metin); $("paylas").textContent = "Kopyalandı"; }
+  catch (e) { $("paylas").textContent = "Paylaşılamadı"; }
+};
+
+$("konular").replaceChildren(...Object.keys(KONULAR).map(ad => {
+  const b = document.createElement("button");
+  b.className = "ana";
+  if (KONU_RESMI[ad]) b.append(Object.assign(document.createElement("img"), { src: KONU_RESMI[ad], alt: "" }));
+  b.append(ad);
+  b.onclick = () => { konu = ad; SORULAR = KONULAR[ad]; basla(); };
+  return b;
+}));
+$("degistir").onclick = () => ekran("giris");
+// kendi sitesinde ana ekrana eklenebilsin; izin olmayan yerde (önizleme, claude.ai) sessizce geçer
+try { if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {}); } catch (e) {}
+$("tekrar").onclick = basla;
+</script>
+</body>
+</html>
