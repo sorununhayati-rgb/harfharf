@@ -58,7 +58,9 @@ h1.ad{font-size:15px;margin:0}
 #konular h2{grid-column:1/-1;text-align:left;font-size:16px;margin:10px 4px -2px}
 #konular .kart{display:flex;flex-direction:column;align-items:flex-start;text-align:left;border-radius:22px;padding:16px;min-width:0}
 #konular .kart svg{width:46px;height:46px;padding:11px;border-radius:15px;margin-bottom:12px;color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent)}
-#konular .kart small{font-size:11px;color:var(--c);font-weight:600}
+#konular .kart b{font-size:15px;line-height:1.3}
+#konular .kart small{font-size:11px;color:var(--soluk);font-weight:500;margin-top:4px}
+#pencere .liste{margin-top:12px}
 #cark{position:relative;width:min(100%,380px,42vh);aspect-ratio:1;margin:10px auto 6px;container-type:inline-size}
 .harf{position:absolute;width:8.6cqw;height:8.6cqw;border-radius:50%;display:grid;place-items:center;transform:translate(-50%,-50%);font-size:3.8cqw;font-weight:600;color:var(--soluk);background:var(--yuzey);box-shadow:var(--golge);transition:transform .18s,background .18s}
 .harf.dogru{background:var(--dz);color:var(--dogru)}
@@ -76,7 +78,7 @@ h1.ad{font-size:15px;margin:0}
 #siklar button.yanlis,#gunlukSiklar button.yanlis{background:var(--yz);border-color:var(--yanlis)}
 #jokerler{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}
 #jokerler button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 2px;font-size:12px;border-radius:20px}
-#jokerler button>svg{color:var(--vurgu)}
+#jokerler .resim{width:38px;height:38px}
 #jokerler span{display:flex;align-items:center;gap:4px;color:var(--soluk);font-size:11px}
 #jokerler .para{width:14px;height:14px}
 #jokerler button:disabled,#siklar button:disabled:not(.dogru):not(.yanlis){opacity:.4}
@@ -132,6 +134,7 @@ h1.ad{font-size:15px;margin:0}
     <div class="liste">
       <button id="modSolo" style="--c:#f5702f"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span>Tek başına<small>Karışık sorular, rekorunu kır</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       <button id="modRakip" style="--c:#6d7df5"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg><span>Rakibe karşı<small>Kolay, orta, zor</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button id="modKupa" style="--c:#d9a11e"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 01-10 0zM7 6H4c0 3 1 4 3 4M17 6h3c0 3-1 4-3 4M12 14v4M8 21h8M9 21c0-2 1-3 3-3s3 1 3 3"/></svg><span>Kupa<small id="kupaYazi"></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       <button id="modMeydan" style="--c:#2fb89a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l9-9M20 20L7 7V4H4v3h3M13 11l4-4h3V4h-3v3"/></svg><span>Meydan oku<small>Aynı sorular, kim daha iyi</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
     <div id="konular"></div>
@@ -305,9 +308,9 @@ const CUZDAN = { altin: 50, rozet: [] };
 try { Object.assign(CUZDAN, JSON.parse(localStorage.getItem(CUZDAN_KEY) || "{}")); } catch (e) {}
 const PARA = '<svg class="para" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#ffc233" stroke="#c98a00" stroke-width="1.6"/><circle cx="12" cy="12" r="6.5" fill="none" stroke="#c98a00" stroke-width="1.3"/><path d="M9.5 8.5v7M14.5 8.5v7M9.5 12h5" stroke="#8a5a00" stroke-width="1.8"/></svg>';
 const JOKER_GORUNUM = {
-  yari: ["Yarı yarıya", '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M14 8h5M14 12h7M14 16h5"/></svg>'],
-  sure: ["+30 saniye", '<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 10v6M9 13h6M9 2h6"/></svg>'],
-  sans: ["İkinci şans", '<svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 3v4h-4"/></svg>']
+  yari: ["Yarı yarıya", '<svg class="resim" viewBox="0 0 48 48" aria-hidden="true"><g stroke="none"><circle cx="24" cy="25.5" r="22" fill="#5a3fc0"/><circle cx="24" cy="23" r="22" fill="#8466ee"/><path d="M8 17a18 14 0 0132 0 24 18 0 00-32 0z" fill="#fff" opacity=".35"/><text x="24" y="28.5" font-size="13.5" fill="#fff" font-family="Sora,sans-serif" font-weight="800" text-anchor="middle">50:50</text></g></svg>'],
+  sure: ["+30 saniye", '<svg class="resim" viewBox="0 0 48 48" aria-hidden="true"><g stroke="none"><circle cx="24" cy="25.5" r="22" fill="#0f7a6c"/><circle cx="24" cy="23" r="22" fill="#1fb09b"/><path d="M8 17a18 14 0 0132 0 24 18 0 00-32 0z" fill="#fff" opacity=".35"/><g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="25" r="12.5"/><path d="M20 8h8M24 8v4.500"/></g><text x="24" y="29.5" font-size="11.5" fill="#fff" font-family="Sora,sans-serif" font-weight="800" text-anchor="middle">+30</text></g></svg>'],
+  sans: ["İkinci şans", '<svg class="resim" viewBox="0 0 48 48" aria-hidden="true"><g stroke="none"><circle cx="24" cy="25.5" r="22" fill="#b02f62"/><circle cx="24" cy="23" r="22" fill="#e5558a"/><path d="M8 17a18 14 0 0132 0 24 18 0 00-32 0z" fill="#fff" opacity=".35"/><path d="M24 36C13 29 11 23 13 18.5c2.5-5 8.500-4.500 11 0 2.500-4.500 8.500-5 11 0 2 4.500 0 10.500-11 17.500z" fill="#fff"/><text x="24" y="28" font-size="11" fill="#b02f62" font-family="Sora,sans-serif" font-weight="800" text-anchor="middle">2×</text></g></svg>']
 };
 const jokerCiz = (b, alt) => { const [ad, ikon] = JOKER_GORUNUM[b.dataset.j]; b.innerHTML = ikon + ad + "<span>" + alt + "</span>"; };
 function altinYaz(ek = 0) {
@@ -377,12 +380,14 @@ const say = d => durum.filter(x => x===d).length;
 
 function basla(){
   clearInterval(saat);
-  SORULAR = MOD.tip === "konu" ? soruSec(konu) : karisikSec(MOD.tohum);
+  SORULAR = MOD.tip === "konu" ? soruSec(konu) : karisikSec(MOD.tohum, MOD.konular);
   toplamSure = MOD.tip === "konu" || MOD.tip === "solo" ? AYAR.sure : 180;
   gecen = 0;
+  delete MOD.kod;
   $("jokerler").hidden = MOD.tip === "gunluk" || MOD.tip === "meydan"; // adil olsun diye jokersiz
   if (MOD.tip === "gunluk") gunlukIsle();
   turKazanc = 0; durum = SORULAR.map(() => ""); sira = 0; kalan = toplamSure; kilit = false; duraklat = false;
+  if (MOD.kupa !== undefined) konu = "Kupa · " + TURLAR[MOD.kupa][0];
   $("konuAdi").textContent = konu;
   document.querySelectorAll(".harf").forEach(e => e.remove());
   harfler = SORULAR.map(([h], i) => {
@@ -467,7 +472,7 @@ function bitir(){
   altinYaz(bonus);
   let kazanc = "+" + (turKazanc + bonus) + " altın kazandın.";
   if (d >= Math.ceil(SORULAR.length * 25 / 28) && MOD.tip === "konu" && !CUZDAN.rozet.includes(konu)) {
-    CUZDAN.rozet.push(konu); altinYaz(); rozetYaz();
+    CUZDAN.rozet.push(konu); altinYaz();
     kazanc += " Yeni rozet: " + konu + " Ustası!";
   }
   $("kazanc").textContent = kazanc;
@@ -490,27 +495,45 @@ $("paylas").onclick = async () => {
   catch (e) { $("paylas").textContent = "Paylaşılamadı"; }
 };
 
-let sonGrup = null;
-$("konular").replaceChildren(...Object.keys(KONULAR).flatMap(ad => {
-  const bilgi = KONU_BILGI[ad] || { renk: "#6d7df5" };
-  const parcalar = [];
-  if ((bilgi.grup || "") !== sonGrup) {
-    sonGrup = bilgi.grup || "";
-    parcalar.push(Object.assign(document.createElement("h2"), { textContent: sonGrup || "Konular" }));
-  }
-  const b = document.createElement("button");
-  b.className = "kart";
-  b.style.setProperty("--c", bilgi.renk);
-  b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + (bilgi.ikon || '<path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/>') + "</svg>";
-  b.append(Object.assign(document.createElement("b"), { textContent: ad }));
-  b.onclick = () => { konu = ad; MOD = { tip: "konu" }; basla(); };
-  b.append(Object.assign(document.createElement("small"), { hidden: true, textContent: "Usta" }));
-  b.dataset.konu = ad;
-  parcalar.push(b);
-  return parcalar;
-}));
-function rozetYaz() { document.querySelectorAll("#konular .kart").forEach(k => k.querySelector("small").hidden = !CUZDAN.rozet.includes(k.dataset.konu)); }
-rozetYaz(); altinYaz();
+// ana menüde kategoriler; listede olmayan yeni konu son kategoriye düşer
+const KATEGORILER = [
+  { ad: "Bilim", renk: "#6d7df5", ikon: "Bilim", konular: ["Bilim", "Kimya", "Biyoloji"] },
+  { ad: "Tarih & Coğrafya", renk: "#e08a3c", ikon: "Coğrafya", konular: ["Tarih", "Coğrafya"] },
+  { ad: "Kültür & Sanat", renk: "#d4649a", ikon: "Müzik", konular: ["Edebiyat", "Sinema", "Müzik"] },
+  { ad: "Genel & Spor", renk: "#2fb89a", ikon: "Genel Kültür", konular: ["Genel Kültür", "Spor"] }
+];
+KATEGORILER[3].konular.push(...Object.keys(KONULAR).filter(ad => !KATEGORILER.some(k => k.konular.includes(ad))));
+const simge = ad => '<svg viewBox="0 0 24 24" aria-hidden="true">' + (KONU_BILGI[ad]?.ikon || '<path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/>') + "</svg>";
+function kategoriAc(k) {
+  const konular = k.konular.filter(ad => KONULAR[ad]);
+  const karisik = konular.filter(ad => !KONU_BILGI[ad]?.grup);
+  const liste = Object.assign(document.createElement("div"), { className: "liste" });
+  liste.append(...konular.map(ad => {
+    const b = document.createElement("button");
+    b.style.setProperty("--c", KONU_BILGI[ad]?.renk || "#6d7df5");
+    b.innerHTML = simge(ad) + "<span></span>" + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+    const yazi = b.querySelector("span");
+    yazi.textContent = ad;
+    if (CUZDAN.rozet.includes(ad)) yazi.append(Object.assign(document.createElement("small"), { textContent: "Usta" }));
+    b.onclick = () => oynaMod(ad, { tip: "konu" });
+    return b;
+  }));
+  pencereAc(k.ad, dugme("Karışık oyna", "ana", () => oynaMod(k.ad, { tip: "solo", konular: karisik, get tohum() { return yeniTohum(); } })), liste);
+}
+$("konular").replaceChildren(
+  Object.assign(document.createElement("h2"), { textContent: "Kategoriler" }),
+  ...KATEGORILER.map(k => {
+    const b = document.createElement("button");
+    b.className = "kart";
+    b.style.setProperty("--c", k.renk);
+    b.innerHTML = simge(k.ikon) + "<b></b><small></small>";
+    b.querySelector("b").textContent = k.ad;
+    b.querySelector("small").textContent = k.konular.filter(ad => KONULAR[ad] && !KONU_BILGI[ad]?.grup).join(", ");
+    b.onclick = () => kategoriAc(k);
+    return b;
+  }));
+altinYaz();
+
 $("jokerler").onclick = e => {
   const b = e.target.closest("button"); if (!b || b.disabled || kilit || duraklat) return;
   const j = b.dataset.j;
@@ -606,9 +629,9 @@ function rastgele(tohum) {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
-function karisikSec(tohum) {
+function karisikSec(tohum, konular) {
   const r = rastgele(tohum);
-  const havuz = Object.keys(KONULAR).filter(ad => !KONU_BILGI[ad]?.grup).flatMap(ad => KONULAR[ad]);
+  const havuz = (konular || Object.keys(KONULAR).filter(ad => !KONU_BILGI[ad]?.grup)).flatMap(ad => KONULAR[ad]);
   return ALFABE.map(h => { const a = havuz.filter(s => s[0] === h); return a[Math.floor(r() * a.length)]; }).filter(Boolean);
 }
 const yeniTohum = () => Math.floor(Math.random() * 2 ** 30);
@@ -639,11 +662,31 @@ function modSonuc(d) {
   const ek = [];
   $("tekrar").hidden = MOD.tip === "gunluk" || (MOD.tip === "meydan" && !!MOD.hedef);
   $("paylas").textContent = "Skorumu paylaş";
+  $("tekrar").textContent = "Tekrar oyna";
   if (MOD.tip === "gunluk") { gunluk.skor = d; gunlukKaydet(); gunlukYaz(); }
   if (MOD.tip === "rakip") {
     const r = rakipSkor(toplamSure);
     $("sonbaslik").textContent = d > r ? "Kazandın!" : d < r ? "Rakip kazandı" : "Berabere";
     ek.push("Rakip (" + MOD.seviye.toLowerCase() + "): " + r + "/28");
+    if (MOD.kupa === undefined) MOD = rakipMod(MOD.seviye); // tekrar oynayınca yeni sorular
+    else {
+      const m = MOD.kupa;
+      if (d > r && m === 2) {
+        CUZDAN.kupa = (CUZDAN.kupa || 0) + 1; altinYaz(100); kupaYaz();
+        $("sonbaslik").textContent = "Kupa senin!";
+        ek.push("Şampiyonluk ödülü: +100 altın.");
+        $("tekrar").textContent = "Yeni kupaya başla"; MOD = kupaMod(0);
+      } else if (d > r) {
+        $("sonbaslik").textContent = TURLAR[m][0] + " geçildi!";
+        $("tekrar").textContent = TURLAR[m + 1][0] + " maçına çık"; MOD = kupaMod(m + 1);
+      } else if (d === r) {
+        $("sonbaslik").textContent = "Berabere";
+        $("tekrar").textContent = "Maçı tekrarla"; MOD = kupaMod(m);
+      } else {
+        $("sonbaslik").textContent = "Elendin";
+        $("tekrar").textContent = "Kupaya baştan başla"; MOD = kupaMod(0);
+      }
+    }
   }
   if (MOD.tip === "meydan") {
     if (MOD.hedef) {
@@ -654,6 +697,7 @@ function modSonuc(d) {
       MOD.kod = [MOD.tohum.toString(36), d, gecen].join("-").toUpperCase();
       ek.push("Meydan okuma kodun: " + MOD.kod);
       $("paylas").textContent = "Kodu arkadaşına gönder";
+      MOD = { ...MOD, tohum: yeniTohum() };
     }
   }
   if (ek.length) $("kazanc").textContent += " " + ek.join(" ");
@@ -663,6 +707,13 @@ function paylasMetni() {
   return OYUN_ADI + " (" + konu + "): 28'de " + say("dogru") + " yaptım. Sen kaç yaparsın?";
 }
 
+const rakipMod = seviye => ({ tip: "rakip", seviye, tohum: yeniTohum(), cevaplar: Array.from({ length: 28 }, () => Math.random() < RAKIP[seviye].oran) });
+// kupa: üç maçlık eleme, rakip her turda güçlenir
+const TURLAR = [["Çeyrek final", "Kolay"], ["Yarı final", "Orta"], ["Final", "Zor"]];
+const kupaMod = m => ({ ...rakipMod(TURLAR[m][1]), kupa: m });
+function kupaYaz() { $("kupaYazi").textContent = CUZDAN.kupa ? "Kazandığın kupa: " + CUZDAN.kupa : "3 maç kazan, 100 altın al"; }
+kupaYaz();
+$("modKupa").onclick = () => { ses("tikla"); oynaMod("Kupa · " + TURLAR[0][0], kupaMod(0)); };
 const dugme = (yazi, sinif, tikla) => Object.assign(document.createElement("button"), { textContent: yazi, className: sinif, onclick: tikla });
 function pencereAc(baslik, ...icerik) {
   ses("tikla");
@@ -673,7 +724,7 @@ function pencereAc(baslik, ...icerik) {
 $("gunlukAc").onclick = () => oynaMod("Günün Turu", { tip: "gunluk", tohum: gunNo() });
 $("modSolo").onclick = () => oynaMod("Karışık", { get tohum() { return yeniTohum(); }, tip: "solo" });
 $("modRakip").onclick = () => pencereAc("Rakibini seç", ...Object.keys(RAKIP).map(seviye => dugme(seviye, "ana ikincil", () => {
-  oynaMod("Rakibe karşı", { tip: "rakip", seviye, tohum: yeniTohum(), cevaplar: Array.from({ length: 28 }, () => Math.random() < RAKIP[seviye].oran) });
+  oynaMod("Rakibe karşı", rakipMod(seviye));
 })));
 $("modMeydan").onclick = () => {
   const kutu = Object.assign(document.createElement("input"), { placeholder: "Gelen kodu yaz", maxLength: 20, autocomplete: "off" });
