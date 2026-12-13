@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://harfharf.com.tr/sitemap.xml
