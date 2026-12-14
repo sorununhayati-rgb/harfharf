@@ -60,7 +60,8 @@ const kartlar = KARTLAR.map((k, i) => {
   const nesne = b.querySelector(".knesne"); nesne.style.backgroundImage = "url(img/3b/" + k.nesne + ".webp)";
   let y0 = null, x0, dy = 0;
   b.onpointerdown = e => { if (mesgul || e.button) return; y0 = e.clientY; x0 = e.clientX; dy = 0; b.setPointerCapture(e.pointerId); new Image().src = "img/3b/" + k.nesne + "-don.webp"; };
-  b.onpointermove = e => {
+  const ustte = e => { if (e.pointerType === "mouse") b.classList.add("ust"); };
+  b.onpointermove = e => { ustte(e);
     if (y0 === null || mesgul) return;
     dy = Math.min(0, e.clientY - y0); if (dy < -190) dy = -190 + (dy + 190) * .3;
     const g = -dy / 190;
@@ -70,6 +71,7 @@ const kartlar = KARTLAR.map((k, i) => {
   };
   b.onpointerup = () => { if (y0 === null) return; y0 = null; if (dy < -70 || dy > -6) kartCek(i); else yerlestir(); };
   b.onpointercancel = () => { y0 = null; yerlestir(); };
+  b.onpointerenter = ustte; b.onpointerleave = () => b.classList.remove("ust"); // fareyle kalkma
   b.onclick = e => { if (e.detail === 0) kartCek(i); }; // klavye
   $("deste").append(b);
   return b;
