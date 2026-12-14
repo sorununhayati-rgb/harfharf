@@ -20,7 +20,7 @@ const uyeIsaretli = () => { try { return localStorage.getItem(UYE_KEY) === "1"; 
 const hataPencere = (e, tekrar) => pencereAc("Olmadı", yazi(e.message || e), ...(tekrar ? [dugme("Tekrar dene", "ana", tekrar)] : []));
 
 // ---- kupa ve lig (sınırlar sunucudaki ortak.js ile aynı) ----
-const LIGLER = [["Bronz", 0, 0, "bronz"], ["Gümüş", 200, 50, "gumus"], ["Altın", 500, 100, "altin"], ["Elmas", 900, 200, "elmas"], ["Efsane", 1400, 500, "efsane"]]
+const LIGLER = [["Bronz", 0, 0, "bronz"], ["Gümüş", 200, 50, "gumus"], ["Altın", 500, 100, "altin"], ["Elmas", 1000, 200, "elmas"], ["Efsane", 1800, 500, "efsane"], ["Veteran", 3000, 1000, "veteran"]]
   .map(([ad, sinir, odul, resim]) => ({ ad, sinir, odul, resim }));
 const ligi = kupa => LIGLER.findLast(l => kupa >= l.sinir);
 const ligResim = (l, sinif = "ligResim") => el("img", { src: "img/3b/lig-" + l.resim + ".webp", alt: l.ad + " ligi", className: sinif });
@@ -32,12 +32,12 @@ function ligKart(kupa, fark) {
   return el("div", { className: "ligKart" }, ligResim(l), el("div", {},
     el("b", { textContent: l.ad + " ligi" }),
     el("span", { className: "kupaSayi" }, kupaSimge(), String(kupa), ...(fark ? [el("em", { className: fark > 0 ? "arti" : "eksi", textContent: (fark > 0 ? "+" : "−") + Math.abs(fark) })] : [])),
-    el("span", { className: "yol" }, cubuk), el("small", { textContent: ust ? ust.ad + " ligine " + (ust.sinir - kupa) + " kupa" : "En üst ligdesin" })));
+    el("span", { className: "yol" }, cubuk), el("small", { textContent: ust ? ust.ad + " ligine " + (ust.sinir - kupa) + " kupa" : "En tepedesin" })));
 }
 function ligPencere() {
   iste("/ben").then(b => { BEN = b; const su = ligi(b.kupa);
     pencereAc("Kupam ve ligim", ligKart(b.kupa), el("ol", { className: "ligler" }, ...LIGLER.map(l => el("li", { className: l === su ? "ben" : "" }, ligResim(l), el("span", { textContent: l.ad }), el("i", {}, kupaSimge(), String(l.sinir)), el("i", {}, ...(l.odul ? [el("span", { className: "para" }), String(l.odul)] : []))))),
-      yazi("Gerçek rakibi yenince 20-40 kupa kazanırsın, yenilince 10-30 kupa düşersin. Bronz liginde kayıp yarıya iner. Bilgisayarı yenmek 10 kupa, günde ilk 5 maç. Arkadaş davetinde kupa değişmez.", "not"),
+      yazi("Gerçek rakibi yenince 20-40 kupa kazanırsın. Yenilince kupan düşer, ligin yükseldikçe kayıp da büyür. Efsane ve Veteran liginde yalnız gerçek rakip kupa kazandırır. Arkadaş davetinde kupa değişmez.", "not"),
       dugme("Kupa sıralaması", "ana ikincil", () => siralamaPencere("kupa"))); },
     e => e.durum === 401 ? (BEN = null, uyeIsaret(false), girisPencere(ligPencere)) : hataPencere(e, ligPencere));
 }
