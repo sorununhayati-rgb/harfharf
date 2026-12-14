@@ -298,6 +298,8 @@ function KONU(ad, metin) {
 <script src="sorular/biyoloji-ek.js"></script>
 <script src="sorular/spor.js"></script>
 <script src="sorular/spor-ek.js"></script>
+<script src="sorular/mitoloji.js"></script>
+<script src="sorular/yemek.js"></script>
 <script src="sorular/besiktas.js"></script>
 <script src="sorular/fenerbahce.js"></script>
 <script src="sorular/galatasaray.js"></script>
@@ -387,6 +389,8 @@ const KONU_BILGI = {
   "Genel Kültür": { renk: "#d9a11e", ikon: '<path d="M9 18h6M10 21h4M12 3a6 6 0 00-4 10.5c.8.8 1 1.5 1 2.500h6c0-1 .2-1.700 1-2.500A6 6 0 0012 3z"/>' },
   "Biyoloji": { renk: "#27b6b0", ikon: '<path d="M5 19C4 10 10 4 20 4c0 10-6 16-15 15zM5 19l9-9"/>' },
   "Spor": { renk: "#4aa3df", ikon: '<circle cx="12" cy="12" r="9"/><path d="M12 8l4 3-1.500 4.500h-5L8 11zM12 8V3M16 11l4.500-1.500M14.500 15.500l3 4M9.500 15.500l-3 4M8 11L3.500 9.500"/>' },
+  "Mitoloji": { renk: "#c58be0", ikon: '<path d="M13 2L5 14h6l-1 8 9-13h-6z"/>' },
+  "Yemek": { renk: "#ef7d57", ikon: '<path d="M4 11h16a8 8 0 01-16 0zM8 21h8M9 3c-1 2 1 3 0 5M13 3c-1 2 1 3 0 5"/>' },
   "Beşiktaş": { renk: "#8d96a3", grup: "Takımlar" },
   "Fenerbahçe": { renk: "#d9a11e", grup: "Takımlar" },
   "Galatasaray": { renk: "#e0663c", grup: "Takımlar" },
@@ -542,8 +546,8 @@ $("paylas").onclick = async () => {
 const KATEGORILER = [
   { kod: "bilim", ad: "Bilim", renk: "#6d7df5", ikon: "Bilim", konular: ["Bilim", "Kimya", "Biyoloji"] },
   { kod: "tarih", ad: "Tarih & Coğrafya", renk: "#e08a3c", ikon: "Coğrafya", konular: ["Tarih", "Coğrafya"] },
-  { kod: "sanat", ad: "Kültür & Sanat", renk: "#d4649a", ikon: "Müzik", konular: ["Edebiyat", "Sinema", "Müzik"] },
-  { kod: "genel", ad: "Genel & Spor", renk: "#2fb89a", ikon: "Genel Kültür", konular: ["Genel Kültür", "Spor"] }
+  { kod: "sanat", ad: "Kültür & Sanat", renk: "#d4649a", ikon: "Müzik", konular: ["Edebiyat", "Sinema", "Müzik", "Mitoloji"] },
+  { kod: "genel", ad: "Genel & Spor", renk: "#2fb89a", ikon: "Genel Kültür", konular: ["Genel Kültür", "Spor", "Yemek"] }
 ];
 KATEGORILER[3].konular.push(...Object.keys(KONULAR).filter(ad => !KATEGORILER.some(k => k.konular.includes(ad))));
 const simge = ad => '<svg viewBox="0 0 24 24" aria-hidden="true">' + (KONU_BILGI[ad]?.ikon || '<path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/>') + "</svg>";
