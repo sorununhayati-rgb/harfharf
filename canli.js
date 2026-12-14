@@ -36,7 +36,7 @@ function girisPencere(is) {
   const icerik = [yazi("Canlı maç ve sıralama için giriş yap. Diğer oyunlar girişsiz oynanır.")];
   // Google, Instagram ve Facebook'un kendi tarayıcısında girişe izin vermiyor
   if (/Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|; wv\)/i.test(navigator.userAgent)) {
-    const kopyala = dugme("Bağlantıyı kopyala", "ana", async () => { try { await navigator.clipboard.writeText(location.origin + "/" + location.search); kopyala.textContent = "Kopyalandı"; } catch (e) { kopyala.textContent = "harfharf.com.tr"; } });
+    const kopyala = dugme("Bağlantıyı kopyala", "ana", async () => { try { await navigator.clipboard.writeText(location.origin + location.pathname + location.search); kopyala.textContent = "Kopyalandı"; } catch (e) { kopyala.textContent = "harfharf.com.tr"; } });
     return pencereAc("Tarayıcıda aç", yazi("Google girişi bu uygulamanın içinde çalışmıyor. Sağ üstteki üç noktaya dokun, “Tarayıcıda aç” seçeneğini seç."), kopyala);
   }
   pencereAc("Giriş yap", ...icerik, yer, uyari, el("p", { className: "not", innerHTML: 'Şifre, e-posta ve gerçek adın tutulmaz. 13 yaşından küçükler üye olamaz. <a href="gizlilik.html">Gizlilik</a>' }));
