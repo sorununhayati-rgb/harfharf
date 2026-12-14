@@ -24,3 +24,8 @@ a:focus-visible{outline:2px solid var(--vurgu);outline-offset:3px}
 .soruKart h3{font-weight:900;font-size:18px;line-height:1.35}.soruKart .siklar{font-size:14.5px;margin-top:5px}.soruKart .cevap{margin:9px 0 5px;color:var(--yazi)}.soruKart .cevap b{color:var(--vurgu)}
 .kutu.son{margin-top:44px}.kutu.son .oyna{margin-top:16px}
 @media(max-width:480px){.soruKart{grid-template-columns:1fr;gap:10px}.harfTop{width:42px;height:42px}}
+
+.yaziler{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin:14px 0 8px}
+main .yaziler a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:80px;padding:10px 14px 10px 20px;border-radius:24px;text-decoration:none;color:var(--y);background:linear-gradient(168deg,color-mix(in oklab,var(--c) 84%,#fff),var(--c) 45%,color-mix(in oklab,var(--c) 88%,#000))}
+.yaziler b{display:block;font-weight:900;font-size:17px;line-height:1.2;color:inherit}.yaziler small{display:block;font-size:13.5px;line-height:1.35;margin-top:3px}
+.yaziler img{width:56px;height:56px;object-fit:contain;flex:none}

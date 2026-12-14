@@ -159,3 +159,22 @@ main{padding:10px 14px 12px}
 }
 @keyframes paraDon{0.00%{background-position:0% 0.00%}4.17%{background-position:20% 0.00%}8.33%{background-position:40% 0.00%}12.50%{background-position:60% 0.00%}16.67%{background-position:80% 0.00%}20.83%{background-position:100% 0.00%}25.00%{background-position:0% 33.33%}29.17%{background-position:20% 33.33%}33.33%{background-position:40% 33.33%}37.50%{background-position:60% 33.33%}41.67%{background-position:80% 33.33%}45.83%{background-position:100% 33.33%}50.00%{background-position:0% 66.67%}54.17%{background-position:20% 66.67%}58.33%{background-position:40% 66.67%}62.50%{background-position:60% 66.67%}66.67%{background-position:80% 66.67%}70.83%{background-position:100% 66.67%}75.00%{background-position:0% 100.00%}79.17%{background-position:20% 100.00%}83.33%{background-position:40% 100.00%}87.50%{background-position:60% 100.00%}91.67%{background-position:80% 100.00%}95.83%{background-position:100% 100.00%}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
+
+/* ---- destenin altındaki site bölümü (uygulamada yok) ---- */
+body:not(.renkli) #giris:has(+#siteAlt:not([hidden])){--ust:184px;--a:clamp(44px,calc((100dvh - 48px - var(--ust))/(var(--n) + .25)),104px);height:calc(100dvh - 48px);min-height:512px}
+body.renkli #giris{height:100dvh}
+body.renkli #siteAlt{display:none}
+#siteAlt{animation:none;text-align:left;margin-top:28px;padding-bottom:20px}
+#siteAlt .asagi{display:flex;align-items:center;justify-content:center;gap:6px;height:48px;font-weight:700;font-size:14.5px;color:var(--soluk);text-decoration:none;touch-action:manipulation}
+#siteAlt .asagi svg{width:18px;height:18px}
+#siteAlt h2{font-size:24px;line-height:1.15;margin:34px 0 8px}#siteAlt .asagi+h2{margin-top:22px}
+#siteAlt h3{font-size:16.5px;font-weight:700;margin:16px 0 0}
+#siteAlt p{font-size:15.5px;line-height:1.6;margin:6px 0}
+#siteAlt p a,#siteAlt nav a{color:var(--vurgu)}
+#siteAlt nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:30px;padding-top:14px;border-top:1px solid var(--cizgi);font-size:14px}#siteAlt nav a{padding:8px 0}
+.yaziler{display:grid;gap:10px;margin:18px 0 8px}
+.yaziler a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:80px;padding:10px 14px 10px 20px;border-radius:24px;text-decoration:none;color:var(--y);background:linear-gradient(168deg,color-mix(in oklab,var(--c) 84%,#fff),var(--c) 45%,color-mix(in oklab,var(--c) 88%,#000));box-shadow:inset 0 2px 1px -1px #ffffffa6,0 10px 18px -12px #000000a0}
+.yaziler b{display:block;font-weight:900;font-size:18px;line-height:1.2}.yaziler small{display:block;font-size:13.5px;line-height:1.35;margin-top:3px}
+.yaziler img{width:60px;height:60px;object-fit:contain;flex:none;filter:drop-shadow(-3px 6px 4px #0005)}
+.yaziler a:focus-visible,#siteAlt a:focus-visible{outline:3px solid var(--vurgu);outline-offset:3px}
+@media(max-height:720px){body:not(.renkli) #giris:has(+#siteAlt:not([hidden])){--ust:150px}#siteAlt{margin-top:12px}}
