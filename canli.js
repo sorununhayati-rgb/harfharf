@@ -1,7 +1,7 @@
 // Üyelik, canlı 1v1 ve sıralama. index.html'deki oyunun üstüne kurulur; puanı ve doğru cevabı sunucu bilir.
-const GOOGLE_ID = ""; // Google girişi numarası (gizli değil), yayında yazılacak
 const YEREL = location.hostname === "localhost";
 const API = YEREL ? "http://localhost:8787" : "https://api.harfharf.com.tr";
+const GOOGLE_ID = YEREL ? "" : "451774078061-tagtq2np7rvhpj5570dbvnun9tv0htdt.apps.googleusercontent.com"; // Google girişi numarası, gizli değil
 const UYE_KEY = "harfharf-uye";
 let BEN = null, lobi = null, oda = null, davetBekliyor = false;
 
