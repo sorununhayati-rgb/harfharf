@@ -4,9 +4,9 @@ const GUNLUK_KART = { renk: "#2a2638", yazi: "#fff", nesne: "para" };
 const OYNA_KART = { ad: "Oyna", alt: "Karışık, rakip, kupa, meydan", renk: "#6b2fd6", yazi: "#fff", nesne: "kupa", liste: () => [
   ["Karışık oyna", "Bütün konular, rekorunu kır", modlar.solo], ["Rakibe karşı", "Bilgisayar: kolay, orta, zor", modlar.rakip],
   ["Kupa", kupaYazi(), modlar.kupa], ["Meydan oku", "Aynı sorular, kim daha iyi", modlar.meydan]] };
-const CANLI_KART = { ad: "Canlı 1v1", alt: "Gerçek rakiple aynı anda yarış", renk: "#e4002b", yazi: "#fff", nesne: "simsek", liste: () => [
-  ["Rakip bul", "", () => uyeyle(eslesPencere)], ["Arkadaşını çağır", "", () => uyeyle(davetPencere)], ["Davet koduyla katıl", "", () => uyeyle(canliPencere)],
-  ["Sıralama", "Haftanın ve ayın en iyileri", () => siralamaPencere()], ["Hesabım", "", () => uyeyle(hesapPencere)]] };
+const CANLI_KART = { ad: "Dereceli Mod", alt: "Rakibini yen, kupa topla, lig atla", renk: "#e4002b", yazi: "#fff", nesne: "simsek", liste: () => [
+  ["Rakip bul", "", () => uyeyle(eslesPencere)], ["Arkadaşını çağır", "Dostluk maçı, kupa değişmez", () => uyeyle(davetPencere)], ["Davet koduyla katıl", "", () => uyeyle(canliPencere)],
+  ["Kupam ve ligim", "Kazan, kupa topla, lig atla", () => uyeyle(ligPencere)], ["Sıralama", "Haftanın ve ayın en iyileri", () => siralamaPencere()], ["Hesabım", "", () => uyeyle(hesapPencere)]] };
 const KARTLAR = [...(CANLI_VAR ? [CANLI_KART] : []), OYNA_KART, ...KATEGORILER.map(k => ({ ...k, alt: k.alt || k.konular.filter(ad => ad !== k.ad).join(", "), liste: () => {
   const konular = k.konular.filter(ad => KONULAR[ad]), karisik = konular.filter(ad => !KONU_BILGI[ad]?.grup);
   return [...(karisik.length > 1 ? [["Karışık oyna", "", () => oynaMod(k.ad, { tip: "solo", konular: karisik, get tohum() { return yeniTohum(); } })]] : []),
@@ -77,14 +77,14 @@ const kartlar = KARTLAR.map((k, i) => {
 $("giris").style.setProperty("--n", kartlar.length);
 function yerlestir() {
   for (const k of kartlar) for (const e of [k, k.querySelector(".knesne")]) {
-    e.style.transition = "transform .35s cubic-bezier(.2,1.4,.4,1)"; e.style.transform = ""; setTimeout(() => e.style.transition = "", 380);
+    e.style.transition = "transform .35s cubic-bezier(.2,1.4,.4,1),translate .28s,scale .28s,rotate .28s"; e.style.transform = ""; setTimeout(() => e.style.transition = "", 380);
   }
 }
 const cekme = b => Math.min(250, b.offsetTop + 20); // kart desteden ne kadar yükselsin
 
 async function kartCek(i) {
   if (mesgul || acikKart !== null) return;
-  mesgul = true; acikKart = i; ses("tikla"); titret(12);
+  mesgul = true; acikKart = i; $("deste").classList.add("cekili"); ses("tikla"); titret(12);
   const k = KARTLAR[i], b = kartlar[i], nesne = b.querySelector(".knesne"), E = $("giris").getBoundingClientRect(), yuk = cekme(b);
   kartlar.forEach((d, j) => { if (j > i) oynat(d, [{ transform: d.style.transform || "none" }, { transform: "translateY(26px)" }], { duration: 260 }); });
   await oynat(b, [{ transform: b.style.transform || "none" }, { transform: "translateY(" + -yuk + "px) rotate(-2.5deg)" }], { duration: 280, easing: "cubic-bezier(.3,.7,.3,1.15)" }).finished.catch(() => {});
@@ -111,18 +111,18 @@ async function kartCek(i) {
 }
 /** Desteyi ilk hâline döndürür. index.html'deki ekran("giris") de çağırır. */
 function desteSifirla() {
-  don(0); kaplamaAc(false); renkVer(null); acikKart = null; mesgul = false;
+  don(0); kaplamaAc(false); renkVer(null); acikKart = null; mesgul = false; $("deste").classList.remove("cekili");
   for (const k of kartlar) { for (const e of [k, k.querySelector(".knesne")]) { durdur(e); e.style.transform = ""; } k.style.zIndex = ""; }
 }
 async function kartBirak() {
   if (mesgul || acikKart === null) return;
   const b = kartlar[acikKart], yuk = cekme(b), E = $("giris").clientHeight;
-  ses("tikla"); desteSifirla(); mesgul = true; b.style.zIndex = 30;
+  ses("tikla"); desteSifirla(); mesgul = true; $("deste").classList.add("cekili"); b.style.zIndex = 30;
   await oynat(b, [{ transform: "translateY(" + -b.offsetTop + "px)", height: E + "px" }, { transform: "translateY(" + -yuk + "px)", height: b.offsetHeight + "px" }], { duration: 240 }).finished.catch(() => {});
   if (!mesgul) return;
   b.style.zIndex = "";
   await oynat(b, [{ transform: "translateY(" + -yuk + "px)" }, { transform: "none" }], { duration: 240 }).finished.catch(() => {});
-  if (mesgul) { durdur(b); mesgul = false; }
+  if (mesgul) { durdur(b); mesgul = false; $("deste").classList.remove("cekili"); }
   b.focus({ preventScroll: true });
 }
 $("acGeri").onclick = kartBirak;

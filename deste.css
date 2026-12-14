@@ -17,6 +17,16 @@ h1,h2{font-weight:900;letter-spacing:-.03em}
 .ikon{border:0;border-radius:15px;background:var(--tas);color:var(--tasY);box-shadow:inset 0 2px 0 var(--tasIsik),0 4px 9px -3px #0007}
 .kart{position:absolute;left:6px;right:6px;top:calc(74px + var(--i)*var(--a));height:74%;border:0;border-radius:32px;padding:0;background:linear-gradient(168deg,color-mix(in oklab,var(--c) 84%,#fff),var(--c) 26%,color-mix(in oklab,var(--c) 88%,#000));color:var(--y);text-align:left;z-index:var(--i);will-change:transform;touch-action:none;user-select:none;-webkit-user-select:none;transition:none;box-shadow:inset 0 3px 1px -1px #ffffffa6,inset 0 -1px 0 #0003,inset 2px 0 1px -1px #ffffff40,inset -3px 0 3px -1px #00000030,0 -3px 5px #0000002e,0 -14px 26px -6px #00000059}
 .kart:active:not(:disabled){transform:none}
+/* fare üstüne gelince kart desteden biraz yükselir (translate: çekme animasyonunun transform'una karışmaz) */
+@media (hover:hover) and (pointer:fine){
+.kart,.knesne{transition:translate .28s cubic-bezier(.2,1.5,.4,1),scale .28s cubic-bezier(.2,1.5,.4,1),rotate .28s cubic-bezier(.2,1.5,.4,1)}
+#deste:not(.cekili) .kart:hover{translate:0 -18px}
+#deste:not(.cekili) .kart:hover~.kart{translate:0 6px}
+#deste:not(.cekili) .kart:hover .knesne{translate:0 -6px;scale:1.16;rotate:-7deg}
+#deste:not(.cekili) .kart:first-child:hover{translate:0 -9px}
+#deste:not(.cekili) .kart:first-child:hover .knesne{translate:0 7px}
+}
+@media (prefers-reduced-motion:reduce){.kart,.knesne{transition:none}}
 .kart:focus-visible{outline:3px solid #fff;outline-offset:-6px}
 .kyazi{position:absolute;left:24px;right:110px;top:calc(var(--a)*.17);pointer-events:none}
 .kyazi b{display:block;font-weight:900;font-size:clamp(18px,calc(var(--a)*.245),25px);letter-spacing:-.025em;line-height:1.1;text-shadow:0 2px 3px #0000002e;white-space:nowrap}
@@ -106,6 +116,28 @@ body.renkli #son p{color:inherit}
 .sira li,.kod,#pencere input:not(.anahtar){background:var(--yuzey);box-shadow:inset 0 2px 3px #00000026}
 .vs b{font-weight:900;font-size:19px}
 .sayac{font-weight:900}
+
+/* ---- kupa ve lig ---- */
+.kupaSimge{display:inline-block;width:20px;height:20px;background:url(img/3b/kupa.webp) center/contain no-repeat;vertical-align:-4px;margin-right:4px}
+.ligKart{display:flex;align-items:center;gap:14px;text-align:left;padding:12px 16px;margin:12px 0;border-radius:22px;color:var(--tasY);background:var(--tas);box-shadow:inset 0 2px 0 var(--tasIsik),0 10px 16px -8px #0007}
+.ligKart .ligResim{width:74px;height:74px;flex:none;filter:drop-shadow(-3px 7px 5px #0006)}
+.ligKart>div{flex:1;min-width:0}.ligKart b{display:block;font-weight:900;font-size:18px;line-height:1.2}
+.kupaSayi{font-weight:900;font-size:17px;font-variant-numeric:tabular-nums}
+.kupaSayi em{font-style:normal;margin-left:8px;padding:2px 9px;border-radius:20px;font-size:14px;color:#fff}.arti{background:#0a7540}.eksi{background:#a81a24}
+.yol{display:block;height:9px;border-radius:9px;margin:7px 0 5px;background:#00000033;overflow:hidden;box-shadow:inset 0 1px 2px #0005}
+.yol i{display:block;height:100%;border-radius:9px;background:linear-gradient(#ffd75a,#f5a300)}
+.ligKart small{font-size:13px;opacity:.85}
+.ligler{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.ligler li{display:grid;grid-template-columns:38px 1fr 74px 62px;align-items:center;gap:8px;padding:6px 12px;border-radius:14px;text-align:left;font-weight:700;background:var(--yuzey)}
+.ligler li.ben{box-shadow:inset 0 0 0 2px var(--vurgu)}
+.ligler .ligResim{width:36px;height:36px}.ligler i{font-style:normal;font-weight:900;font-size:15px;white-space:nowrap}.ligler .para{width:19px;height:19px;margin-right:4px;vertical-align:-4px}
+.ligKucuk{width:28px;height:28px;flex:none}
+.ligBuyuk{display:block;width:170px;height:170px;margin:4px auto 8px;filter:drop-shadow(-6px 16px 10px #0006);animation:ligGel .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes ligGel{from{transform:scale(.3) rotate(-25deg);opacity:0}}
+.odul{font-weight:900;font-size:22px;color:inherit}.odul .para{width:30px;height:30px;margin-right:8px}
+.vs .ligResim{display:block;width:70px;height:70px;margin:0 auto 6px;filter:drop-shadow(-3px 7px 5px #0006)}
+.vs .kupaSayi{display:block;margin-top:4px;font-size:15px}
+#kupaSonuc{width:100%}
 
 /* ---- kısa telefonlar ---- */
 @media(max-height:720px){
