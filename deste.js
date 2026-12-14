@@ -86,7 +86,7 @@ const cekme = b => Math.min(250, b.offsetTop + 20); // kart desteden ne kadar yÃ
 
 async function kartCek(i) {
   if (mesgul || acikKart !== null) return;
-  mesgul = true; acikKart = i; $("deste").classList.add("cekili"); ses("tikla"); titret(12);
+  scrollTo(0, 0); mesgul = true; acikKart = i; $("deste").classList.add("cekili"); ses("tikla"); titret(12);
   const k = KARTLAR[i], b = kartlar[i], nesne = b.querySelector(".knesne"), E = $("giris").getBoundingClientRect(), yuk = cekme(b);
   kartlar.forEach((d, j) => { if (j > i) oynat(d, [{ transform: d.style.transform || "none" }, { transform: "translateY(26px)" }], { duration: 260 }); });
   await oynat(b, [{ transform: b.style.transform || "none" }, { transform: "translateY(" + -yuk + "px) rotate(-2.5deg)" }], { duration: 280, easing: "cubic-bezier(.3,.7,.3,1.15)" }).finished.catch(() => {});

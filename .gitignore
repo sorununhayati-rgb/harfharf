@@ -5,3 +5,5 @@ __pycache__/
 kontrol.mjs
 gorsel_hazirla.py
 tablo_kes.py
+prof*/
+*.tmp
