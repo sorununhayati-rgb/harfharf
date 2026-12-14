@@ -123,6 +123,27 @@ h1.ad{font-size:15px;margin:0}
 .liste small{display:block;color:var(--soluk);font-weight:500;font-size:12px}
 #pencere{display:grid;gap:4px}
 #pencere input{font:600 16px Sora,system-ui,sans-serif;text-align:center;width:100%;margin-top:14px;padding:13px;border-radius:16px;border:1px solid var(--cizgi);background:var(--yuzey);color:var(--yazi);text-transform:uppercase}
+/* üyelik, canlı maç, sıralama */
+#pencere input.duz{text-transform:none}
+#pencere input.anahtar{width:50px;margin:0;padding:0;border:0;background:var(--yuzey2)}#pencere input.anahtar:checked{background:var(--vurgu)}
+#pencere a{color:var(--vurgu)}
+.uyari{color:var(--yanlis);font-weight:600;min-height:1.4em;margin-top:8px}
+.googleYer{display:grid;justify-items:center;min-height:44px;margin-top:14px}
+.ana.tehlike{color:var(--yanlis)}
+.arama{width:72px;height:72px;margin:18px auto;border-radius:50%;border:6px solid var(--yuzey2);border-top-color:var(--vurgu);animation:don 1s linear infinite}@keyframes don{to{transform:rotate(1turn)}}
+.kod{font-size:30px;font-weight:800;letter-spacing:.12em;padding:14px 0;border-radius:18px;background:var(--yuzey);margin:6px 0;user-select:all}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin:16px 0;font-size:17px;overflow-wrap:anywhere}.vs i{font-style:normal;font-weight:800;color:var(--vurgu)}.vs b{min-width:0}
+.sayac{font-size:72px;font-weight:800;line-height:1.2;min-height:87px;color:var(--vurgu)}
+.sekme{justify-content:center;margin-top:8px}
+.sira ol{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px;text-align:left}
+.sira li{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:var(--yuzey)}
+.sira li b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;background:var(--yuzey2)}
+.sira li span{flex:1;min-width:0;font-weight:600;overflow-wrap:anywhere}.sira li em{display:block;font-style:normal;font-size:11px;color:var(--vurgu)}
+.sira li i{font-style:normal;font-weight:800;font-variant-numeric:tabular-nums}
+.sira .ilk1 b{background:#ffc233;color:#4a3000}.sira .ilk2 b{background:#c9d1dc;color:#2a313c}.sira .ilk3 b{background:#d99058;color:#3a1c05}
+.sira li.ben{box-shadow:inset 0 0 0 2px var(--vurgu)}
+.taht{margin-top:12px;font-weight:600}
+#siklar button.secildi{border-color:var(--vurgu)}
 /* oyun ekranı */
 #cark{margin-top:8px}
 #cark::before{content:"";position:absolute;inset:1.500%;border-radius:50%;background:radial-gradient(closest-side,transparent 76%,color-mix(in srgb,var(--yuzey) 70%,transparent) 77%);box-shadow:var(--golge)}
@@ -175,6 +196,11 @@ body[data-kat="genel"]::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg
   <section id="giris">
     <div class="ustbar"><h1 class="ad" aria-label="Harf Harf"><span class="marka">HARF<span>HARF</span></span></h1><span class="bosluk"></span><span class="altin"></span><button class="ikon" id="temaAc" aria-label="Açık ya da koyu tema"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button><button class="ikon" id="ayarAc" aria-label="Ayarlar"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button></div>
     <div id="gunlukKart"><svg class="susu" viewBox="0 0 100 100" aria-hidden="true"><text x="50" y="9" text-anchor="middle" transform="rotate(0.0 50 50)">A</text><text x="50" y="9" text-anchor="middle" transform="rotate(12.9 50 50)">B</text><text x="50" y="9" text-anchor="middle" transform="rotate(25.7 50 50)">C</text><text x="50" y="9" text-anchor="middle" transform="rotate(38.6 50 50)">Ç</text><text x="50" y="9" text-anchor="middle" transform="rotate(51.4 50 50)">D</text><text x="50" y="9" text-anchor="middle" transform="rotate(64.3 50 50)">E</text><text x="50" y="9" text-anchor="middle" transform="rotate(77.1 50 50)">F</text><text x="50" y="9" text-anchor="middle" transform="rotate(90.0 50 50)">G</text><text x="50" y="9" text-anchor="middle" transform="rotate(102.9 50 50)">H</text><text x="50" y="9" text-anchor="middle" transform="rotate(115.7 50 50)">I</text><text x="50" y="9" text-anchor="middle" transform="rotate(128.6 50 50)">İ</text><text x="50" y="9" text-anchor="middle" transform="rotate(141.4 50 50)">J</text><text x="50" y="9" text-anchor="middle" transform="rotate(154.3 50 50)">K</text><text x="50" y="9" text-anchor="middle" transform="rotate(167.1 50 50)">L</text><text x="50" y="9" text-anchor="middle" transform="rotate(180.0 50 50)">M</text><text x="50" y="9" text-anchor="middle" transform="rotate(192.9 50 50)">N</text><text x="50" y="9" text-anchor="middle" transform="rotate(205.7 50 50)">O</text><text x="50" y="9" text-anchor="middle" transform="rotate(218.6 50 50)">Ö</text><text x="50" y="9" text-anchor="middle" transform="rotate(231.4 50 50)">P</text><text x="50" y="9" text-anchor="middle" transform="rotate(244.3 50 50)">R</text><text x="50" y="9" text-anchor="middle" transform="rotate(257.1 50 50)">S</text><text x="50" y="9" text-anchor="middle" transform="rotate(270.0 50 50)">Ş</text><text x="50" y="9" text-anchor="middle" transform="rotate(282.9 50 50)">T</text><text x="50" y="9" text-anchor="middle" transform="rotate(295.7 50 50)">U</text><text x="50" y="9" text-anchor="middle" transform="rotate(308.6 50 50)">Ü</text><text x="50" y="9" text-anchor="middle" transform="rotate(321.4 50 50)">V</text><text x="50" y="9" text-anchor="middle" transform="rotate(334.3 50 50)">Y</text><text x="50" y="9" text-anchor="middle" transform="rotate(347.1 50 50)">Z</text></svg><h1>Günün Turu</h1><p id="gunlukDurum"></p><button class="ana" id="gunlukAc">Başla</button></div>
+    <div id="canliListe"><h2 class="baslik2">Canlı</h2>
+    <div class="liste">
+      <button id="modCanli" style="--c:#ff5a6e"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L5 14h6l-1 8 9-13h-6z"/></svg><span>Canlı 1v1<small>Gerçek rakiple aynı anda yarış</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button id="modSira" style="--c:#d9a11e"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V11h5v10M9.500 21V4h5v17M15 21v-7h5v7"/></svg><span>Sıralama<small>Haftanın ve ayın en iyileri</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div></div>
     <h2 class="baslik2">Oyna</h2>
     <div class="liste">
       <button id="modSolo" style="--c:#f5702f"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span>Tek başına<small>Karışık sorular, rekorunu kır</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -443,11 +469,11 @@ const say = d => durum.filter(x => x===d).length;
 
 function basla(){
   clearInterval(saat);
-  SORULAR = MOD.tip === "konu" ? soruSec(konu) : karisikSec(MOD.tohum, MOD.konular);
+  SORULAR = MOD.tip === "konu" ? soruSec(konu) : MOD.tip === "canli" ? MOD.sorular : karisikSec(MOD.tohum, MOD.konular);
   toplamSure = MOD.tip === "konu" || MOD.tip === "solo" ? AYAR.sure : 180;
   gecen = 0;
   delete MOD.kod;
-  $("jokerler").hidden = MOD.tip === "gunluk" || MOD.tip === "meydan"; // adil olsun diye jokersiz
+  $("jokerler").hidden = ["gunluk", "meydan", "canli"].includes(MOD.tip); // adil olsun diye jokersiz
   if (MOD.tip === "gunluk") gunlukIsle();
   turKazanc = 0; durum = SORULAR.map(() => ""); sira = 0; kalan = toplamSure; kilit = false; duraklat = false;
   if (MOD.kupa !== undefined) konu = "Kupa · " + TURLAR[MOD.kupa][0];
@@ -467,6 +493,7 @@ function basla(){
   });
   ekran("oyun"); goster(); sureYaz();
   saat = setInterval(() => {
+    if (MOD.tip === "canli") return canliSaat();
     if (kilit || duraklat) return; // cevap gösterilirken ve menü açıkken süre durur
     kalan--; gecen++; sureYaz(); puanYaz();
     if (kalan > 0 && kalan <= 10) ses("tik");
@@ -482,10 +509,10 @@ function goster(){
   boya();
   puanYaz();
   $("soru").replaceChildren(Object.assign(document.createElement("small"), { textContent: harf + " İLE BAŞLIYOR" }), soru);
-  $("siklar").replaceChildren(...karistir([dogru, ...yanlis]).map(metin => {
+  $("siklar").replaceChildren(...(MOD.tip === "canli" ? yanlis : karistir([dogru, ...yanlis])).map((metin, k) => {
     const b = document.createElement("button");
     b.textContent = metin;
-    b.onclick = () => cevapla(b, metin === dogru);
+    b.onclick = () => MOD.tip === "canli" ? canliCevap(b, k) : cevapla(b, metin === dogru);
     return b;
   }));
   $("pas").disabled = false;
@@ -724,7 +751,7 @@ function gunlukYaz() {
 const RAKIP = { Kolay: { oran: .45, sn: 7 }, Orta: { oran: .65, sn: 5.5 }, Zor: { oran: .85, sn: 4.5 } };
 const rakipSkor = sn => MOD.cevaplar.slice(0, Math.floor(sn / RAKIP[MOD.seviye].sn)).filter(Boolean).length;
 function puanYaz() {
-  $("puan").textContent = say("dogru") + " doğru" + (MOD.tip === "rakip" ? " · rakip " + rakipSkor(gecen) : "");
+  $("puan").textContent = say("dogru") + " doğru" + (MOD.tip === "rakip" ? " · rakip " + rakipSkor(gecen) : MOD.tip === "canli" ? " · rakip " + rakipCanli() : "");
 }
 
 function modSonuc(d) {
@@ -769,6 +796,7 @@ function modSonuc(d) {
       MOD = { ...MOD, tohum: yeniTohum() };
     }
   }
+  if (MOD.tip === "canli") canliSonuc(d, ek);
   if (ek.length) $("kazanc").textContent += " " + ek.join(" ");
 }
 function paylasMetni() {
@@ -859,9 +887,10 @@ document.addEventListener("keydown", e => {
 });
 // uygulamadan çıkılınca (sekme gizlenince) oyun dursun
 document.addEventListener("visibilitychange", () => {
-  if (document.hidden && oyunda() && $("menu").hidden && $("ayarlar").hidden) $("menuAc").click();
+  if (document.hidden && oyunda() && MOD.tip !== "canli" && $("menu").hidden && $("ayarlar").hidden) $("menuAc").click();
 });
 </script>
+<script src="canli.js"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c4e9691e1962427cb09f9bb771d1651b"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
