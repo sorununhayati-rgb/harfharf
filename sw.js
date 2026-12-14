@@ -1,5 +1,5 @@
 // Harf Harf çevrimdışı önbellek. Oyunu güncelleyince SURUM'ü artır.
-const SURUM = "harfharf-22";
+const SURUM = "harfharf-23";
 const DOSYALAR = [
   "./", "index.html", "manifest.json", "canli.js", "deste.js", "deste.css", "img/3b/logo.webp", "img/3b/simsek.webp", "img/3b/atom.webp", "img/3b/tapinak.webp", "img/3b/kitap.webp", "img/3b/tv.webp", "img/3b/fincan.webp", "img/3b/top.webp", "img/3b/kupa.webp", "img/3b/para.webp", "img/3b/lig-bronz.webp", "img/3b/lig-gumus.webp", "img/3b/lig-altin.webp", "img/3b/lig-elmas.webp", "img/3b/lig-efsane.webp", "img/3b/lig-veteran.webp", "img/3b/para-kucuk-don.webp", "ikon-192.png", "ikon-512.png",
   "img/logo.webp", "img/arkaplan.jpg", "img/konu-tarih.webp", "img/konu-cografya.webp",
@@ -10,7 +10,7 @@ const DOSYALAR = [
 ];
 
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(SURUM).then(c => c.addAll(DOSYALAR)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(SURUM).then(c => c.addAll(DOSYALAR.map(d => new Request(d, { cache: "reload" })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", e => {
@@ -23,7 +23,7 @@ self.addEventListener("activate", e => {
 self.addEventListener("fetch", e => {
   if (e.request.method !== "GET") return;
   e.respondWith(
-    fetch(e.request)
+    fetch(e.request, new URL(e.request.url).origin === location.origin ? { cache: "no-cache" } : undefined) // 10 dakikalık tarayıcı hafızasını atla
       .then(yanit => {
         if (yanit.ok && new URL(e.request.url).origin === location.origin) {
           const kopya = yanit.clone();
