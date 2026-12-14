@@ -1,4 +1,4 @@
-// Üyelik, canlı 1v1 ve sıralama. index.html'deki oyunun üstüne kurulur; puanı ve doğru cevabı sunucu bilir.
+// Üyelik, Dereceli Mod (canlı maç) ve sıralama. index.html'deki oyunun üstüne kurulur; puanı ve doğru cevabı sunucu bilir.
 const YEREL = location.hostname === "localhost";
 const API = YEREL ? "http://localhost:8787" : "https://api.harfharf.com.tr";
 const GOOGLE_ID = YEREL ? "" : "451774078061-tagtq2np7rvhpj5570dbvnun9tv0htdt.apps.googleusercontent.com"; // Google girişi numarası, gizli değil
@@ -56,7 +56,7 @@ async function uyeyle(is) {
 function girisPencere(is) {
   const uyari = yazi("", "uyari"), yer = el("div", { className: "googleYer" });
   const bitti = async () => { try { uyeIsaret(true); BEN = await iste("/ben"); uyeyle(is); } catch (e) { uyeIsaret(false); uyari.textContent = e.message; } };
-  const icerik = [yazi("Canlı maç ve sıralama için giriş yap. Diğer oyunlar girişsiz oynanır.")];
+  const icerik = [yazi("Dereceli Mod ve sıralama için giriş yap. Diğer oyunlar girişsiz oynanır.")];
   // Google, Instagram ve Facebook'un kendi tarayıcısında girişe izin vermiyor
   if (/Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|; wv\)/i.test(navigator.userAgent)) {
     const kopyala = dugme("Bağlantıyı kopyala", "ana", async () => { try { await navigator.clipboard.writeText(location.origin + location.pathname + location.search); kopyala.textContent = "Kopyalandı"; } catch (e) { kopyala.textContent = "harfharf.com.tr"; } });
@@ -106,7 +106,7 @@ async function siralamaPencere(donem = "hafta") {
   const sekmeler = el("div", { className: "secenek sekme" }, ...Object.entries(DONEMLER).map(([k, ad]) => dugme(ad, k === donem ? "secili" : "", () => siralamaPencere(k))));
   const yer = el("div", { className: "sira" }, yazi("Yükleniyor…"));
   pencereAc("Sıralama", sekmeler, yer,
-    yazi(donem === "kupa" ? "Canlı maçları kazandıkça kupan artar, ligin yükselir." : "Her doğru 1 puan, gerçek rakibi yenmek 10 puan. " + { hafta: "Her pazartesi sıfırlanır.", ay: "Her ayın 1'inde sıfırlanır.", tum: "Hiç sıfırlanmaz." }[donem], "not"),
+    yazi(donem === "kupa" ? "Dereceli maçları kazandıkça kupan artar, ligin yükselir." : "Her doğru 1 puan, gerçek rakibi yenmek 10 puan. " + { hafta: "Her pazartesi sıfırlanır.", ay: "Her ayın 1'inde sıfırlanır.", tum: "Hiç sıfırlanmaz." }[donem], "not"),
     dugme(uyeIsaretli() ? "Hesabım" : "Giriş yap", "ana ikincil", () => uyeyle(hesapPencere)));
   let s; try { s = await iste("/siralama?donem=" + donem); } catch (e) { return yer.replaceChildren(yazi(e.message)); }
   const satir = x => el("li", { className: (x.ben ? "ben " : "") + (x.sira <= 3 ? "ilk" + x.sira : "") },
@@ -130,7 +130,7 @@ function canliPencere() {
   const kutu = el("input", { placeholder: "Davet kodu", maxLength: 8, autocomplete: "off" });
   kutu.setAttribute("aria-label", "Davet kodu");
   const uyari = yazi("", "uyari");
-  pencereAc("Canlı 1v1", yazi("İkinize de aynı 28 soru gelir. 3 dakikada daha çok bilen kazanır."),
+  pencereAc("Davet koduyla katıl", yazi("İkinize de aynı 28 soru gelir. Dostluk maçında kupa değişmez."),
     dugme("Rakip bul", "ana", eslesPencere), dugme("Arkadaşını çağır", "ana ikincil", davetPencere), kutu,
     dugme("Kodla katıl", "ana ikincil", () => { const k = kutu.value.trim().toLocaleUpperCase("en"); if (/^[A-HJ-NP-Z2-9]{8}$/.test(k)) odayaGir(k); else uyari.textContent = "Kod hatalı, kontrol et."; }), uyari);
 }
@@ -199,7 +199,7 @@ function macBasla(bu, m) {
     if (kalanSn > 0) { if (sayi.textContent !== String(kalanSn)) { sayi.textContent = kalanSn; ses("tik"); } return setTimeout(bekle, 100); }
     $("gunlukKapat").hidden = false;
     desteSifirla(); renkVer(CANLI_KART);
-    oynaMod("Canlı 1v1", { tip: "canli", oda: bu, bas, sure: m.sure, rakip: m.rakip, sorular: m.sorular.map(([h, s, siklar]) => [h, s, "", siklar]) });
+    oynaMod(m.dostluk ? "Dostluk Maçı" : "Dereceli Mod", { tip: "canli", oda: bu, bas, sure: m.sure, rakip: m.rakip, sorular: m.sorular.map(([h, s, siklar]) => [h, s, "", siklar]) });
     cevaplariKur(m);
   };
   bekle();
