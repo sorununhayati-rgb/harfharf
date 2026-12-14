@@ -224,6 +224,7 @@ body[data-kat="genel"]::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg
     <div id="skor"></div>
     <p id="ozet"></p>
     <p id="kazanc" aria-live="polite"></p>
+    <div id="kupaSonuc" hidden></div>
     <div id="dokum" aria-label="Harf dökümü"></div>
     <button class="ana" id="tekrar">Tekrar oyna</button>
     <button class="ana ikincil" id="paylas">Skorumu paylaş</button>
@@ -723,6 +724,7 @@ function puanYaz() {
 }
 
 function modSonuc(d) {
+  $("kupaSonuc").hidden = true;
   const ek = [];
   $("tekrar").hidden = MOD.tip === "gunluk" || (MOD.tip === "meydan" && !!MOD.hedef);
   $("paylas").textContent = "Skorumu paylaş";

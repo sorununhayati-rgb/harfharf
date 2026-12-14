@@ -19,6 +19,29 @@ const uyeIsaret = v => { try { v ? localStorage.setItem(UYE_KEY, "1") : localSto
 const uyeIsaretli = () => { try { return localStorage.getItem(UYE_KEY) === "1"; } catch (e) { return false; } };
 const hataPencere = (e, tekrar) => pencereAc("Olmadı", yazi(e.message || e), ...(tekrar ? [dugme("Tekrar dene", "ana", tekrar)] : []));
 
+// ---- kupa ve lig (sınırlar sunucudaki ortak.js ile aynı) ----
+const LIGLER = [["Bronz", 0, 0, "bronz"], ["Gümüş", 200, 50, "gumus"], ["Altın", 500, 100, "altin"], ["Elmas", 900, 200, "elmas"], ["Efsane", 1400, 500, "efsane"]]
+  .map(([ad, sinir, odul, resim]) => ({ ad, sinir, odul, resim }));
+const ligi = kupa => LIGLER.findLast(l => kupa >= l.sinir);
+const ligResim = (l, sinif = "ligResim") => el("img", { src: "img/3b/lig-" + l.resim + ".webp", alt: l.ad + " ligi", className: sinif });
+const kupaSimge = () => el("span", { className: "kupaSimge" });
+/** Amblem, kupa sayısı ve sıradaki lige kalan yol. */
+function ligKart(kupa, fark) {
+  const l = ligi(kupa), ust = LIGLER[LIGLER.indexOf(l) + 1], cubuk = el("i");
+  cubuk.style.width = (ust ? (kupa - l.sinir) / (ust.sinir - l.sinir) * 100 : 100) + "%";
+  return el("div", { className: "ligKart" }, ligResim(l), el("div", {},
+    el("b", { textContent: l.ad + " ligi" }),
+    el("span", { className: "kupaSayi" }, kupaSimge(), String(kupa), ...(fark ? [el("em", { className: fark > 0 ? "arti" : "eksi", textContent: (fark > 0 ? "+" : "−") + Math.abs(fark) })] : [])),
+    el("span", { className: "yol" }, cubuk), el("small", { textContent: ust ? ust.ad + " ligine " + (ust.sinir - kupa) + " kupa" : "En üst ligdesin" })));
+}
+function ligPencere() {
+  iste("/ben").then(b => { BEN = b; const su = ligi(b.kupa);
+    pencereAc("Kupam ve ligim", ligKart(b.kupa), el("ol", { className: "ligler" }, ...LIGLER.map(l => el("li", { className: l === su ? "ben" : "" }, ligResim(l), el("span", { textContent: l.ad }), el("i", {}, kupaSimge(), String(l.sinir)), el("i", {}, ...(l.odul ? [el("span", { className: "para" }), String(l.odul)] : []))))),
+      yazi("Gerçek rakibi yenince 20-40 kupa kazanırsın, yenilince 10-30 kupa düşersin. Bronz liginde kayıp yarıya iner. Bilgisayarı yenmek 10 kupa, günde ilk 5 maç. Arkadaş davetinde kupa değişmez.", "not"),
+      dugme("Kupa sıralaması", "ana ikincil", () => siralamaPencere("kupa"))); },
+    e => e.durum === 401 ? (BEN = null, uyeIsaret(false), girisPencere(ligPencere)) : hataPencere(e, ligPencere));
+}
+
 // ---- giriş ----
 /** Üye ve takma adı varsa işi yapar; yoksa önce giriş ekranlarını gösterir. */
 async function uyeyle(is) {
@@ -69,7 +92,7 @@ function adPencere(is) {
 }
 function hesapPencere() {
   const s = (ad, v) => el("div", { className: "satir" }, el("span", { textContent: ad }), el("span", { textContent: v.puan + " puan · " + v.galibiyet + " galibiyet" }));
-  iste("/ben").then(b => { BEN = b; pencereAc(b.ad, s("Bu hafta", b.hafta), s("Bu ay", b.ay), s("Tüm zamanlar", b.tum),
+  iste("/ben").then(b => { BEN = b; pencereAc(b.ad, ligKart(b.kupa), s("Bu hafta", b.hafta), s("Bu ay", b.ay), s("Tüm zamanlar", b.tum),
     dugme("Takma adı değiştir", "ana ikincil", () => adPencere(hesapPencere)),
     dugme("Çıkış yap", "ana ikincil", async () => { try { await iste("/cikis", "POST"); BEN = null; uyeIsaret(false); kapat("gunluk"); } catch (e) { hataPencere(e); } }),
     dugme("Hesabımı sil", "ana ikincil tehlike", () => pencereAc("Hesabın silinsin mi?", yazi("Takma adın ve bütün puanların kalıcı olarak silinir. Geri alınamaz."),
@@ -78,18 +101,18 @@ function hesapPencere() {
 }
 
 // ---- sıralama ----
-const DONEMLER = { hafta: "Bu hafta", ay: "Bu ay", tum: "Tüm zamanlar" };
+const DONEMLER = { hafta: "Hafta", ay: "Ay", tum: "Tümü", kupa: "Kupa" };
 async function siralamaPencere(donem = "hafta") {
   const sekmeler = el("div", { className: "secenek sekme" }, ...Object.entries(DONEMLER).map(([k, ad]) => dugme(ad, k === donem ? "secili" : "", () => siralamaPencere(k))));
   const yer = el("div", { className: "sira" }, yazi("Yükleniyor…"));
   pencereAc("Sıralama", sekmeler, yer,
-    yazi("Her doğru 1 puan, gerçek rakibi yenmek 10 puan. " + { hafta: "Her pazartesi sıfırlanır.", ay: "Her ayın 1'inde sıfırlanır.", tum: "Hiç sıfırlanmaz." }[donem], "not"),
+    yazi(donem === "kupa" ? "Canlı maçları kazandıkça kupan artar, ligin yükselir." : "Her doğru 1 puan, gerçek rakibi yenmek 10 puan. " + { hafta: "Her pazartesi sıfırlanır.", ay: "Her ayın 1'inde sıfırlanır.", tum: "Hiç sıfırlanmaz." }[donem], "not"),
     dugme(uyeIsaretli() ? "Hesabım" : "Giriş yap", "ana ikincil", () => uyeyle(hesapPencere)));
   let s; try { s = await iste("/siralama?donem=" + donem); } catch (e) { return yer.replaceChildren(yazi(e.message)); }
   const satir = x => el("li", { className: (x.ben ? "ben " : "") + (x.sira <= 3 ? "ilk" + x.sira : "") },
-    el("b", { textContent: x.sira }), el("span", {}, x.ad, ...(s.birinci?.ad === x.ad ? [el("em", { textContent: donem === "hafta" ? "Geçen haftanın birincisi" : "Geçen ayın birincisi" })] : [])), el("i", { textContent: x.puan }));
+    el("b", { textContent: x.sira }), el("span", {}, x.ad, ...(s.birinci?.ad === x.ad ? [el("em", { textContent: donem === "hafta" ? "Geçen haftanın birincisi" : "Geçen ayın birincisi" })] : [])), ...(donem === "kupa" ? [ligResim(ligi(x.puan), "ligKucuk")] : []), el("i", { textContent: x.puan }));
   yer.replaceChildren(...(s.birinci && !s.liste.some(x => x.ad === s.birinci.ad) ? [yazi((donem === "hafta" ? "Geçen haftanın" : "Geçen ayın") + " birincisi: " + s.birinci.ad + " (" + s.birinci.puan + ")", "taht")] : []),
-    s.liste.length ? el("ol", {}, ...s.liste.map(satir), ...(s.ben && !s.liste.some(x => x.ben) ? [satir(s.ben)] : [])) : yazi("Henüz kimse puan almadı. İlk sen ol!"));
+    s.liste.length ? el("ol", {}, ...s.liste.map(satir), ...(s.ben && !s.liste.some(x => x.ben) ? [satir(s.ben)] : [])) : yazi(donem === "kupa" ? "Henüz kimse kupa almadı. İlk sen ol!" : "Henüz kimse puan almadı. İlk sen ol!"));
 }
 
 // ---- canlı maç ----
@@ -161,13 +184,14 @@ function odaMesaj(bu, m) {
   if (m.t === "revans") { $("tekrar").textContent = "Rövanşı kabul et"; $("kazanc").textContent += " " + bu.rakipAd + " rövanş istiyor!"; }
   if (m.t === "oda") odayaGir(m.kod);
 }
+const vsKisi = (ad, kupa) => el("b", {}, ...(kupa == null ? [] : [ligResim(ligi(kupa))]), ad, ...(kupa == null ? [] : [el("span", { className: "kupaSayi" }, kupaSimge(), String(kupa))]));
 function macBasla(bu, m) {
   const bas = Date.now() - m.gecen;
   davetBekliyor = false;
   if (MOD.oda === bu && oyunda()) { MOD.bas = bas; return cevaplariKur(m); } // kopup geri geldi
   bu.basladi = true; bu.rakipAd = m.rakip.ad;
   const sayi = el("div", { className: "sayac" });
-  pencereAc("Rakip bulundu", el("div", { className: "vs" }, el("b", { textContent: BEN?.ad || "Sen" }), el("i", { textContent: "VS" }), el("b", { textContent: m.rakip.ad })), sayi);
+  pencereAc("Rakip bulundu", el("div", { className: "vs" }, vsKisi(BEN?.ad || "Sen", m.kupa), el("i", { textContent: "VS" }), vsKisi(m.rakip.ad, m.rakip.bot ? null : m.rakip.kupa)), ...(m.dostluk ? [yazi("Dostluk maçı, kupa değişmez.", "not")] : []), sayi);
   $("gunlukKapat").hidden = true;
   const bekle = () => {
     if (oda !== bu) { $("gunlukKapat").hidden = false; return; }
@@ -230,6 +254,13 @@ function canliSonuc(d, ek) {
   const m = MOD.sonuc;
   $("sonbaslik").textContent = m.neden === "cikti" ? "Maçtan çıktın" : m.neden === "rakipCikti" ? "Rakibin çıktı, kazandın!" : m.sonuc > 0 ? "Kazandın!" : m.sonuc < 0 ? m.rakip.ad + " kazandı" : "Berabere";
   ek.push(m.rakip.ad + ": " + m.rakip.dogru + "/28.", m.puan ? "Sıralamaya +" + m.puan + " puan." : m.neden === "hizli" ? "Çok hızlı oynandığı için puan sayılmadı." : m.neden === "cikti" || !d ? "Puan yok." : "Bugünkü puan sınırına ulaştın, bu maç puansız.");
+  const { once, yeni, yeniLig } = m.kupa || {};
+  $("kupaSonuc").hidden = !m.kupa || m.dostluk;
+  if (m.kupa && !m.dostluk) {
+    if (BEN) BEN.kupa = yeni;
+    $("kupaSonuc").replaceChildren(ligKart(yeni, yeni - once));
+    if (yeniLig) { const l = ligi(yeni); altinYaz(l.odul); setTimeout(() => { if (!$("son").hidden) { pencereAc(l.ad + " ligine çıktın!", ligResim(l, "ligBuyuk"), el("p", { className: "odul" }, el("span", { className: "para" }), "+" + l.odul + " altın")); titret([80, 60, 160]); } }, 900); }
+  }
   $("tekrar").textContent = m.rakip.bot || m.neden ? "Yeni rakip bul" : "Rövanş iste";
   $("tekrar").disabled = false;
 }
