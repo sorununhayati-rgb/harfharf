@@ -174,6 +174,7 @@ function macBasla(bu, m) {
     const kalanSn = Math.ceil((bas - Date.now()) / 1000);
     if (kalanSn > 0) { if (sayi.textContent !== String(kalanSn)) { sayi.textContent = kalanSn; ses("tik"); } return setTimeout(bekle, 100); }
     $("gunlukKapat").hidden = false;
+    desteSifirla(); renkVer(CANLI_KART);
     oynaMod("Canlı 1v1", { tip: "canli", oda: bu, bas, sure: m.sure, rakip: m.rakip, sorular: m.sorular.map(([h, s, siklar]) => [h, s, "", siklar]) });
     cevaplariKur(m);
   };
@@ -255,10 +256,7 @@ $("anaMenu").onclick = () => {
 };
 
 // ---- giriş noktaları ----
-if (window.Capacitor?.isNativePlatform?.()) document.getElementById("canliListe").remove(); // Android uygulamasında henüz yok
-else {
-  $("modCanli").onclick = () => uyeyle(canliPencere);
-  $("modSira").onclick = () => siralamaPencere();
+if (CANLI_VAR) {
   const davet = new URLSearchParams(location.search).get("mac");
   if (davet && /^[A-HJ-NP-Z2-9]{8}$/.test(davet)) {
     const gir = () => { history.replaceState(null, "", location.pathname); odayaGir(davet); };
