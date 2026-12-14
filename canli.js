@@ -1,0 +1,265 @@
+// Üyelik, canlı 1v1 ve sıralama. index.html'deki oyunun üstüne kurulur; puanı ve doğru cevabı sunucu bilir.
+const YEREL = location.hostname === "localhost";
+const API = YEREL ? "http://localhost:8787" : "https://api.harfharf.com.tr";
+const GOOGLE_ID = YEREL ? "" : "451774078061-tagtq2np7rvhpj5570dbvnun9tv0htdt.apps.googleusercontent.com"; // Google girişi numarası, gizli değil
+const UYE_KEY = "harfharf-uye";
+let BEN = null, lobi = null, oda = null, davetBekliyor = false;
+
+const el = (ad, ozellik = {}, ...ic) => { const e = Object.assign(document.createElement(ad), ozellik); e.append(...ic); return e; };
+const yazi = (metin, sinif = "") => el("p", { textContent: metin, className: sinif });
+async function iste(yol, yontem = "GET", govde) {
+  let y;
+  try { y = await fetch(API + yol, { method: yontem, credentials: "include", body: govde && JSON.stringify(govde) }); }
+  catch (e) { throw Error("Bağlantı kurulamadı, internetini kontrol et."); }
+  const v = await y.json().catch(() => ({}));
+  if (!y.ok) throw Object.assign(Error(v.hata || "Bir sorun oldu."), { durum: y.status });
+  return v;
+}
+const uyeIsaret = v => { try { v ? localStorage.setItem(UYE_KEY, "1") : localStorage.removeItem(UYE_KEY); } catch (e) {} };
+const uyeIsaretli = () => { try { return localStorage.getItem(UYE_KEY) === "1"; } catch (e) { return false; } };
+const hataPencere = (e, tekrar) => pencereAc("Olmadı", yazi(e.message || e), ...(tekrar ? [dugme("Tekrar dene", "ana", tekrar)] : []));
+
+// ---- giriş ----
+/** Üye ve takma adı varsa işi yapar; yoksa önce giriş ekranlarını gösterir. */
+async function uyeyle(is) {
+  if (!BEN && uyeIsaretli()) {
+    try { BEN = await iste("/ben"); }
+    catch (e) { if (e.durum !== 401) return hataPencere(e, () => uyeyle(is)); uyeIsaret(false); }
+  }
+  if (!BEN) return girisPencere(is);
+  if (!BEN.ad) return adPencere(is);
+  is();
+}
+function girisPencere(is) {
+  const uyari = yazi("", "uyari"), yer = el("div", { className: "googleYer" });
+  const bitti = async () => { try { uyeIsaret(true); BEN = await iste("/ben"); uyeyle(is); } catch (e) { uyeIsaret(false); uyari.textContent = e.message; } };
+  const icerik = [yazi("Canlı maç ve sıralama için giriş yap. Diğer oyunlar girişsiz oynanır.")];
+  // Google, Instagram ve Facebook'un kendi tarayıcısında girişe izin vermiyor
+  if (/Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|; wv\)/i.test(navigator.userAgent)) {
+    const kopyala = dugme("Bağlantıyı kopyala", "ana", async () => { try { await navigator.clipboard.writeText(location.origin + location.pathname + location.search); kopyala.textContent = "Kopyalandı"; } catch (e) { kopyala.textContent = "harfharf.com.tr"; } });
+    return pencereAc("Tarayıcıda aç", yazi("Google girişi bu uygulamanın içinde çalışmıyor. Sağ üstteki üç noktaya dokun, “Tarayıcıda aç” seçeneğini seç."), kopyala);
+  }
+  pencereAc("Giriş yap", ...icerik, yer, uyari, el("p", { className: "not", innerHTML: 'Şifre, e-posta ve gerçek adın tutulmaz. 13 yaşından küçükler üye olamaz. <a href="gizlilik.html">Gizlilik</a>' }));
+  if (YEREL && !GOOGLE_ID) { // yalnız bu bilgisayarda deneme
+    const kim = el("input", { placeholder: "deneme adı", className: "duz" });
+    return yer.append(kim, dugme("Deneme girişi", "ana", () => iste("/giris-deneme", "POST", { kim: kim.value || "1" }).then(bitti, e => uyari.textContent = e.message)));
+  }
+  const ciz = () => {
+    google.accounts.id.initialize({ client_id: GOOGLE_ID, callback: c => iste("/giris", "POST", { jeton: c.credential }).then(bitti, e => uyari.textContent = e.message) });
+    google.accounts.id.renderButton(yer, { theme: acikMi() ? "outline" : "filled_blue", size: "large", shape: "pill", text: "continue_with", locale: "tr", width: 260 });
+  };
+  if (window.google?.accounts) return ciz();
+  yer.textContent = "Yükleniyor…";
+  document.head.append(el("script", { src: "https://accounts.google.com/gsi/client", onload: () => { yer.textContent = ""; ciz(); }, onerror: () => { yer.textContent = ""; uyari.textContent = "Google girişi yüklenemedi."; } }));
+}
+function adPencere(is) {
+  const uyari = yazi("", "uyari"), kutu = el("input", { placeholder: "Takma adın", maxLength: 16, autocomplete: "off", className: "duz", value: BEN.ad || "" });
+  kutu.setAttribute("aria-label", "Takma ad");
+  const onay = el("input", { type: "checkbox", className: "anahtar" });
+  const ilk = !BEN.ad;
+  const kaydet = dugme("Kaydet", "ana", async () => {
+    if (ilk && !onay.checked) return uyari.textContent = "Devam etmek için onay ver.";
+    kaydet.disabled = true;
+    try { BEN.ad = (await iste("/ad", "POST", { ad: kutu.value })).ad; is(); }
+    catch (e) { uyari.textContent = e.message; kaydet.disabled = false; }
+  });
+  kutu.onkeydown = e => { if (e.key === "Enter") kaydet.click(); };
+  pencereAc(ilk ? "Takma adını seç" : "Takma adını değiştir", yazi("Rakiplerin ve sıralama bu adı görür. Gerçek adını yazma."), kutu,
+    ...(ilk ? [el("label", { className: "satir" }, el("span", { innerHTML: '13 yaşından büyüğüm, <a href="gizlilik.html" target="_blank">gizlilik metnini</a> okudum' }), onay)] : []), uyari, kaydet);
+}
+function hesapPencere() {
+  const s = (ad, v) => el("div", { className: "satir" }, el("span", { textContent: ad }), el("span", { textContent: v.puan + " puan · " + v.galibiyet + " galibiyet" }));
+  iste("/ben").then(b => { BEN = b; pencereAc(b.ad, s("Bu hafta", b.hafta), s("Bu ay", b.ay), s("Tüm zamanlar", b.tum),
+    dugme("Takma adı değiştir", "ana ikincil", () => adPencere(hesapPencere)),
+    dugme("Çıkış yap", "ana ikincil", async () => { try { await iste("/cikis", "POST"); BEN = null; uyeIsaret(false); kapat("gunluk"); } catch (e) { hataPencere(e); } }),
+    dugme("Hesabımı sil", "ana ikincil tehlike", () => pencereAc("Hesabın silinsin mi?", yazi("Takma adın ve bütün puanların kalıcı olarak silinir. Geri alınamaz."),
+      dugme("Evet, sil", "ana tehlike", async () => { try { await iste("/ben", "DELETE"); BEN = null; uyeIsaret(false); pencereAc("Hesabın silindi", yazi("Dilediğin zaman yeniden üye olabilirsin.")); } catch (e) { hataPencere(e); } }),
+      dugme("Vazgeç", "ana ikincil", hesapPencere)))); }, e => e.durum === 401 ? (BEN = null, uyeIsaret(false), girisPencere(hesapPencere)) : hataPencere(e, hesapPencere));
+}
+
+// ---- sıralama ----
+const DONEMLER = { hafta: "Bu hafta", ay: "Bu ay", tum: "Tüm zamanlar" };
+async function siralamaPencere(donem = "hafta") {
+  const sekmeler = el("div", { className: "secenek sekme" }, ...Object.entries(DONEMLER).map(([k, ad]) => dugme(ad, k === donem ? "secili" : "", () => siralamaPencere(k))));
+  const yer = el("div", { className: "sira" }, yazi("Yükleniyor…"));
+  pencereAc("Sıralama", sekmeler, yer,
+    yazi("Her doğru 1 puan, gerçek rakibi yenmek 10 puan. " + { hafta: "Her pazartesi sıfırlanır.", ay: "Her ayın 1'inde sıfırlanır.", tum: "Hiç sıfırlanmaz." }[donem], "not"),
+    dugme(uyeIsaretli() ? "Hesabım" : "Giriş yap", "ana ikincil", () => uyeyle(hesapPencere)));
+  let s; try { s = await iste("/siralama?donem=" + donem); } catch (e) { return yer.replaceChildren(yazi(e.message)); }
+  const satir = x => el("li", { className: (x.ben ? "ben " : "") + (x.sira <= 3 ? "ilk" + x.sira : "") },
+    el("b", { textContent: x.sira }), el("span", {}, x.ad, ...(s.birinci?.ad === x.ad ? [el("em", { textContent: donem === "hafta" ? "Geçen haftanın birincisi" : "Geçen ayın birincisi" })] : [])), el("i", { textContent: x.puan }));
+  yer.replaceChildren(...(s.birinci && !s.liste.some(x => x.ad === s.birinci.ad) ? [yazi((donem === "hafta" ? "Geçen haftanın" : "Geçen ayın") + " birincisi: " + s.birinci.ad + " (" + s.birinci.puan + ")", "taht")] : []),
+    s.liste.length ? el("ol", {}, ...s.liste.map(satir), ...(s.ben && !s.liste.some(x => x.ben) ? [satir(s.ben)] : [])) : yazi("Henüz kimse puan almadı. İlk sen ol!"));
+}
+
+// ---- canlı maç ----
+const soket = yol => new WebSocket(API.replace("http", "ws") + yol);
+function birak() { // beklerken vazgeçme
+  clearTimeout(lobi?.sure); lobi?.ws.close(); lobi = null;
+  if (oda && !oda.basladi) { try { oda.ws.send('{"t":"cik"}'); } catch (e) {} oda.kapali = true; oda.ws.close(); oda = null; }
+  davetBekliyor = false;
+}
+// pencere kapanınca bekleme de biter
+new MutationObserver(() => { if ($("gunluk").hidden) birak(); }).observe($("gunluk"), { attributes: true, attributeFilter: ["hidden"] });
+
+function canliPencere() {
+  birak(); odaBirak();
+  const kutu = el("input", { placeholder: "Davet kodu", maxLength: 8, autocomplete: "off" });
+  kutu.setAttribute("aria-label", "Davet kodu");
+  const uyari = yazi("", "uyari");
+  pencereAc("Canlı 1v1", yazi("İkinize de aynı 28 soru gelir. 3 dakikada daha çok bilen kazanır."),
+    dugme("Rakip bul", "ana", eslesPencere), dugme("Arkadaşını çağır", "ana ikincil", davetPencere), kutu,
+    dugme("Kodla katıl", "ana ikincil", () => { const k = kutu.value.trim().toLocaleUpperCase("en"); if (/^[A-HJ-NP-Z2-9]{8}$/.test(k)) odayaGir(k); else uyari.textContent = "Kod hatalı, kontrol et."; }), uyari);
+}
+function eslesPencere() {
+  birak();
+  pencereAc("Rakip aranıyor", el("div", { className: "arama" }), yazi("12 saniyede kimse çıkmazsa bilgisayara karşı oynarsın."));
+  const ws = soket("/ws/esles"), bu = lobi = { ws };
+  ws.onopen = () => bu.sure = setTimeout(() => ws.readyState === 1 && ws.send("bilgisayar"), 12000);
+  ws.onmessage = e => { const m = JSON.parse(e.data); if (m.t === "oda" && lobi === bu) { clearTimeout(bu.sure); lobi = null; odayaGir(m.kod); } };
+  ws.onclose = () => { clearTimeout(bu.sure); if (lobi === bu) { lobi = null; hataPencere("Bağlantı koptu.", () => uyeyle(eslesPencere)); } };
+}
+async function davetPencere() {
+  birak();
+  try {
+    const { kod } = await iste("/oda", "POST"), link = location.origin + location.pathname + "?mac=" + kod;
+    davetBekliyor = true;
+    const metin = OYUN_ADI + "'te bana karşı oyna! " + link;
+    const gonder = dugme("Daveti gönder", "ana", async () => {
+      if (navigator.share) try { return await navigator.share({ text: metin }); } catch (e) { if (e.name === "AbortError") return; }
+      try { await navigator.clipboard.writeText(metin); gonder.textContent = "Kopyalandı"; } catch (e) { gonder.textContent = "Kodu elle gönder"; }
+    });
+    pencereAc("Arkadaşını çağır", yazi("Davet kodu"), el("div", { className: "kod", textContent: kod }), gonder, yazi("Arkadaşın katılınca maç kendiliğinden başlar. Bu sayfayı kapatma.", "not"));
+    odayaGir(kod);
+  } catch (e) { e.durum === 401 ? (BEN = null, uyeIsaret(false), uyeyle(davetPencere)) : hataPencere(e, davetPencere); }
+}
+function odaBirak() { if (oda) { oda.kapali = true; clearTimeout(oda.yine); oda.ws.close(); oda = null; } }
+function odayaGir(kod) {
+  odaBirak();
+  const bu = oda = { kod, basladi: false, deneme: 0 };
+  const baglan = () => {
+    const ws = bu.ws = soket("/ws/oda/" + kod);
+    ws.onmessage = e => { if (oda === bu && bu.ws === ws) odaMesaj(bu, JSON.parse(e.data)); };
+    ws.onclose = () => {
+      if (oda !== bu || bu.kapali || bu.ws !== ws) return;
+      if (bu.bitti) { $("tekrar").disabled = false; return; }
+      if (++bu.deneme > (bu.basladi ? 40 : 4)) { odaBirak(); clearInterval(saat); ekran("giris"); return hataPencere("Bağlantı koptu."); }
+      if (bu.basladi) $("puan").textContent = "Bağlanıyor…";
+      bu.yine = setTimeout(baglan, 1500);
+    };
+  };
+  baglan();
+}
+function odaMesaj(bu, m) {
+  bu.deneme = 0;
+  if (m.t === "hata") { odaBirak(); davetBekliyor = false; return hataPencere(m.hata, () => uyeyle(canliPencere)); }
+  if (m.t === "bekle" && !davetBekliyor) pencereAc("Rakip bekleniyor", el("div", { className: "arama" }), yazi("Maç birazdan başlıyor."));
+  if (m.t === "basla") macBasla(bu, m);
+  if (m.t === "sonuc" && MOD.oda === bu) cevapGeldi(m);
+  if (m.t === "rakip" && MOD.oda === bu) { MOD.rakip.dogru = m.dogru; puanYaz(); }
+  if (m.t === "bitti") macBitti(bu, m);
+  if (m.t === "revans") { $("tekrar").textContent = "Rövanşı kabul et"; $("kazanc").textContent += " " + bu.rakipAd + " rövanş istiyor!"; }
+  if (m.t === "oda") odayaGir(m.kod);
+}
+function macBasla(bu, m) {
+  const bas = Date.now() - m.gecen;
+  davetBekliyor = false;
+  if (MOD.oda === bu && oyunda()) { MOD.bas = bas; return cevaplariKur(m); } // kopup geri geldi
+  bu.basladi = true; bu.rakipAd = m.rakip.ad;
+  const sayi = el("div", { className: "sayac" });
+  pencereAc("Rakip bulundu", el("div", { className: "vs" }, el("b", { textContent: BEN?.ad || "Sen" }), el("i", { textContent: "VS" }), el("b", { textContent: m.rakip.ad })), sayi);
+  $("gunlukKapat").hidden = true;
+  const bekle = () => {
+    if (oda !== bu) { $("gunlukKapat").hidden = false; return; }
+    const kalanSn = Math.ceil((bas - Date.now()) / 1000);
+    if (kalanSn > 0) { if (sayi.textContent !== String(kalanSn)) { sayi.textContent = kalanSn; ses("tik"); } return setTimeout(bekle, 100); }
+    $("gunlukKapat").hidden = false;
+    desteSifirla(); renkVer(CANLI_KART);
+    oynaMod("Canlı 1v1", { tip: "canli", oda: bu, bas, sure: m.sure, rakip: m.rakip, sorular: m.sorular.map(([h, s, siklar]) => [h, s, "", siklar]) });
+    cevaplariKur(m);
+  };
+  bekle();
+}
+function cevaplariKur(m) {
+  MOD.rakip.dogru = m.rakip.dogru;
+  m.cevap.forEach((c, i) => { if (c) { durum[i] = c[0] ? "dogru" : "yanlis"; SORULAR[i][2] = SORULAR[i][3][c[1]]; } });
+  kilit = false; canliSaat(); canliIlerle(true);
+}
+const rakipCanli = () => MOD.rakip.zaman ? MOD.rakip.zaman.filter(z => z <= Date.now() - MOD.bas).length : MOD.rakip.dogru;
+function canliSaat() { // saat durmaz; telefon uyusa da gerçek zamandan hesaplanır
+  kalan = Math.max(0, Math.ceil((MOD.bas + MOD.sure - Date.now()) / 1000)); gecen = toplamSure - kalan;
+  sureYaz(); if (MOD.oda.ws.readyState === 1) puanYaz();
+  if (kalan > 0 && kalan <= 10) ses("tik");
+  if (kalan <= 0) canliBekle("Süre bitti");
+}
+function canliBekle(baslik) {
+  kilit = true; $("pas").disabled = true; $("siklar").replaceChildren();
+  $("soru").replaceChildren(el("small", { textContent: baslik.toLocaleUpperCase("tr") }), kalan > 0 ? "Rakibinin bitirmesi bekleniyor…" : "Sonuç geliyor…");
+}
+function canliIlerle(buSoru) {
+  if (kalan <= 0) return;
+  for (let k = buSoru ? 0 : 1; k <= SORULAR.length; k++) {
+    const i = (sira + k) % SORULAR.length;
+    if (durum[i] === "" || durum[i] === "pas") { sira = i; return goster(); }
+  }
+  boya(); canliBekle("Bitirdin");
+}
+function canliCevap(buton, k) {
+  if (kilit || duraklat || MOD.oda.ws.readyState !== 1) return;
+  kilit = true; $("pas").disabled = true; buton.classList.add("secildi");
+  MOD.oda.ws.send(JSON.stringify({ t: "cevap", i: sira, s: k }));
+}
+function cevapGeldi({ i, ok, dogru }) {
+  durum[i] = ok ? "dogru" : "yanlis"; SORULAR[i][2] = SORULAR[i][3][dogru];
+  ses(durum[i]); if (ok) { turKazanc++; altinYaz(1); } else titret([60, 40, 60]);
+  const b = $("siklar").children;
+  document.querySelector("#siklar .secildi")?.classList.add(durum[i]);
+  b[dogru]?.classList.add("dogru");
+  boya(); puanYaz();
+  const tur = durum;
+  setTimeout(() => { if (tur !== durum || MOD.tip !== "canli" || !oyunda()) return; kilit = false; canliIlerle(); }, ok ? 500 : 1200);
+}
+function macBitti(bu, m) {
+  bu.bitti = true;
+  if (MOD.oda !== bu) { odaBirak(); kapat("gunluk"); return; } // sayfa yenilendiyse gösterecek tur yok
+  m.cevap.forEach(([c, dogru], i) => { SORULAR[i][2] = SORULAR[i][3][dogru]; durum[i] = c === null ? (durum[i] === "pas" ? "pas" : "") : c ? "dogru" : "yanlis"; });
+  MOD.sonuc = m; bitir();
+}
+// index.html'deki modSonuc çağırır
+function canliSonuc(d, ek) {
+  const m = MOD.sonuc;
+  $("sonbaslik").textContent = m.neden === "cikti" ? "Maçtan çıktın" : m.neden === "rakipCikti" ? "Rakibin çıktı, kazandın!" : m.sonuc > 0 ? "Kazandın!" : m.sonuc < 0 ? m.rakip.ad + " kazandı" : "Berabere";
+  ek.push(m.rakip.ad + ": " + m.rakip.dogru + "/28.", m.puan ? "Sıralamaya +" + m.puan + " puan." : m.neden === "hizli" ? "Çok hızlı oynandığı için puan sayılmadı." : m.neden === "cikti" || !d ? "Puan yok." : "Bugünkü puan sınırına ulaştın, bu maç puansız.");
+  $("tekrar").textContent = m.rakip.bot || m.neden ? "Yeni rakip bul" : "Rövanş iste";
+  $("tekrar").disabled = false;
+}
+$("tekrar").onclick = () => {
+  if (MOD.tip !== "canli") return basla();
+  const m = MOD.sonuc;
+  if (m.rakip.bot || m.neden || oda?.ws.readyState !== 1) { odaBirak(); return uyeyle(eslesPencere); }
+  oda.ws.send('{"t":"revans"}'); $("tekrar").textContent = "Rakibin bekleniyor…"; $("tekrar").disabled = true;
+};
+$("degistir").addEventListener("click", () => { $("tekrar").disabled = false; odaBirak(); });
+
+// maçtayken menü oyunu durdurmaz, çıkmak maçı kaybettirir
+$("menuAc").addEventListener("click", () => {
+  const canli = MOD.tip === "canli";
+  $("menuBaslik").textContent = canli ? "Maç sürüyor" : "Duraklatıldı";
+  $("anaMenu").textContent = canli ? "Maçtan çık" : "Ana menüye dön";
+  document.querySelector("#menu .not").textContent = canli ? "Süre işlemeye devam ediyor. Çıkarsan maçı kaybedersin." : "Ana menüye dönersen bu tur kaydedilmez.";
+});
+const eskiCikis = $("anaMenu").onclick;
+$("anaMenu").onclick = () => {
+  if (MOD.tip !== "canli") return eskiCikis();
+  duraklat = false; kapat("menu");
+  if (oda?.ws.readyState === 1) oda.ws.send('{"t":"cik"}'); else { clearInterval(saat); odaBirak(); ekran("giris"); }
+};
+
+// ---- giriş noktaları ----
+if (CANLI_VAR) {
+  const davet = new URLSearchParams(location.search).get("mac");
+  if (davet && /^[A-HJ-NP-Z2-9]{8}$/.test(davet)) {
+    const gir = () => { history.replaceState(null, "", location.pathname); odayaGir(davet); };
+    setTimeout(() => uyeyle(gir), 900); // açılış ekranı kalksın
+  }
+}
