@@ -8,7 +8,7 @@ E|2023'te Inter'den gelen Bosnalı golcü?|Edin Džeko|Enner Valencia|Emre Belö
 F|Kulübün resmi mağaza zinciri?|Fenerium|Fenercell|Fenerbahçe TV|Fenerbahçe Müzesi
 G|2008'de Mallorca'dan gelen İspanyol golcü?|Güiza|Gomis|Griezmann|Gökhan Ünal
 H|1990-91'de takımı çalıştıran Hollandalı hoca?|Hiddink|Happel|Haan|Heynckes
-I|2010'da Nancy'den gelen Senegalli forvet?|Issiar Dia|Idrissa Gueye|Isaac Promise|Ibrahimović
+I|2010'da Nancy'den gelen Senegalli kanat oyuncusu?|Issiar Dia|Idrissa Gueye|Isaac Promise|Ibrahimović
 İ|2021'de Başakşehir'den gelen milli orta saha?|İrfan Can Kahveci|İrfan Can Eğribayat|İsmail Köybaşı|İlkay Gündoğan
 J|2017 EuroLeague şampiyonu kadronun Çek uzunu?|Jan Veselý|Jan Jagla|James Gist|Jordan Farmar
 K|Kulübün 1907'de kurulduğu ilçe?|Kadıköy|Kartal|Kâğıthane|Küçükçekmece
