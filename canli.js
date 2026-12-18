@@ -34,6 +34,19 @@ function ligKart(kupa, fark) {
     el("span", { className: "kupaSayi" }, kupaSimge(), String(kupa), ...(fark ? [el("em", { className: fark > 0 ? "arti" : "eksi", textContent: (fark > 0 ? "+" : "−") + Math.abs(fark) })] : [])),
     el("span", { className: "yol" }, cubuk), el("small", { textContent: ust ? ust.ad + " ligine " + (ust.sinir - kupa) + " kupa" : "En tepedesin" })));
 }
+/** Dereceli Mod kartının tepesi: oyuncunun lig amblemi, kupası ve sıradaki lige kalan yol. */
+function derecePano() {
+  const kutu = el("button", { className: "derecePano", onclick: () => uyeyle(ligPencere) });
+  const doldur = b => { const l = ligi(b.kupa);
+    kutu.replaceChildren(ligKart(b.kupa), el("span", { className: "panoAlt" }, el("span", { textContent: (b.ad || "Sen") + " · Bu hafta " + (b.hafta?.galibiyet ?? 0) + " galibiyet" }), el("span", { textContent: "Ligler ›" })));
+    kutu.classList.remove("misafir"); kutu.style.setProperty("--lig", "var(--lig-" + l.resim + ")"); };
+  const misafir = () => { kutu.classList.add("misafir");
+    kutu.replaceChildren(el("div", { className: "ligKart" }, ligResim(LIGLER[0]), el("div", {}, el("b", { textContent: "Ligini gör" }),
+      el("small", { textContent: "Giriş yap, Bronz ligden başla, kupa toplayıp Veteran'a yüksel." }))), el("span", { className: "panoAlt" }, el("span", { textContent: "Giriş yap ›" }))); };
+  BEN?.kupa != null ? doldur(BEN) : misafir();
+  if (BEN || uyeIsaretli()) iste("/ben").then(b => { BEN = b; doldur(b); }, () => {});
+  return kutu;
+}
 function ligPencere() {
   iste("/ben").then(b => { BEN = b; const su = ligi(b.kupa);
     pencereAc("Kupam ve ligim", ligKart(b.kupa), el("ol", { className: "ligler" }, ...LIGLER.map(l => el("li", { className: l === su ? "ben" : "" }, ligResim(l), el("span", { textContent: l.ad }), el("i", {}, kupaSimge(), String(l.sinir)), el("i", {}, ...(l.odul ? [el("span", { className: "para" }), String(l.odul)] : []))))),

@@ -178,3 +178,52 @@ body.renkli #siteAlt{display:none}
 .yaziler img{width:60px;height:60px;object-fit:contain;flex:none;filter:drop-shadow(-3px 6px 4px #0005)}
 .yaziler a:focus-visible,#siteAlt a:focus-visible{outline:3px solid var(--vurgu);outline-offset:3px}
 @media(max-height:720px){body:not(.renkli) #giris:has(+#siteAlt:not([hidden])){--ust:150px}#siteAlt{margin-top:12px}}
+
+/* kategori kartı içi: konular renkli kare kutular */
+#acListe.izgara{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px}
+#acListe.izgara .dilim{margin:0}
+#acListe.izgara .karisik{grid-column:1/-1}
+.dilim.konuKutu{--tas:linear-gradient(155deg,color-mix(in srgb,var(--k) 78%,#fff),var(--k) 45%,color-mix(in srgb,var(--k) 72%,#000));--tasIsik:#ffffff66;--alt:color-mix(in srgb,var(--k) 42%,#000);color:#fff;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-height:124px;padding:14px 14px 13px}
+.konuKutu svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.konuKutu svg:first-child{width:42px;height:42px;padding:9px;border-radius:14px;background:#ffffff33;margin-bottom:auto}
+.konuKutu svg+svg{position:absolute;right:-14px;bottom:-14px;width:92px;height:92px;opacity:.16;stroke-width:1.4}
+.konuKutu b{font-size:16px;line-height:1.15;text-shadow:0 1px 3px #0006;margin-top:10px}
+.konuKutu small{font-size:12px;font-weight:600;opacity:.92;text-shadow:0 1px 2px #0005}
+
+/* Dereceli Mod kartı: lig panosu + büyük maç düğmesi */
+#acListe.izgara .derecePano,#acListe.izgara .macBul{grid-column:1/-1}
+.derecePano{--lig-bronz:#c77b45;--lig-gumus:#c9d3e0;--lig-altin:#ffc93c;--lig-elmas:#6fd6ff;--lig-efsane:#c38bff;--lig-veteran:#ff6b6b;--lig:#ffffff66;display:block;width:100%;padding:0;border:0;background:none;box-shadow:none;text-align:left;color:#fff;cursor:pointer}
+.derecePano .ligKart{margin:0;padding:16px 18px;background:linear-gradient(150deg,#ffffff26,#00000038);border:2px solid var(--lig);box-shadow:0 0 0 4px #00000022,0 14px 22px -10px #000a,inset 0 1px 0 #ffffff40;color:#fff}
+.derecePano .ligKart .ligResim{width:104px;height:104px;filter:drop-shadow(0 0 14px var(--lig)) drop-shadow(-3px 8px 6px #0007)}
+.derecePano .ligKart b{font-size:22px}
+.derecePano .kupaSayi{font-size:20px}
+.derecePano.misafir .ligResim{filter:grayscale(.7) drop-shadow(-3px 8px 6px #0007);opacity:.85}
+.panoAlt{display:flex;justify-content:space-between;gap:10px;margin:8px 6px 0;font-size:13px;font-weight:700;opacity:.92}
+.dilim.macBul{--tasIsik:#ffffffaa;--alt:#7a4b00;display:flex;flex-direction:column;align-items:flex-start;position:relative;overflow:hidden;padding:18px 20px 16px 84px;min-height:84px;justify-content:center;color:#3a1d00;background:linear-gradient(160deg,#ffe36b,#ffb400 55%,#f08a00)}
+.macBul svg{position:absolute;left:18px;top:50%;translate:0 -50%;width:50px;height:50px;fill:#3a1d00;stroke:none}
+.macBul b{font-size:22px;font-weight:900;letter-spacing:.3px}
+.macBul small{font-size:13px;font-weight:700;opacity:.85}
+.dilim.konuKutu.derece{min-height:104px}
+.dilim.konuKutu.derece small{font-weight:600}
+#acListe.izgara .karisik~.konuKutu:last-child:nth-child(even),#acListe.izgara .derece:last-child:nth-child(odd){grid-column:1/-1;min-height:84px}
+
+/* kart açıkken: küçük nesne, sıkı düzen; altta reklam şeridi için --reklamAlt kadar boşluk */
+#ac.kartAcik #acNesne{--b:min(26vw,13vh,110px);top:max(10px,env(safe-area-inset-top))}
+#ac.kartAcik #acKonu{top:calc(max(10px,env(safe-area-inset-top)) + min(26vw,13vh,110px) + 2px);padding-bottom:calc(22px + var(--reklamAlt,0px) + env(safe-area-inset-bottom))}
+#ac.kartAcik #acBaslik{font-size:26px;margin-bottom:12px}
+#acListe.izgara{gap:12px 10px}
+.dilim.konuKutu{min-height:98px;padding:11px 12px 11px}
+.konuKutu svg:first-child{width:36px;height:36px;padding:8px;border-radius:12px}
+.konuKutu svg+svg{width:76px;height:76px}
+.konuKutu b{font-size:15px;margin-top:8px}
+.dilim.konuKutu.derece{min-height:88px}
+#acListe.izgara .karisik~.konuKutu:last-child:nth-child(even),#acListe.izgara .derece:last-child:nth-child(odd){min-height:70px}
+.dilim.karisik{padding:12px 18px;margin:0}
+.derecePano .ligKart{padding:10px 14px;gap:12px}
+.derecePano .ligKart .ligResim{width:72px;height:72px}
+.derecePano .ligKart b{font-size:19px}
+.derecePano .kupaSayi{font-size:17px}
+.panoAlt{margin-top:6px}
+.dilim.macBul{min-height:64px;padding:12px 18px 12px 70px}
+.macBul svg{left:16px;width:40px;height:40px}
+.macBul b{font-size:20px}

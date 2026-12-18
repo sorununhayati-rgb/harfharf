@@ -13,6 +13,16 @@ const KARTLAR = [...(CANLI_VAR ? [CANLI_KART] : []), OYNA_KART, ...KATEGORILER.m
     ...konular.map(ad => [ad, CUZDAN.rozet.includes(ad) ? "Ustası oldun" : "", () => oynaMod(ad, { tip: "konu" })])];
 } }))];
 
+const KUTU_IKON = '<path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/>'; // simgesi olmayan konular (takımlar)
+const DERECE_IKON = {
+  "Rakip bul": '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+  "Arkadaşını çağır": '<circle cx="9" cy="8" r="3.500"/><path d="M2.500 20a6.500 6.500 0 0113 0M18 8v6M15 11h6"/>',
+  "Davet koduyla katıl": '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10"/>',
+  "Kupam ve ligim": '<path d="M8 4h8v5a4 4 0 01-8 0zM8 6H5a3 3 0 003 4M16 6h3a3 3 0 01-3 4M12 13v4M8 21h8M9 17h6"/>',
+  "Sıralama": '<path d="M5 21V12M12 21V6M19 21v-6M3 21h18"/>',
+  "Hesabım": '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/>'
+};
+const DERECE_ALT = { "Rakip bul": "Gerçek rakibi yen, kupa topla", "Davet koduyla katıl": "Kodu gir, maça katıl", "Hesabım": "Puanların ve adın" };
 const AZ = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const bekleMs = ms => new Promise(r => setTimeout(r, AZ ? 0 : ms));
 const oynat = (e, kareler, o = {}) => e.animate(kareler, { duration: 300, easing: "cubic-bezier(.2,.8,.2,1)", fill: "forwards", ...o, ...(AZ && { duration: 1, delay: 0 }) });
@@ -94,12 +104,27 @@ async function kartCek(i) {
   b.style.zIndex = 30;
   kaplamaHazirla(k);
   $("acBaslik").textContent = k.ad;
+  $("acListe").classList.toggle("izgara", !!k.konular || k === CANLI_KART);
   $("acListe").replaceChildren(...k.liste().map(([ad, alt, is]) => {
-    const d = document.createElement("button"); d.className = "dilim"; d.textContent = ad;
-    if (alt) d.append(Object.assign(document.createElement("small"), { textContent: alt }));
-    d.onclick = () => { if (!mesgul) { ses("tikla"); is(); } };
+    const d = document.createElement("button"); d.className = "dilim"; d.onclick = () => { if (!mesgul) { ses("tikla"); is(); } };
+    if (k.konular && KONULAR[ad]) { // kategori kartında her konu kendi renginde kare kutu
+      const bilgi = KONU_BILGI[ad] || {}, ikon = '<svg viewBox="0 0 24 24" aria-hidden="true">' + (bilgi.ikon || KUTU_IKON) + "</svg>";
+      d.classList.add("konuKutu"); d.style.setProperty("--k", bilgi.renk || k.renk);
+      d.innerHTML = ikon + ikon + "<b></b><small></small>"; d.lastChild.previousSibling.textContent = ad;
+      d.lastChild.textContent = KONULAR[ad].length + " soru" + (alt ? " · ★ " + alt : "");
+    } else if (k === CANLI_KART && DERECE_IKON[ad]) { // Dereceli Mod: ilki büyük maç düğmesi, kalanlar kutu
+      const ilk = ad === "Rakip bul", ikon = '<svg viewBox="0 0 24 24" aria-hidden="true">' + DERECE_IKON[ad] + "</svg>";
+      d.classList.add(ilk ? "macBul" : "konuKutu", "derece"); if (!ilk) d.style.setProperty("--k", "#7d0019");
+      d.innerHTML = ikon + (ilk ? "" : ikon) + "<b></b><small></small>"; d.querySelector("b").textContent = ad;
+      d.querySelector("small").textContent = alt || DERECE_ALT[ad] || "";
+    } else {
+      d.textContent = ad; if (k.konular) d.classList.add("karisik");
+      if (alt) d.append(Object.assign(document.createElement("small"), { textContent: alt }));
+    }
     return d;
   }));
+  $("ac").classList.add("kartAcik"); // liste açıkken dönen nesne küçülür, konulara yer kalır
+  if (k === CANLI_KART && typeof derecePano === "function") $("acListe").prepend(derecePano()); // lig amblemi ve kupa en üstte
   gorunur("acKonu", true); gorunur("acGeri", true); gorunur("acYukle", false);
   $("acKonu").scrollTop = 0;
   const d = $("acNesne").getBoundingClientRect(), q = nesne.getBoundingClientRect();
@@ -113,7 +138,7 @@ async function kartCek(i) {
 }
 /** Desteyi ilk hâline döndürür. index.html'deki ekran("giris") de çağırır. */
 function desteSifirla() {
-  don(0); kaplamaAc(false); renkVer(null); acikKart = null; mesgul = false; $("deste").classList.remove("cekili");
+  don(0); $("ac").classList.remove("kartAcik"); kaplamaAc(false); renkVer(null); acikKart = null; mesgul = false; $("deste").classList.remove("cekili");
   for (const k of kartlar) { for (const e of [k, k.querySelector(".knesne")]) { durdur(e); e.style.transform = ""; } k.style.zIndex = ""; }
 }
 async function kartBirak() {
@@ -136,7 +161,7 @@ async function yukleme() {
   const g = gorunum();
   if ($("giris").hidden) { renkVer(g); mesgul = false; return true; } // tekrar oynarken beklemeden başla
   if (acikKart === null) {
-    kaplamaHazirla(g); gorunur("acKonu", false); gorunur("acGeri", false); gorunur("acYukle", false);
+    kaplamaHazirla(g); $("ac").classList.remove("kartAcik"); gorunur("acKonu", false); gorunur("acGeri", false); gorunur("acYukle", false);
     const a = $("ac").getBoundingClientRect(), q = document.querySelector(".gunBar").getBoundingClientRect();
     kaplamaAc(true); renkVer(g); don(14);
     await oynat($("ac"), [{ clipPath: "inset(" + (q.top - a.top) + "px " + (a.right - q.right) + "px " + (a.bottom - q.bottom) + "px " + (q.left - a.left) + "px round 28px)" }, { clipPath: "inset(0px 0px 0px 0px round 0px)" }], { duration: 380, easing: "cubic-bezier(.5,0,.2,1)", fill: "none" }).finished.catch(() => {});
