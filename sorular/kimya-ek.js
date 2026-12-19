@@ -69,4 +69,7 @@ Y|Radyoaktif maddenin yarısının bozunma süresi?|Yarı ömür|Yarı iletken|Y
 Z|Sülfürik asidin eski adı?|Zaç yağı|Zeytinyağı|Zift|Zamk
 Z|Yolları kaplamakta kullanılan kara madde?|Zift|Zamk|Zaç|Zeolit
 Z|Bitkilerden elde edilen doğal yapıştırıcı?|Zamk|Zift|Zaç|Zeolit
+B|Atom numarası 4 olan element hangisidir?|Berilyum|Bor|Bakır|Brom
+S|Çekirdeğinde 21 proton bulunan element hangisidir?|Skandiyum|Sodyum|Silisyum|Selenyum
+A|Atom numarası 51 olan element hangisidir?|Antimon|Azot|Alüminyum|Argon
 `);

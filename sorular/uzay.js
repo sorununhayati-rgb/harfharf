@@ -27,4 +27,10 @@ U|Semerkant'ta rasathane kuran Timurlu hükümdar ve gökbilimci?|Uluğ Bey|Ulub
 V|1977'de fırlatılan, Dünya'dan en uzaktaki insan yapımı araç?|Voyager 1|Viking 1|Venera 1|Vanguard 1
 Y|12 Nisan 1961'de uzaya çıkan ilk insan?|Yuri Gagarin|Yuri Malenchenko|Yang Liwei|Yuri Romanenko
 Z|Satürn'ün eski Türkçedeki adı?|Zuhal|Zühre|Zodyak|Zenit
+E|Su buharı püskürten gayzerleriyle ünlü Satürn uydusu?|Enceladus|Europa|Elara|Eukelade
+J|2021'de Ganymede'yi yakından görüntüleyen NASA sondası?|Juno|JUICE|James Webb|Jason-3
+M|Dev Herschel krateriyle tanınan Satürn uydusu?|Mimas|Miranda|Metis|Mab
+P|Jüpiter'i yakından görüntüleyen ilk uzay aracı?|Pioneer 10|Pioneer 11|Pioneer 9|Pioneer 8
+R|2014'te bir kuyruklu yıldıza iniş aracı bırakan sonda?|Rosetta|Ranger|Rosalind Franklin|Radioastron
+T|Neptün'ün dönüşüne ters yönde dolanan en büyük uydusu?|Triton|Titan|Thalassa|Telesto
 `);

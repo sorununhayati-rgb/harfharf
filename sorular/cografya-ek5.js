@@ -16,4 +16,7 @@ T|Büyük bölümü Kenya'da olan, 'Yeşim Denizi' denen göl?|Turkana Gölü|Ta
 U|Arjantin ile Uruguay arasında sınır çizen nehir?|Uruguay Nehri|Ural Nehri|Ubangi Nehri|Ucayali Nehri
 Y|Alaska'dan geçip Bering Denizi'ne dökülen nehir?|Yukon|Yenisey|Yangtze|Yalu
 Y|Angara Nehri'nin katıldığı büyük Sibirya nehri?|Yenisey|Yangtze|Yalu|Yukon
+A|Malatya'daki UNESCO Dünya Mirası höyük hangisidir?|Arslantepe|Alacahöyük|Aşıklı Höyük|Acemhöyük
+G|Ankara'da 2023'te UNESCO listesine giren antik kent?|Gordion|Göbeklitepe|Göreme|Gerasa
+K|Ani Harabeleri hangi ilimizdedir?|Kars|Kayseri|Konya|Kırşehir
 `);
