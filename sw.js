@@ -1,8 +1,9 @@
 // Harf Harf çevrimdışı önbellek. Oyunu güncelleyince SURUM'ü artır.
-const SURUM = "harfharf-36";
+const SURUM = "harfharf-37";
 const DOSYALAR = [
   "sorular/codex-ek2.js",
   "sorular/codex-turlar19.js",
+  "sorular/codex-ek3.js",
   "./", "index.html", "manifest.json", "canli.js", "deste.js", "deste.css", "img/3b/logo.webp", "img/3b/simsek.webp", "img/3b/atom.webp", "img/3b/tapinak.webp", "img/3b/kitap.webp", "img/3b/tv.webp", "img/3b/fincan.webp", "img/3b/top.webp", "img/3b/kupa.webp", "img/3b/para.webp", "img/3b/lig-bronz.webp", "img/3b/lig-gumus.webp", "img/3b/lig-altin.webp", "img/3b/lig-elmas.webp", "img/3b/lig-efsane.webp", "img/3b/lig-veteran.webp", "img/3b/para-kucuk-don.webp", "ikon-192.png", "ikon-512.png",
   "img/logo.webp", "img/arkaplan.jpg", "img/konu-tarih.webp", "img/konu-cografya.webp",
   "img/konu-bilim.webp", "img/maskot-mutlu.webp", "img/maskot-uzgun.webp",
