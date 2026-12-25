@@ -227,3 +227,4 @@ body.renkli #siteAlt{display:none}
 .dilim.macBul{min-height:64px;padding:12px 18px 12px 70px}
 .macBul svg{left:16px;width:40px;height:40px}
 .macBul b{font-size:20px}
+#siteAlt a.appstore{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;margin:10px 0 4px;border-radius:16px;background:var(--vurgu);color:#17151f;font-weight:700;font-size:16px;text-decoration:none;touch-action:manipulation}:root.acik #siteAlt a.appstore{color:#fff}
