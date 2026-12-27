@@ -1,26 +1,27 @@
 // Ana menü: kart destesi. Kart tutulup çekilir, ekranı kaplar, nesnesi döner; oyun açılırken yükleme gösterilir.
-const CANLI_VAR = !window.Capacitor?.isNativePlatform?.(); // Android uygulamasında canlı maç henüz yok
+const CANLI_VAR = true; // site, Android ve iPhone
 const GUNLUK_KART = { renk: "#2a2638", yazi: "#fff", nesne: "para" };
-const OYNA_KART = { ad: "Oyna", alt: "Karışık, rakip, kupa, meydan", renk: "#6b2fd6", yazi: "#fff", nesne: "kupa", liste: () => [
+const OYNA_KART = { ad: "Oyna", alt: "Karışık, rakip, kupa, meydan", renk: "#75572a", yazi: "#fff", nesne: "kupa", liste: () => [
   ["Karışık oyna", "Bütün konular, rekorunu kır", modlar.solo], ["Rakibe karşı", "Bilgisayar: kolay, orta, zor", modlar.rakip],
   ["Kupa", kupaYazi(), modlar.kupa], ["Meydan oku", "Aynı sorular, kim daha iyi", modlar.meydan]] };
-const CANLI_KART = { ad: "Dereceli Mod", alt: "Rakibini yen, kupa topla, lig atla", renk: "#e4002b", yazi: "#fff", nesne: "simsek", liste: () => [
+const CANLI_KART = { ad: "Dereceli Mod", alt: "Rakibini yen, kupa topla, lig atla", renk: "#7a2b20", yazi: "#fff", nesne: "simsek", liste: () => [
   ["Rakip bul", "", () => uyeyle(eslesPencere)], ["Arkadaşını çağır", "Dostluk maçı, kupa değişmez", () => uyeyle(davetPencere)], ["Davet koduyla katıl", "", () => uyeyle(canliPencere)],
   ["Kupam ve ligim", "Kazan, kupa topla, lig atla", () => uyeyle(ligPencere)], ["Sıralama", "Haftanın ve ayın en iyileri", () => siralamaPencere()], ["Hesabım", "", () => uyeyle(hesapPencere)]] };
-const KARTLAR = [...(CANLI_VAR ? [CANLI_KART] : []), OYNA_KART, ...KATEGORILER.map(k => ({ ...k, alt: k.alt || k.konular.filter(ad => ad !== k.ad).join(", "), liste: () => {
+const KARTLAR = [...(yilbasiAcik() ? [YILBASI_KART] : []), ...(CANLI_VAR ? [CANLI_KART] : []), OYNA_KART, ...KATEGORILER.map(k => ({ ...k, alt: k.alt || k.konular.filter(ad => ad !== k.ad).join(", "), liste: () => {
   const konular = k.konular.filter(ad => KONULAR[ad]), karisik = konular.filter(ad => !KONU_BILGI[ad]?.grup);
   return [...(karisik.length > 1 ? [["Karışık oyna", "", () => oynaMod(k.ad, { tip: "solo", konular: karisik, get tohum() { return yeniTohum(); } })]] : []),
     ...konular.map(ad => [ad, CUZDAN.rozet.includes(ad) ? "Ustası oldun" : "", () => oynaMod(ad, { tip: "konu" })])];
 } }))];
 
-const KUTU_IKON = '<path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/>'; // simgesi olmayan konular (takımlar)
-const DERECE_IKON = {
-  "Rakip bul": '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
-  "Arkadaşını çağır": '<circle cx="9" cy="8" r="3.500"/><path d="M2.500 20a6.500 6.500 0 0113 0M18 8v6M15 11h6"/>',
-  "Davet koduyla katıl": '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10"/>',
-  "Kupam ve ligim": '<path d="M8 4h8v5a4 4 0 01-8 0zM8 6H5a3 3 0 003 4M16 6h3a3 3 0 01-3 4M12 13v4M8 21h8M9 17h6"/>',
-  "Sıralama": '<path d="M5 21V12M12 21V6M19 21v-6M3 21h18"/>',
-  "Hesabım": '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/>'
+// kutuların arkasındaki sahne: img/sahne/<ad>.webp
+const SAHNE = {
+  "Bilim": "bilim", "Fizik": "fizik", "Kimya": "kimya", "Biyoloji": "biyoloji", "Matematik": "matematik", "Uzay": "uzay", "Teknoloji ve Oyunlar": "teknoloji",
+  "Tarih": "tarih", "Coğrafya": "cografya", "Siyer": "siyer", "Edebiyat": "edebiyat", "Mitoloji": "mitoloji", "Türk Kültürü": "turk", "Atasözleri ve Deyimler": "atasoz",
+  "Türk Dizileri": "dizi", "Sinema": "sinema", "Yeşilçam": "yesilcam", "Müzik": "muzik", "Genel Kültür": "genel", "Sağlık ve Vücut": "saglik", "90'lar Nostaljisi": "90lar", "Yemek": "yemek",
+  "Spor": "spor", "Beşiktaş": "bjk", "Fenerbahçe": "fb", "Galatasaray": "gs",
+  "Karışık oyna": "karisik", "Rakibe karşı": "rakip", "Kupa": "kupa", "Meydan oku": "meydan",
+  "Rakip bul": "kilic", "Arkadaşını çağır": "halka", "Davet koduyla katıl": "kilit", "Kupam ve ligim": "kupa", "Sıralama": "podyum", "Hesabım": "uyelik",
+  "Tura başla": "havai", "Ödül: Yılbaşı çerçevesi": "sahne"
 };
 const DERECE_ALT = { "Rakip bul": "Gerçek rakibi yen, kupa topla", "Davet koduyla katıl": "Kodu gir, maça katıl", "Hesabım": "Puanların ve adın" };
 const AZ = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -34,12 +35,13 @@ let mesgul = false, acikKart = null, kare = 0, donusHiz = 0, donusTik = 0;
 function gorunum() {
   if (MOD.tip === "gunluk") return GUNLUK_KART;
   if (MOD.tip === "canli") return CANLI_KART;
+  if (MOD.tip === "yilbasi") return YILBASI_KART;
   return KARTLAR.find(k => MOD.tip === "konu" ? k.konular?.includes(konu) : MOD.tip === "solo" && k.konular && k.ad === konu) || OYNA_KART;
 }
 function renkVer(g) {
-  document.body.classList.toggle("renkli", !!g);
+  document.body.classList.toggle("renkli", !!g); document.body.classList.toggle("kisGece", g === YILBASI_KART);
   if (g) { document.body.style.setProperty("--c", g.renk); document.body.style.setProperty("--y", g.yazi); }
-  document.querySelector('meta[name="theme-color"]').content = g ? g.renk : acikMi() ? "#efeaf6" : "#17151f";
+  document.querySelector('meta[name="theme-color"]').content = g ? g.renk : acikMi() ? "#f8f1e3" : "#222225";
 }
 
 // ---- dönen nesne: 24 karelik resim şeridi ----
@@ -59,7 +61,8 @@ function kaplamaHazirla(g) {
   $("ac").style.setProperty("--c", g.renk); $("ac").style.setProperty("--y", g.yazi);
   $("acNesne").style.backgroundImage = "url(img/3b/" + g.nesne + "-don.webp)"; durdur($("acNesne")); kare = 0; kareYaz();
 }
-const kaplamaAc = v => { $("ac").classList.toggle("acik", v); $("ac").inert = !v; };
+const kaplamaAc = v => { $("ac").classList.toggle("acik", v); $("ac").inert = !v; for (const s of [".ustbar", "#deste", ".gunBar"]) document.querySelector("#giris " + s).inert = v; };
+let yukNo = 0; // yükleme sürerken canlı maç başlarsa eski yükleme geçersiz olur
 
 // ---- deste ----
 const kartlar = KARTLAR.map((k, i) => {
@@ -106,26 +109,19 @@ async function kartCek(i) {
   $("acBaslik").textContent = k.ad;
   $("acListe").classList.toggle("izgara", !!k.konular || k === CANLI_KART);
   $("acListe").replaceChildren(...k.liste().map(([ad, alt, is]) => {
-    const d = document.createElement("button"); d.className = "dilim"; d.onclick = () => { if (!mesgul) { ses("tikla"); is(); } };
-    if (k.konular && KONULAR[ad]) { // kategori kartında her konu kendi renginde kare kutu
-      const bilgi = KONU_BILGI[ad] || {}, ikon = '<svg viewBox="0 0 24 24" aria-hidden="true">' + (bilgi.ikon || KUTU_IKON) + "</svg>";
-      d.classList.add("konuKutu"); d.style.setProperty("--k", bilgi.renk || k.renk);
-      d.innerHTML = ikon + ikon + "<b></b><small></small>"; d.lastChild.previousSibling.textContent = ad;
-      d.lastChild.textContent = KONULAR[ad].length + " soru" + (alt ? " · ★ " + alt : "");
-    } else if (k === CANLI_KART && DERECE_IKON[ad]) { // Dereceli Mod: ilki büyük maç düğmesi, kalanlar kutu
-      const ilk = ad === "Rakip bul", ikon = '<svg viewBox="0 0 24 24" aria-hidden="true">' + DERECE_IKON[ad] + "</svg>";
-      d.classList.add(ilk ? "macBul" : "konuKutu", "derece"); if (!ilk) d.style.setProperty("--k", "#7d0019");
-      d.innerHTML = ikon + (ilk ? "" : ikon) + "<b></b><small></small>"; d.querySelector("b").textContent = ad;
-      d.querySelector("small").textContent = alt || DERECE_ALT[ad] || "";
-    } else {
-      d.textContent = ad; if (k.konular) d.classList.add("karisik");
-      if (alt) d.append(Object.assign(document.createElement("small"), { textContent: alt }));
-    }
+    const d = document.createElement("button"), konulu = k.konular && KONULAR[ad];
+    d.className = "dilim"; d.onclick = () => { if (!mesgul) { ses("tikla"); is(); } };
+    // konular ve Dereceli Mod'un yan düğmeleri yarım kutu, kalanlar boydan boya
+    d.classList.add(...(konulu ? ["konuKutu"] : k === CANLI_KART && ad !== "Rakip bul" ? ["konuKutu", "derece"] : k.konular ? ["genis", "karisik"] : ["genis"]));
+    d.style.setProperty("--r", "url(img/sahne/" + (SAHNE[ad] || "spor") + ".webp)");
+    d.append(Object.assign(document.createElement("b"), { textContent: ad }));
+    const not = konulu ? KONULAR[ad].length + " soru" + (alt ? " · ★ " + alt : "") : alt || k === CANLI_KART && DERECE_ALT[ad];
+    if (not) d.append(Object.assign(document.createElement("small"), { textContent: not }));
     return d;
   }));
   $("ac").classList.add("kartAcik"); // liste açıkken dönen nesne küçülür, konulara yer kalır
   if (k === CANLI_KART && typeof derecePano === "function") $("acListe").prepend(derecePano()); // lig amblemi ve kupa en üstte
-  gorunur("acKonu", true); gorunur("acGeri", true); gorunur("acYukle", false);
+  gorunur("acKonu", true); gorunur("acGunluk", false); gorunur("acGeri", true); gorunur("acYukle", false);
   $("acKonu").scrollTop = 0;
   const d = $("acNesne").getBoundingClientRect(), q = nesne.getBoundingClientRect();
   oynat(nesne, [{ transform: nesne.style.transform || "none" }, { transform: "translate(" + (d.left + d.width / 2 - q.left - q.width / 2) + "px,-60px) scale(" + d.width / q.width * .8 + ")" }], { duration: 360 });
@@ -138,11 +134,13 @@ async function kartCek(i) {
 }
 /** Desteyi ilk hâline döndürür. index.html'deki ekran("giris") de çağırır. */
 function desteSifirla() {
+  yukNo++;
   don(0); $("ac").classList.remove("kartAcik"); kaplamaAc(false); renkVer(null); acikKart = null; mesgul = false; $("deste").classList.remove("cekili");
   for (const k of kartlar) { for (const e of [k, k.querySelector(".knesne")]) { durdur(e); e.style.transform = ""; } k.style.zIndex = ""; }
 }
 async function kartBirak() {
   if (mesgul || acikKart === null) return;
+  if (acikKart === "gunluk") { ses("tikla"); mesgul = true; await gunlukPerde(true); desteSifirla(); $("gunlukGir").focus({ preventScroll: true }); return; }
   const b = kartlar[acikKart], yuk = cekme(b), E = $("giris").clientHeight;
   ses("tikla"); desteSifirla(); mesgul = true; $("deste").classList.add("cekili"); b.style.zIndex = 30;
   await oynat(b, [{ transform: "translateY(" + -b.offsetTop + "px)", height: E + "px" }, { transform: "translateY(" + -yuk + "px)", height: b.offsetHeight + "px" }], { duration: 240 }).finished.catch(() => {});
@@ -154,29 +152,50 @@ async function kartBirak() {
 }
 $("acGeri").onclick = kartBirak;
 
+/** Renk ekranı alttaki karttan açılır (geri: oraya kapanır). */
+function gunlukPerde(geri) {
+  const a = $("ac").getBoundingClientRect(), q = document.querySelector(".gunBar").getBoundingClientRect();
+  const k = [{ clipPath: "inset(" + (q.top - a.top) + "px " + (a.right - q.right) + "px " + (a.bottom - q.bottom) + "px " + (q.left - a.left) + "px round 28px)" }, { clipPath: "inset(0px 0px 0px 0px round 0px)" }];
+  return oynat($("ac"), geri ? k.reverse() : k, { duration: geri ? 260 : 380, easing: "cubic-bezier(.5,0,.2,1)", fill: "none" }).finished.catch(() => {});
+}
+/** Günün Turu'nun bilgi ekranı. Tur oradaki düğmeyle başlar. */
+async function gunlukGoster() {
+  if (mesgul || acikKart !== null) return;
+  scrollTo(0, 0); mesgul = true; acikKart = "gunluk"; ses("tikla"); titret(12); gunlukYaz();
+  kaplamaHazirla(GUNLUK_KART); $("ac").classList.add("kartAcik");
+  gorunur("acKonu", false); gorunur("acYukle", false); gorunur("acGunluk", true); gorunur("acGeri", true); $("acGunluk").scrollTop = 0;
+  for (const e of $("acGunluk").children) durdur(e);
+  kaplamaAc(true); renkVer(GUNLUK_KART); don(7);
+  await gunlukPerde();
+  if (acikKart !== "gunluk") return;
+  mesgul = false; $("acGeri").focus({ preventScroll: true });
+}
+$("gunlukGir").onclick = gunlukGoster;
+// Esc açık kartı kapatır; üstünde pencere varsa önce pencere kapanır (yakalama aşaması: pencere daha açıkken bakılır)
+document.addEventListener("keydown", e => { if (e.key === "Escape" && acikKart !== null && !document.querySelector(".perde:not([hidden])")) kartBirak(); }, true);
+
 /** Oyun başlamadan önceki yükleme ekranı. Kart açık değilse (Günün Turu) önce renk ekranı kaplar. */
 async function yukleme() {
   if (mesgul) return false;
   mesgul = true;
-  const g = gorunum();
+  const no = ++yukNo, g = gorunum();
   if ($("giris").hidden) { renkVer(g); mesgul = false; return true; } // tekrar oynarken beklemeden başla
   if (acikKart === null) {
-    kaplamaHazirla(g); $("ac").classList.remove("kartAcik"); gorunur("acKonu", false); gorunur("acGeri", false); gorunur("acYukle", false);
-    const a = $("ac").getBoundingClientRect(), q = document.querySelector(".gunBar").getBoundingClientRect();
+    kaplamaHazirla(g); $("ac").classList.remove("kartAcik"); gorunur("acKonu", false); gorunur("acGunluk", false); gorunur("acGeri", false); gorunur("acYukle", false);
     kaplamaAc(true); renkVer(g); don(14);
-    await oynat($("ac"), [{ clipPath: "inset(" + (q.top - a.top) + "px " + (a.right - q.right) + "px " + (a.bottom - q.bottom) + "px " + (q.left - a.left) + "px round 28px)" }, { clipPath: "inset(0px 0px 0px 0px round 0px)" }], { duration: 380, easing: "cubic-bezier(.5,0,.2,1)", fill: "none" }).finished.catch(() => {});
+    await gunlukPerde(); if (no !== yukNo) return false;
   } else {
-    for (const e of [$("acBaslik"), ...$("acListe").children]) oynat(e, [{ opacity: 1 }, { opacity: 0, transform: "translateY(24px)" }], { duration: 170 });
-    await bekleMs(160);
+    for (const e of [$("acBaslik"), ...$("acListe").children, ...$("acGunluk").children]) oynat(e, [{ opacity: 1 }, { opacity: 0, transform: "translateY(24px)" }], { duration: 170 });
+    await bekleMs(160); if (no !== yukNo) return false;
   }
-  gorunur("acKonu", false); gorunur("acGeri", false);
+  gorunur("acKonu", false); gorunur("acGunluk", false); gorunur("acGeri", false);
   oynat($("acNesne"), [{ transform: "none" }, { transform: "translateY(8vh) scale(1.12)" }], { duration: 400 }); don(37);
   $("acTaslar").replaceChildren(...[..."HARFHARF"].map(h => Object.assign(document.createElement("s"), { textContent: h })));
   gorunur("acYukle", true);
   [...$("acTaslar").children].forEach((e, j) => oynat(e, [{ opacity: 0, transform: "translateY(-70px) rotate(-25deg)" }, { opacity: 1, transform: "none" }], { delay: j * 70, duration: 400, fill: "both", easing: "cubic-bezier(.3,1.6,.5,1)" }));
-  await bekleMs(1150);
+  await bekleMs(1150); if (no !== yukNo) return false;
   oynat($("acNesne"), [{ transform: "translateY(8vh) scale(1.12)", opacity: 1 }, { transform: "translateY(-6vh) scale(2.2)", opacity: 0 }], { duration: 240, easing: "ease-in" });
-  await bekleMs(200);
+  await bekleMs(200); if (no !== yukNo) return false;
   durdur($("acBaslik")); desteSifirla(); renkVer(g);
   return true;
 }

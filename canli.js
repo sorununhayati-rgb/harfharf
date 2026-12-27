@@ -1,35 +1,48 @@
 // Üyelik, Dereceli Mod (canlı maç) ve sıralama. index.html'deki oyunun üstüne kurulur; puanı ve doğru cevabı sunucu bilir.
-const YEREL = location.hostname === "localhost";
+const UYGULAMA = !!window.Capacitor?.isNativePlatform?.(), IPHONE = UYGULAMA && window.Capacitor.getPlatform() === "ios";
+const SITE = "https://harfharf.com.tr/";
+const YEREL = !UYGULAMA && location.hostname === "localhost"; // uygulamanın kendi adresi de localhost
 const API = YEREL ? "http://localhost:8787" : "https://api.harfharf.com.tr";
 const GOOGLE_ID = YEREL ? "" : "451774078061-tagtq2np7rvhpj5570dbvnun9tv0htdt.apps.googleusercontent.com"; // Google girişi numarası, gizli değil
-const UYE_KEY = "harfharf-uye";
+const IPHONE_ID = "451774078061-ohqsvsol7tsk3o586im0nd66i4epteur.apps.googleusercontent.com"; // iPhone için Google istemci numarası, gizli değil
+const UYE_KEY = "harfharf-uye", OTURUM_KEY = "harfharf-oturum"; // oturum jetonu yalnız uygulamada; sitede çerez var
+const oturum = () => { try { return UYGULAMA && localStorage.getItem(OTURUM_KEY) || ""; } catch (e) { return ""; } };
 let BEN = null, lobi = null, oda = null, davetBekliyor = false;
 
 const el = (ad, ozellik = {}, ...ic) => { const e = Object.assign(document.createElement(ad), ozellik); e.append(...ic); return e; };
 const yazi = (metin, sinif = "") => el("p", { textContent: metin, className: sinif });
 async function iste(yol, yontem = "GET", govde) {
   let y;
-  try { y = await fetch(API + yol, { method: yontem, credentials: "include", body: govde && JSON.stringify(govde) }); }
+  try { y = await fetch(API + yol, { method: yontem, ...(UYGULAMA ? { headers: oturum() ? { Authorization: "Bearer " + oturum() } : {} } : { credentials: "include" }), body: govde && JSON.stringify(govde) }); }
   catch (e) { throw Error("Bağlantı kurulamadı, internetini kontrol et."); }
   const v = await y.json().catch(() => ({}));
   if (!y.ok) throw Object.assign(Error(v.hata || "Bir sorun oldu."), { durum: y.status });
   return v;
 }
-const uyeIsaret = v => { try { v ? localStorage.setItem(UYE_KEY, "1") : localStorage.removeItem(UYE_KEY); } catch (e) {} };
+const uyeIsaret = v => { try { if (!v) localStorage.removeItem(OTURUM_KEY); v ? localStorage.setItem(UYE_KEY, "1") : localStorage.removeItem(UYE_KEY); } catch (e) {} };
 const uyeIsaretli = () => { try { return localStorage.getItem(UYE_KEY) === "1"; } catch (e) { return false; } };
 const hataPencere = (e, tekrar) => pencereAc("Olmadı", yazi(e.message || e), ...(tekrar ? [dugme("Tekrar dene", "ana", tekrar)] : []));
 
 // ---- kupa ve lig (sınırlar sunucudaki ortak.js ile aynı) ----
 const LIGLER = [["Bronz", 0, 0, "bronz"], ["Gümüş", 200, 50, "gumus"], ["Altın", 500, 100, "altin"], ["Elmas", 1000, 200, "elmas"], ["Efsane", 1800, 500, "efsane"], ["Veteran", 3000, 1000, "veteran"]]
   .map(([ad, sinir, odul, resim]) => ({ ad, sinir, odul, resim }));
+function ligCerceveleri(b) {
+  BEN = b;
+  const eksik = LIGLER.filter(l => l.sinir && (b.en_kupa ?? b.kupa) >= l.sinir && !cerceveVar(l.resim));
+  if (eksik.length) { CUZDAN.cerceveler.push(...eksik.map(l => l.resim)); altinYaz(); }
+}
 const ligi = kupa => LIGLER.findLast(l => kupa >= l.sinir);
 const ligResim = (l, sinif = "ligResim") => el("img", { src: "img/3b/lig-" + l.resim + ".webp", alt: l.ad + " ligi", className: sinif });
+/** Üç boyutlu amblem: 24 karelik şeritle hafifçe sağa sola döner. */
+const ligDon = (l, sinif = "ligResim", ek = "") => { const e = el("span", { className: sinif + " ligDon" }); e.style.backgroundImage = "url(img/3b/lig-" + l.resim + ek + "-don.webp)"; e.setAttribute("role", "img"); e.setAttribute("aria-label", l.ad + " ligi"); return e; };
+/** Karşılaşma ekranındaki amblem; yılbaşı etkinliğinde Noel şapkalı modeli. */
+const ligVs = l => el("span", { className: "ligVs" }, ligDon(l, "ligResim", yilbasiAcik() ? "-noel" : ""));
 const kupaSimge = () => el("span", { className: "kupaSimge" });
 /** Amblem, kupa sayısı ve sıradaki lige kalan yol. */
 function ligKart(kupa, fark) {
   const l = ligi(kupa), ust = LIGLER[LIGLER.indexOf(l) + 1], cubuk = el("i");
   cubuk.style.width = (ust ? (kupa - l.sinir) / (ust.sinir - l.sinir) * 100 : 100) + "%";
-  return el("div", { className: "ligKart" }, ligResim(l), el("div", {},
+  return el("div", { className: "ligKart" }, ligDon(l), el("div", {},
     el("b", { textContent: l.ad + " ligi" }),
     el("span", { className: "kupaSayi" }, kupaSimge(), String(kupa), ...(fark ? [el("em", { className: fark > 0 ? "arti" : "eksi", textContent: (fark > 0 ? "+" : "−") + Math.abs(fark) })] : [])),
     el("span", { className: "yol" }, cubuk), el("small", { textContent: ust ? ust.ad + " ligine " + (ust.sinir - kupa) + " kupa" : "En tepedesin" })));
@@ -44,12 +57,12 @@ function derecePano() {
     kutu.replaceChildren(el("div", { className: "ligKart" }, ligResim(LIGLER[0]), el("div", {}, el("b", { textContent: "Ligini gör" }),
       el("small", { textContent: "Giriş yap, Bronz ligden başla, kupa toplayıp Veteran'a yüksel." }))), el("span", { className: "panoAlt" }, el("span", { textContent: "Giriş yap ›" }))); };
   BEN?.kupa != null ? doldur(BEN) : misafir();
-  if (BEN || uyeIsaretli()) iste("/ben").then(b => { BEN = b; doldur(b); }, () => {});
+  if (BEN || uyeIsaretli()) iste("/ben").then(b => { ligCerceveleri(b); doldur(b); }, () => {});
   return kutu;
 }
 function ligPencere() {
-  iste("/ben").then(b => { BEN = b; const su = ligi(b.kupa);
-    pencereAc("Kupam ve ligim", ligKart(b.kupa), el("ol", { className: "ligler" }, ...LIGLER.map(l => el("li", { className: l === su ? "ben" : "" }, ligResim(l), el("span", { textContent: l.ad }), el("i", {}, kupaSimge(), String(l.sinir)), el("i", {}, ...(l.odul ? [el("span", { className: "para" }), String(l.odul)] : []))))),
+  iste("/ben").then(b => { ligCerceveleri(b); const su = ligi(b.kupa);
+    pencereAc("Kupam ve ligim", ligKart(b.kupa), el("ol", { className: "ligler" }, ...LIGLER.map(l => el("li", { className: l === su ? "ben" : "" }, ligResim(l), el("span", { textContent: l.ad }), el("i", {}, kupaSimge(), String(l.sinir)), el("i", {}, ...(l.odul ? [el("span", { className: "para" }), String(l.odul), cerceveGiy(cerEl("span", "cMini"), l.resim)] : []))))),
       yazi("Gerçek rakibi yenince 20-40 kupa kazanırsın. Yenilince kupan düşer, ligin yükseldikçe kayıp da büyür. Efsane ve Veteran liginde yalnız gerçek rakip kupa kazandırır. Arkadaş davetinde kupa değişmez.", "not"),
       dugme("Kupa sıralaması", "ana ikincil", () => siralamaPencere("kupa"))); },
     e => e.durum === 401 ? (BEN = null, uyeIsaret(false), girisPencere(ligPencere)) : hataPencere(e, ligPencere));
@@ -59,7 +72,7 @@ function ligPencere() {
 /** Üye ve takma adı varsa işi yapar; yoksa önce giriş ekranlarını gösterir. */
 async function uyeyle(is) {
   if (!BEN && uyeIsaretli()) {
-    try { BEN = await iste("/ben"); }
+    try { ligCerceveleri(await iste("/ben")); }
     catch (e) { if (e.durum !== 401) return hataPencere(e, () => uyeyle(is)); uyeIsaret(false); }
   }
   if (!BEN) return girisPencere(is);
@@ -68,14 +81,15 @@ async function uyeyle(is) {
 }
 function girisPencere(is) {
   const uyari = yazi("", "uyari"), yer = el("div", { className: "googleYer" });
-  const bitti = async () => { try { uyeIsaret(true); BEN = await iste("/ben"); uyeyle(is); } catch (e) { uyeIsaret(false); uyari.textContent = e.message; } };
-  const icerik = [yazi("Dereceli Mod ve sıralama için giriş yap. Diğer oyunlar girişsiz oynanır.")];
+  const bitti = async () => { try { uyeIsaret(true); ligCerceveleri(await iste("/ben")); uyeyle(is); } catch (e) { uyeIsaret(false); uyari.textContent = e.message; } };
+  const icerik = [yazi("Dereceli Mod ve sıralama için giriş yap. Diğer oyunlar girişsiz oynanır." + (IPHONE ? " Sitede oynuyorsan Google ile gir, kupaların aynı kalsın." : ""))];
   // Google, Instagram ve Facebook'un kendi tarayıcısında girişe izin vermiyor
-  if (/Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|; wv\)/i.test(navigator.userAgent)) {
+  if (!UYGULAMA && /Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|; wv\)/i.test(navigator.userAgent)) {
     const kopyala = dugme("Bağlantıyı kopyala", "ana", async () => { try { await navigator.clipboard.writeText(location.origin + location.pathname + location.search); kopyala.textContent = "Kopyalandı"; } catch (e) { kopyala.textContent = "harfharf.com.tr"; } });
     return pencereAc("Tarayıcıda aç", yazi("Google girişi bu uygulamanın içinde çalışmıyor. Sağ üstteki üç noktaya dokun, “Tarayıcıda aç” seçeneğini seç."), kopyala);
   }
-  pencereAc("Giriş yap", ...icerik, yer, uyari, el("p", { className: "not", innerHTML: 'Şifre, e-posta ve gerçek adın tutulmaz. 13 yaşından küçükler üye olamaz. <a href="gizlilik.html">Gizlilik</a>' }));
+  pencereAc("Giriş yap", ...icerik, yer, uyari, el("p", { className: "not", innerHTML: 'Şifre, e-posta ve gerçek adın tutulmaz. 13 yaşından küçükler üye olamaz. <a href="' + SITE + 'gizlilik.html" target="_blank" rel="noopener">Gizlilik</a>' }));
+  if (UYGULAMA) return uygulamaGirisi(yer, uyari, bitti);
   if (YEREL && !GOOGLE_ID) { // yalnız bu bilgisayarda deneme
     const kim = el("input", { placeholder: "deneme adı", className: "duz" });
     return yer.append(kim, dugme("Deneme girişi", "ana", () => iste("/giris-deneme", "POST", { kim: kim.value || "1" }).then(bitti, e => uyari.textContent = e.message)));
@@ -87,6 +101,24 @@ function girisPencere(is) {
   if (window.google?.accounts) return ciz();
   yer.textContent = "Yükleniyor…";
   document.head.append(el("script", { src: "https://accounts.google.com/gsi/client", onload: () => { yer.textContent = ""; ciz(); }, onerror: () => { yer.textContent = ""; uyari.textContent = "Google girişi yüklenemedi."; } }));
+}
+/** Uygulamada telefonun kendi giriş ekranı açılır. iPhone'da Apple ile giriş de sunulur (App Store kuralı). */
+function uygulamaGirisi(yer, uyari, bitti) {
+  const { SocialLogin } = window.Capacitor.Plugins;
+  const gir = kaynak => async e => {
+    const hepsi = [...yer.querySelectorAll("button")]; hepsi.forEach(b => b.disabled = true); uyari.textContent = "";
+    try {
+      await SocialLogin.initialize({ ...((!IPHONE || IPHONE_ID) && { google: { webClientId: GOOGLE_ID, ...(IPHONE && { iOSClientId: IPHONE_ID }) } }), ...(IPHONE && { apple: { clientId: "com.rkbmedia.harfharf", useProperTokenExchange: true } }) });
+      const { result } = await SocialLogin.login({ provider: kaynak, options: kaynak === "apple" ? { scopes: [] } : {} });
+      if (!result?.idToken) throw Error("Giriş tamamlanmadı, tekrar dene.");
+      const v = await iste("/giris", "POST", { kaynak, jeton: result.idToken, kod: result.authorizationCode });
+      try { localStorage.setItem(OTURUM_KEY, v.oturum); } catch (h) {}
+      await bitti();
+    } catch (h) { if (!/cancel|iptal|1001/i.test((h?.code || "") + " " + (h?.message || ""))) uyari.textContent = h?.message && /[çğışöü]/i.test(h.message) ? h.message : "Giriş yapılamadı, tekrar dene."; }
+    hepsi.forEach(b => b.disabled = false);
+  };
+  if (IPHONE) yer.append(dugme("Apple ile devam et", "ana girisApple", gir("apple")));
+  if (!IPHONE || IPHONE_ID) yer.append(dugme("Google ile devam et", "ana girisGoogle", gir("google")));
 }
 function adPencere(is) {
   const uyari = yazi("", "uyari"), kutu = el("input", { placeholder: "Takma adın", maxLength: 16, autocomplete: "off", className: "duz", value: BEN.ad || "" });
@@ -101,11 +133,11 @@ function adPencere(is) {
   });
   kutu.onkeydown = e => { if (e.key === "Enter") kaydet.click(); };
   pencereAc(ilk ? "Takma adını seç" : "Takma adını değiştir", yazi("Rakiplerin ve sıralama bu adı görür. Gerçek adını yazma."), kutu,
-    ...(ilk ? [el("label", { className: "satir" }, el("span", { innerHTML: '13 yaşından büyüğüm, <a href="gizlilik.html" target="_blank">gizlilik metnini</a> okudum' }), onay)] : []), uyari, kaydet);
+    ...(ilk ? [el("label", { className: "satir" }, el("span", { innerHTML: '13 yaşından büyüğüm, <a href="' + SITE + 'gizlilik.html" target="_blank" rel="noopener">gizlilik metnini</a> okudum' }), onay)] : []), uyari, kaydet);
 }
 function hesapPencere() {
   const s = (ad, v) => el("div", { className: "satir" }, el("span", { textContent: ad }), el("span", { textContent: v.puan + " puan · " + v.galibiyet + " galibiyet" }));
-  iste("/ben").then(b => { BEN = b; pencereAc(b.ad, ligKart(b.kupa), s("Bu hafta", b.hafta), s("Bu ay", b.ay), s("Tüm zamanlar", b.tum),
+  iste("/ben").then(b => { ligCerceveleri(b); pencereAc(b.ad, ligKart(b.kupa), s("Bu hafta", b.hafta), s("Bu ay", b.ay), s("Tüm zamanlar", b.tum),
     dugme("Takma adı değiştir", "ana ikincil", () => adPencere(hesapPencere)),
     dugme("Çıkış yap", "ana ikincil", async () => { try { await iste("/cikis", "POST"); BEN = null; uyeIsaret(false); kapat("gunluk"); } catch (e) { hataPencere(e); } }),
     dugme("Hesabımı sil", "ana ikincil tehlike", () => pencereAc("Hesabın silinsin mi?", yazi("Takma adın ve bütün puanların kalıcı olarak silinir. Geri alınamaz."),
@@ -129,7 +161,7 @@ async function siralamaPencere(donem = "hafta") {
 }
 
 // ---- canlı maç ----
-const soket = yol => new WebSocket(API.replace("http", "ws") + yol);
+const soket = yol => new WebSocket(API.replace("http", "ws") + yol, UYGULAMA ? ["harfharf", "oturum." + oturum()] : []);
 function birak() { // beklerken vazgeçme
   clearTimeout(lobi?.sure); lobi?.ws.close(); lobi = null;
   if (oda && !oda.basladi) { try { oda.ws.send('{"t":"cik"}'); } catch (e) {} oda.kapali = true; oda.ws.close(); oda = null; }
@@ -158,10 +190,11 @@ function eslesPencere() {
 async function davetPencere() {
   birak();
   try {
-    const { kod } = await iste("/oda", "POST"), link = location.origin + location.pathname + "?mac=" + kod;
+    const { kod } = await iste("/oda", "POST"), link = (UYGULAMA ? SITE : location.origin + location.pathname) + "?mac=" + kod;
     davetBekliyor = true;
     const metin = OYUN_ADI + "'te bana karşı oyna! " + link;
     const gonder = dugme("Daveti gönder", "ana", async () => {
+      if (UYGULAMA) return window.Capacitor.Plugins.Share.share({ text: metin }).catch(() => {});
       if (navigator.share) try { return await navigator.share({ text: metin }); } catch (e) { if (e.name === "AbortError") return; }
       try { await navigator.clipboard.writeText(metin); gonder.textContent = "Kopyalandı"; } catch (e) { gonder.textContent = "Kodu elle gönder"; }
     });
@@ -174,7 +207,7 @@ function odayaGir(kod) {
   odaBirak();
   const bu = oda = { kod, basladi: false, deneme: 0 };
   const baglan = () => {
-    const ws = bu.ws = soket("/ws/oda/" + kod);
+    const ws = bu.ws = soket("/ws/oda/" + kod + "?cerceve=" + cerceveTakili());
     ws.onmessage = e => { if (oda === bu && bu.ws === ws) odaMesaj(bu, JSON.parse(e.data)); };
     ws.onclose = () => {
       if (oda !== bu || bu.kapali || bu.ws !== ws) return;
@@ -197,14 +230,15 @@ function odaMesaj(bu, m) {
   if (m.t === "revans") { $("tekrar").textContent = "Rövanşı kabul et"; $("kazanc").textContent += " " + bu.rakipAd + " rövanş istiyor!"; }
   if (m.t === "oda") odayaGir(m.kod);
 }
-const vsKisi = (ad, kupa) => el("b", {}, ...(kupa == null ? [] : [ligResim(ligi(kupa))]), ad, ...(kupa == null ? [] : [el("span", { className: "kupaSayi" }, kupaSimge(), String(kupa))]));
+const vsKisi = (ad, kupa, cerceve) => cerceveGiy(el("b", {}, ...(kupa == null ? [] : [ligVs(ligi(kupa))]), ad, ...(kupa == null ? [] : [el("span", { className: "kupaSayi" }, kupaSimge(), String(kupa))])), cerceve);
 function macBasla(bu, m) {
   const bas = Date.now() - m.gecen;
   davetBekliyor = false;
   if (MOD.oda === bu && oyunda()) { MOD.bas = bas; return cevaplariKur(m); } // kopup geri geldi
+  if (!$("giris").hidden) desteSifirla(); // o sırada yüklenen tek kişilik tur başlamasın, günlük hak gitmesin
   bu.basladi = true; bu.rakipAd = m.rakip.ad;
   const sayi = el("div", { className: "sayac" });
-  pencereAc("Rakip bulundu", el("div", { className: "vs" }, vsKisi(BEN?.ad || "Sen", m.kupa), el("i", { textContent: "VS" }), vsKisi(m.rakip.ad, m.rakip.bot ? null : m.rakip.kupa)), ...(m.dostluk ? [yazi("Dostluk maçı, kupa değişmez.", "not")] : []), sayi);
+  pencereAc("Rakip bulundu", el("div", { className: "vs" }, vsKisi(BEN?.ad || "Sen", m.kupa, cerceveTakili()), el("i", { textContent: "VS" }), vsKisi(m.rakip.ad, m.rakip.bot ? null : m.rakip.kupa, m.rakip.cerceve)), ...(m.dostluk ? [yazi("Dostluk maçı, kupa değişmez.", "not")] : []), sayi);
   $("gunlukKapat").hidden = true;
   const bekle = () => {
     if (oda !== bu) { $("gunlukKapat").hidden = false; return; }
@@ -270,9 +304,17 @@ function canliSonuc(d, ek) {
   const { once, yeni, yeniLig } = m.kupa || {};
   $("kupaSonuc").hidden = !m.kupa || m.dostluk;
   if (m.kupa && !m.dostluk) {
-    if (BEN) BEN.kupa = yeni;
+    if (BEN) ligCerceveleri({ ...BEN, kupa: yeni, en_kupa: Math.max(BEN.en_kupa ?? once, once, yeni) });
     $("kupaSonuc").replaceChildren(ligKart(yeni, yeni - once));
-    if (yeniLig) { const l = ligi(yeni); altinYaz(l.odul); setTimeout(() => { if (!$("son").hidden) { pencereAc(l.ad + " ligine çıktın!", ligResim(l, "ligBuyuk"), el("p", { className: "odul" }, el("span", { className: "para" }), "+" + l.odul + " altın")); titret([80, 60, 160]); } }, 900); }
+    if (yeniLig) {
+      const l = ligi(yeni); altinYaz(l.odul);
+      setTimeout(() => {
+        if ($("son").hidden || !BEN) return;
+        const tak = dugme("Hemen tak", "ana", () => { cerceveTak(l.resim); ses("dogru"); tak.textContent = "Takıldı"; tak.disabled = true; });
+        pencereAc(l.ad + " ligine çıktın!", ligDon(l, "ligBuyuk"), el("p", { className: "odul" }, el("span", { className: "para" }), "+" + l.odul + " altın"),
+          cerceveGiy(cerEl("div", "cOrnek", l.ad + " çerçevesi senin!"), l.resim), tak); titret([80, 60, 160]);
+      }, 900);
+    }
   }
   $("tekrar").textContent = m.rakip.bot || m.neden ? "Yeni rakip bul" : "Rövanş iste";
   $("tekrar").disabled = false;

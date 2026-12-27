@@ -129,6 +129,7 @@ h1.ad{font-size:15px;margin:0}
 #pencere a{color:var(--vurgu)}
 .uyari{color:var(--yanlis);font-weight:600;min-height:1.4em;margin-top:8px}
 .googleYer{display:grid;justify-items:center;min-height:44px;margin-top:14px}
+.googleYer .girisApple{background:#000;color:#fff;box-shadow:none;border:1px solid #fff5}.googleYer .girisApple::before{content:"\F8FF";font-family:-apple-system,sans-serif;margin-right:8px}.googleYer .girisGoogle{background:#fff;color:#1f1f1f;box-shadow:none;border:1px solid #747775}.googleYer .girisGoogle::before{content:"";display:inline-block;width:20px;height:20px;margin-right:10px;vertical-align:-4px;background:url(img/google-g.svg) center/contain no-repeat}.googleYer button:disabled{opacity:.6}
 .ana.tehlike{background:#c93a40;color:#fff}.ana.ikincil.tehlike{background:var(--yuzey);color:var(--yanlis)}
 .arama{width:72px;height:72px;margin:18px auto;border-radius:50%;border:6px solid var(--yuzey2);border-top-color:var(--vurgu);animation:don 1s linear infinite}@keyframes don{to{transform:rotate(1turn)}}
 .kod{font-size:30px;font-weight:800;letter-spacing:.12em;padding:14px 0;border-radius:18px;background:var(--yuzey);margin:6px 0;user-select:all}
@@ -197,11 +198,16 @@ body[data-kat="genel"]::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg
   <section id="giris">
     <div class="ustbar"><h1 class="ad" aria-label="Harf Harf"><span class="marka">HARF<span>HARF</span></span></h1><span class="bosluk"></span><span class="altin"></span><button class="ikon" id="temaAc" aria-label="Açık ya da koyu tema"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button><button class="ikon" id="ayarAc" aria-label="Ayarlar"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button></div>
     <div id="deste"></div>
-    <div class="gunBar"><div><b>Günün Turu</b><small id="gunlukDurum"></small></div><button id="gunlukAc">Başla</button></div>
+    <div class="gunBar"><div id="altMenu"></div><button id="gunlukGir"><img src="img/basarim/gun.webp" alt=""><span><b>Günün Turu</b><small id="gunlukOzet"></small></span><em id="gunlukEt">Oyna</em></button></div>
     <div id="ac" inert>
       <button id="acGeri" aria-label="Geri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
       <div id="acNesne" aria-hidden="true"></div>
       <div id="acKonu" hidden><h2 id="acBaslik"></h2><div id="acListe"></div></div>
+      <div id="acGunluk" hidden><h2>Günün Turu</h2>
+        <div class="gBilgi"><span><b>28</b>harf</span><span><b>3</b>dakika</span><span><b>1</b>hak</span></div>
+        <div class="gKutu"><b id="gunlukSeriYazi"></b><div id="gunlukSeri" aria-hidden="true"></div></div>
+        <ul class="gKutu"><li>Her gün yeni 28 soru gelir, bütün konulardan karışık.</li><li>Her doğru 1 altın. 10 doğruya ulaşınca 5 altın daha.</li><li>Her gün oyna, serini bozma.</li></ul>
+        <p id="gunlukDurum" aria-live="polite"></p><button id="gunlukAc" class="ana">Başla</button></div>
       <div id="acYukle" hidden><div id="acTaslar" aria-hidden="true"></div>Sorular hazırlanıyor</div>
     </div>
   </section>
@@ -443,6 +449,7 @@ function altinYaz(ek = 0) {
   try { localStorage.setItem(CUZDAN_KEY, JSON.stringify(CUZDAN)); } catch (e) {}
   document.querySelectorAll(".altin").forEach(e => { e.innerHTML = PARA + CUZDAN.altin; e.classList.remove("don"); if (ek > 0) { e.offsetWidth; e.classList.add("don"); } });
 }
+const BONUS = 5, BONUS_DOGRU = 10; // tur sonu bonusu en az 10 doğruda
 const FIYAT = { yari: 20, sure: 15, sans: 30 };
 let kullanilan = {}, turKazanc = 0; // kullanilan: bu soruda alınan jokerler
 function jokerYaz() {
@@ -517,13 +524,15 @@ const ekran = id => { if (id === "giris") desteSifirla(); ["giris","oyun","son"]
 const say = d => durum.filter(x => x===d).length;
 
 function basla(){
+  if (MOD.tip === "yilbasi" && !yilbasiAcik()) return yilbasiBitti(); // gece yarısından sonra "Tekrar oyna"
   clearInterval(saat);
-  SORULAR = MOD.tip === "konu" ? soruSec(konu) : MOD.tip === "canli" ? MOD.sorular : karisikSec(MOD.tohum, MOD.konular);
+  SORULAR = MOD.tip === "konu" ? soruSec(konu) : MOD.sorular || karisikSec(MOD.tohum, MOD.konular);
   toplamSure = MOD.tip === "konu" || MOD.tip === "solo" ? AYAR.sure : 180;
   gecen = 0;
   delete MOD.kod;
   $("jokerler").hidden = ["gunluk", "meydan", "canli"].includes(MOD.tip); // adil olsun diye jokersiz
   if (MOD.tip === "gunluk") gunlukIsle();
+  if (MOD.tip === "yilbasi") yilbasiBasla();
   turKazanc = 0; durum = SORULAR.map(() => ""); sira = 0; kalan = toplamSure; kilit = false; duraklat = false;
   if (MOD.kupa !== undefined) konu = "Kupa · " + TURLAR[MOD.kupa][0];
   $("konuAdi").textContent = konu;
@@ -575,7 +584,7 @@ function cevapla(buton, dogruMu){
     jokerYaz(); return;
   }
   kilit = true; jokerYaz();
-  if (dogruMu) { turKazanc++; altinYaz(1); }
+  if (dogruMu && !MOD.altinsiz) { turKazanc++; altinYaz(1); }
   durum[sira] = dogruMu ? "dogru" : "yanlis";
   ses(dogruMu ? "dogru" : "yanlis");
   if (!dogruMu) titret([60, 40, 60]);
@@ -584,7 +593,7 @@ function cevapla(buton, dogruMu){
   $("pas").disabled = true;
   boya();
   const tur = durum;
-  setTimeout(() => { if (tur !== durum) return; kilit = false; ilerle(); }, dogruMu ? 500 : 1200);
+  setTimeout(() => { if (tur !== durum || !oyunda()) return; kilit = false; ilerle(); }, dogruMu ? 500 : 1200);
 }
 
 function ilerle(){
@@ -608,13 +617,14 @@ function bitir(){
   $("skor").style.setProperty("--oran", d/SORULAR.length*100 + "%");
   $("dokum").replaceChildren(...SORULAR.map(([h], i) => Object.assign(document.createElement("div"), { textContent: h, className: durum[i] })));
   $("ozet").textContent = d + " doğru · " + y + " yanlış · " + (SORULAR.length-d-y) + " boş";
-  const bonus = d + y > 0 ? 5 : 0; // hiç cevap vermeden biten tura bonus yok
+  const bonus = d >= BONUS_DOGRU && !MOD.altinsiz ? BONUS : 0; // rastgele basarak altın toplanmasın
   altinYaz(bonus);
-  let kazanc = "+" + (turKazanc + bonus) + " altın kazandın.";
+  let kazanc = (turKazanc + bonus ? "+" + (turKazanc + bonus) + " altın kazandın." : "Bu turda altın yok.") + (bonus ? "" : " " + BONUS_DOGRU + " doğruya ulaşınca +" + BONUS + " bonus var.");
   if (d >= Math.ceil(SORULAR.length * 25 / 28) && MOD.tip === "konu" && !CUZDAN.rozet.includes(konu)) {
     CUZDAN.rozet.push(konu); altinYaz();
     kazanc += " Yeni rozet: " + konu + " Ustası!";
   }
+  if (MOD.altinsiz) kazanc = "Bu turun altınını daha önce aldın.";
   $("kazanc").textContent = kazanc;
   modSonuc(d);
   $("yanlislar").replaceChildren(...SORULAR.flatMap(([h,s,c], i) => {
@@ -637,12 +647,12 @@ $("paylas").onclick = async () => {
 
 // ana menüde kategoriler; listede olmayan yeni konu son kategoriye düşer
 const KATEGORILER = [
-  { ad: "Bilim", renk: "#0b4dff", yazi: "#fff", nesne: "atom", alt: "Fizik, Kimya, Uzay, Teknoloji…", konular: ["Bilim", "Fizik", "Kimya", "Biyoloji", "Matematik", "Uzay", "Teknoloji ve Oyunlar"] },
-  { ad: "Tarih & Coğrafya", renk: "#ffab00", yazi: "#2a1a00", nesne: "tapinak", konular: ["Tarih", "Coğrafya", "Siyer"] },
-  { ad: "Kültür & Sanat", renk: "#ff7fbe", yazi: "#3d0020", nesne: "kitap", alt: "Edebiyat, Mitoloji, Atasözleri", konular: ["Edebiyat", "Mitoloji", "Türk Kültürü", "Atasözleri ve Deyimler"] },
-  { ad: "Dizi, Film & Müzik", renk: "#1f1f29", yazi: "#fff", nesne: "tv", alt: "Diziler, Sinema, Yeşilçam, Müzik", konular: ["Türk Dizileri", "Sinema", "Yeşilçam", "Müzik"] },
-  { ad: "Genel & Yaşam", renk: "#008a55", yazi: "#fff", nesne: "fincan", alt: "Genel Kültür, Sağlık, 90'lar, Yemek", konular: ["Genel Kültür", "Sağlık ve Vücut", "90'lar Nostaljisi", "Yemek"] },
-  { ad: "Spor & Takımlar", renk: "#b9c5ff", yazi: "#0a1040", nesne: "top", alt: "Spor, Beşiktaş, Fenerbahçe…", konular: ["Spor"] }
+  { ad: "Bilim", renk: "#2f5f75", yazi: "#fff", nesne: "atom", alt: "Fizik, Kimya, Uzay, Teknoloji…", konular: ["Bilim", "Fizik", "Kimya", "Biyoloji", "Matematik", "Uzay", "Teknoloji ve Oyunlar"] },
+  { ad: "Tarih & Coğrafya", renk: "#5a635b", yazi: "#fff", nesne: "tapinak", konular: ["Tarih", "Coğrafya", "Siyer"] },
+  { ad: "Kültür & Sanat", renk: "#7d594a", yazi: "#fff", nesne: "kitap", alt: "Edebiyat, Mitoloji, Atasözleri", konular: ["Edebiyat", "Mitoloji", "Türk Kültürü", "Atasözleri ve Deyimler"] },
+  { ad: "Dizi, Film & Müzik", renk: "#633049", yazi: "#fff", nesne: "tv", alt: "Diziler, Sinema, Yeşilçam, Müzik", konular: ["Türk Dizileri", "Sinema", "Yeşilçam", "Müzik"] },
+  { ad: "Genel & Yaşam", renk: "#844640", yazi: "#fff", nesne: "fincan", alt: "Genel Kültür, Sağlık, 90'lar, Yemek", konular: ["Genel Kültür", "Sağlık ve Vücut", "90'lar Nostaljisi", "Yemek"] },
+  { ad: "Spor & Takımlar", renk: "#3f5f50", yazi: "#fff", nesne: "top", alt: "Spor, Beşiktaş, Fenerbahçe…", konular: ["Spor"] }
 ];
 KATEGORILER[5].konular.push(...Object.keys(KONULAR).filter(ad => !KATEGORILER.some(k => k.konular.includes(ad))));
 altinYaz();
@@ -666,7 +676,7 @@ $("tekrar").onclick = basla;
 // ---- tema ve açılış ----
 function temaSec(acik) {
   document.documentElement.classList.toggle("acik", acik);
-  if (!document.body.classList.contains("renkli")) document.querySelector('meta[name="theme-color"]').content = acik ? "#efeaf6" : "#17151f";
+  if (!document.body.classList.contains("renkli")) document.querySelector('meta[name="theme-color"]').content = acik ? "#f8f1e3" : "#222225";
   $("aTema").checked = acik;
   try { localStorage.setItem("harfharf-tema", acik ? "acik" : "koyu"); } catch (e) {}
 }
@@ -678,7 +688,7 @@ setTimeout(() => $("yukle").classList.add("bitti"), 850);
 
 // ---- menü ve ayarlar ----
 let oncekiOdak;
-function ac(id) { oncekiOdak = document.activeElement; $(id).hidden = false; $(id).querySelector("button,input")?.focus(); }
+function ac(id) { oncekiOdak = document.activeElement; $(id).hidden = false; $(id).querySelector("button,input")?.focus({ preventScroll: true }); const k = $(id).querySelector(".kutu"); if (k) k.scrollTop = 0; } // uzun pencere baştan açılsın
 function kapat(id) { if ($(id).hidden) return; $(id).hidden = true; oncekiOdak?.focus?.(); }
 const oyunda = () => !$("oyun").hidden;
 
@@ -757,16 +767,21 @@ async function oynaMod(ad, mod) {
 }
 
 function gunlukIsle() {
-  gunluk = { gun: gunNo(), seri: gunluk.gun === gunNo() - 1 ? seri() + 1 : 1, skor: null };
+  const g = MOD.tohum; // sorular hangi gününse hak da o günün; yükleme gece yarısını geçebilir
+  gunluk = { gun: g, seri: gunluk.gun === g - 1 ? (gunluk.seri || 0) + 1 : 1, skor: null };
   gunlukKaydet(); gunlukYaz();
 }
 function gunlukYaz() {
   const bitti = gunluk.gun === gunNo();
   $("gunlukAc").textContent = bitti ? "Yarın yeni tur" : "Başla";
   $("gunlukAc").disabled = bitti;
-  $("gunlukDurum").textContent = (bitti
-    ? "Bugünkü hakkını kullandın" + (gunluk.skor != null ? ": " + gunluk.skor + "/28" : "")
-    : "28 harf · 3 dakika · tek hak") + (seri() ? " · Seri " + seri() + " gün" : "");
+  const n = seri(), skor = bitti && gunluk.skor != null ? gunluk.skor + "/28" : "";
+  $("gunlukDurum").textContent = bitti ? "Bugünkü hakkını kullandın" + (skor && ": " + skor) : "Başlayınca bugünkü hakkın kullanılır.";
+  $("gunlukOzet").textContent = (bitti ? "Bugün " + (skor || "oynandı") : "28 yeni soru") + (n ? " · Seri " + n + " gün" : "");
+  $("gunlukEt").textContent = bitti ? "Gör" : "Oyna"; $("gunlukEt").classList.toggle("bitti", bitti);
+  $("gunlukSeriYazi").textContent = n ? "Serin: " + n + " gün" : "Serini bugün başlat";
+  const dolu = n ? (n - 1) % 7 + 1 : 0; // yedişer günlük sıra
+  $("gunlukSeri").replaceChildren(...Array.from({ length: 7 }, (_, i) => Object.assign(document.createElement("i"), { className: i < dolu ? "dolu" : "", textContent: n - dolu + i + 1 })));
 }
 
 // rakip: seviyeye göre hızı ve bilme oranı
@@ -793,7 +808,7 @@ function modSonuc(d) {
       if (d > r && m === 2) {
         CUZDAN.kupa = (CUZDAN.kupa || 0) + 1; altinYaz(100);
         $("sonbaslik").textContent = "Kupa senin!";
-        ek.push("Şampiyonluk ödülü: +100 altın.");
+        ek.push("Şampiyonluk ödülü: +100 altın." + (CUZDAN.kupa === 1 ? " Şampiyon çerçevesi de açıldı!" : ""));
         $("tekrar").textContent = "Yeni kupaya başla"; MOD = kupaMod(0);
       } else if (d > r) {
         $("sonbaslik").textContent = TURLAR[m][0] + " geçildi!";
@@ -819,6 +834,7 @@ function modSonuc(d) {
       MOD = { ...MOD, tohum: yeniTohum() };
     }
   }
+  if (MOD.tip === "yilbasi") yilbasiSonuc(d, ek);
   if (MOD.tip === "canli") canliSonuc(d, ek);
   if (ek.length) $("kazanc").textContent += " " + ek.join(" ");
 }
@@ -894,6 +910,7 @@ if (window.Capacitor?.isNativePlatform?.()) {
     if (acik) $({ ayarlar: "ayarKapat", menu: "devam", gunluk: "gunlukKapat" }[acik]).click();
     else if (oyunda()) $("menuAc").click();
     else if (!$("son").hidden) ekran("giris");
+    else if (acikKart !== null) $("acGeri").click();
     else App.exitApp();
   });
 }
@@ -913,8 +930,11 @@ document.addEventListener("visibilitychange", () => {
   if (document.hidden && oyunda() && MOD.tip !== "canli" && $("menu").hidden && $("ayarlar").hidden) $("menuAc").click();
 });
 </script>
+<script src="cerceve.js"></script>
+<script src="yilbasi.js"></script>
 <script src="deste.js"></script>
 <script src="canli.js"></script>
+<script src="basarim.js"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c4e9691e1962427cb09f9bb771d1651b"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
