@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="tr">
+<html lang="tr" data-sorma>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -21,7 +21,7 @@
 <li>Üye olmadan oynayabilirsin. Bu durumda adını, e-postanı ya da telefon numaranı istemeyiz; ilerlemen cihazında kalır.</li>
 <li>Üye olursan hesap numaranı, takma adını, puanlarını ve maç kayıtlarını saklarız. E-postanı ve gerçek adını kaydetmeyiz.</li>
 <li>Uygulamada Google AdMob reklamı vardır. Kişiselleştirilmiş reklam yalnız izin verirsen gösterilir.</li>
-<li>Sitede Google reklam kodu yalnız izin verirsen yüklenir.</li>
+<li>Sitede Google ziyaret ölçümü ve reklam kodu yalnız izin verirsen yüklenir.</li>
 <li>Hesabını oyunun içinden istediğin an silebilirsin.</li>
 </ul></div>
 
@@ -29,7 +29,7 @@
 <p>Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) madde 10 uyarınca, Harf Harf Android ve iPhone uygulamalarının ve harfharf.com.tr sitesinin yapımcısı RKB Media tarafından hazırlanmıştır. İletişim: <b>ebucxdk43@gmail.com</b></p>
 
 <h2>2. Cihazında ne saklanır?</h2>
-<p>Ayarların, altınların, jokerlerin, rozetlerin, rekorların, seçtiğin görünümler, reklam izni seçimin ve son gördüğün sorular cihazında saklanır. Üye değilsen bunlar bize gönderilmez. Uygulamayı kaldırınca ya da site verilerini temizleyince silinir. Android ya da iCloud yedekleme ayarların bu kayıtların kopyasını tutabilir.</p>
+<p>Ayarların, altınların, jokerlerin, rozetlerin, rekorların, seçtiğin görünümler, reklam ve ölçüm izni seçimin ve son gördüğün sorular cihazında saklanır. Üye değilsen bunlar bize gönderilmez. Uygulamayı kaldırınca ya da site verilerini temizleyince silinir. Android ya da iCloud yedekleme ayarların bu kayıtların kopyasını tutabilir.</p>
 
 <h2>3. Hangi verini, neden işliyoruz?</h2>
 <div class="tablo"><table>
@@ -48,23 +48,27 @@
 <h2 id="reklam">4. Reklamlar</h2>
 <p><b>Uygulamada (Google AdMob):</b> Google; reklam kimliği, IP adresi (yaklaşık konum bundan çıkarılabilir), cihaz bilgisi, reklam etkileşimi ve tanılama verilerini reklam göstermek, ölçmek ve sahte tıklamayı önlemek için işler (meşru menfaat, md. 5/2-f). Kişiselleştirilmiş reklam yalnız açık rızanla gösterilir (md. 5/1). İzin vermezsen kişiselleştirilmemiş reklam çıkar. Kararını Ayarlar &gt; "Gizlilik, reklam izni ve hatırlatma" bölümünden değiştirebilirsin.</p>
 <p><b>iPhone'da takip izni:</b> Kararını Apple'ın kendi izin penceresinde verirsin. İzin verirsen Google, Apple'ın reklam kimliğini (IDFA) ve cihaz bilgilerini reklamları ilgi alanına göre seçmek ve ölçmek için kullanabilir; bu, bilgilerin başka şirketlerin uygulama ve sitelerinden gelen verilerle eşleştirilmesini de içerebilir. İzin vermezsen reklam kimliğin uygulamaya verilmez ve oyun aynen çalışır. Kararını iPhone'un Ayarlar &gt; Gizlilik ve Güvenlik &gt; Takip bölümünden değiştirebilirsin.</p>
-<p><b>Sitede (Google AdSense):</b> Google'ın reklam kodu yalnız "İzin ver" dersen yüklenir (açık rıza, md. 5/1). O zaman Google ve iş ortakları çerez kullanabilir; IP adresi, tarayıcı ve cihaz bilgini reklam göstermek, ölçmek ve ilgi alanına göre seçmek için işleyebilir. İzin vermezsen site aynen çalışır.</p>
+<p><b>Sitede (Google AdSense):</b> Google'ın reklam kodu yalnız reklama izin verirsen yüklenir (açık rıza, md. 5/1). O zaman Google ve iş ortakları çerez kullanabilir; IP adresi, tarayıcı ve cihaz bilgini reklam göstermek, ölçmek ve ilgi alanına göre seçmek için işleyebilir. İzin vermezsen site aynen çalışır.</p>
+
+<h2 id="izinler">Sitede ziyaret ölçümü ve izinlerin</h2>
+<p><b>Ziyaret ölçümü (Google Analytics):</b> Yalnız harfharf.com.tr sitesinde ve yalnız izin verirsen çalışır (açık rıza, md. 5/1). Mobil uygulamada bu ölçüm yoktur. İzin verirsen Google; açtığın sayfaları, siteye nereden geldiğini, sayfadaki kaydırma ve tıklamaları, tarayıcı ve cihaz türünü, IP adresinden çıkarılan yaklaşık konumu ve sana verilen rastgele bir çerez numarasını işler. Bunu yalnız siteyi kaç kişinin kullandığını ve hangi sayfaların işe yaradığını görmek için kullanırız. Çerezler (_ga ile başlar) en çok 2 yıl kalır.</p>
+<p>Ölçüm ve reklam izinleri birbirinden ayrıdır; birine izin verip diğerine vermeyebilirsin.</p>
 <p id="izinDurum"></p>
-<p><button type="button" class="izinDugme" id="izinDegistir">Sitedeki reklam iznini değiştir</button></p>
-<p>İznini geri aldığında reklam kodu artık yüklenmez. Daha önce bırakılan çerezleri tarayıcı ayarlarından silebilirsin. Ayrıntılar: <a href="https://policies.google.com/technologies/partner-sites?hl=tr">Google, iş ortaklarının sitelerindeki bilgileri nasıl kullanır</a>.</p>
+<p><button type="button" class="izinDugme" id="izinDegistir">Sitedeki izinlerimi değiştir</button></p>
+<p>İznini geri aldığında Google kodu artık yüklenmez ve ölçüm çerezleri silinir. Reklam çerezlerini tarayıcı ayarlarından silebilirsin. Ayrıntılar: <a href="https://policies.google.com/technologies/partner-sites?hl=tr">Google, iş ortaklarının sitelerindeki bilgileri nasıl kullanır</a>.</p>
 
 <h2>5. Verilerin kime aktarılır, nerede işlenir?</h2>
 <ul>
 <li><b>Cloudflare:</b> Üyelik, puan ve maç kayıtlarımız Cloudflare'in sunucularında tutulur.</li>
 <li><b>GitHub:</b> Site sayfaları GitHub'ın sunucularından gelir.</li>
-<li><b>Google ve Apple:</b> Giriş yapma, uygulama içi satın alma, reklam ve görüş formu için. Ayrıntılar: <a href="https://policies.google.com/privacy?hl=tr">Google Gizlilik Politikası</a>, <a href="https://www.apple.com/legal/privacy/data/tr/sign-in-with-apple/">Apple ile Giriş Yap ve Gizlilik</a>.</li>
+<li><b>Google ve Apple:</b> Giriş yapma, uygulama içi satın alma, reklam, sitede ziyaret ölçümü ve görüş formu için. Ayrıntılar: <a href="https://policies.google.com/privacy?hl=tr">Google Gizlilik Politikası</a>, <a href="https://www.apple.com/legal/privacy/data/tr/sign-in-with-apple/">Apple ile Giriş Yap ve Gizlilik</a>.</li>
 </ul>
 <p>Bu şirketlerin sunucuları Türkiye dışında olabilir. Yurt dışına aktarım KVKK madde 9 kapsamındadır. Yasal zorunluluk olursa yetkili kamu kurumlarına bilgi verilebilir. Verilerini satmayız.</p>
 <p><b>Yazı tipi:</b> Sitede yazı tipi kendi sayfamızdan yüklenir. Uygulamanın eski sürümlerinde Google Fonts'tan yüklenir ve IP adresin Google'a iletilir; uygulamayı güncel tutmanı öneririz.</p>
 
 <h2>6. Ne kadar saklarız, nasıl silinir?</h2>
 <p>Üyelik kayıtların hesabını silene kadar saklanır. Dereceli Mod kartındaki Hesabım bölümünden "Hesabımı sil" dediğinde hesap numaran, takma adın, kayıt tarihin, oturumların, puanların, kupaların ve varsa Apple'ın teknik anahtarı hemen silinir. Eski maç kayıtlarında senin yerine yalnız "silindi" yazar.</p>
-<p>Satın alma kayıtları mağazaların ve yasaların öngördüğü süre boyunca saklanır. Bize yazdıkların, talebin sonuçlanana kadar ve olası bir uyuşmazlık için gereken süre boyunca tutulur; daha önce silinmesini isteyebilirsin. Reklam verileri Google'ın kendi saklama sürelerine tabidir.</p>
+<p>Satın alma kayıtları mağazaların ve yasaların öngördüğü süre boyunca saklanır. Bize yazdıkların, talebin sonuçlanana kadar ve olası bir uyuşmazlık için gereken süre boyunca tutulur; daha önce silinmesini isteyebilirsin. Reklam ve ziyaret ölçümü verileri Google'ın kendi saklama sürelerine tabidir.</p>
 
 <h2>7. Bildirim ve paylaşma</h2>
 <p>Hatırlatma bildirimini telefonun kendisi oluşturur, bize bilgi gelmez. Skorun yalnız sen paylaş düğmesine basıp bir uygulama seçtiğinde gönderilir.</p>
