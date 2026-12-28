@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Harfble - Kelime Bulmaca</title>
+<meta name="description" content="Yan yana harfleri birleştir, Türkçe kelimeler kur. Ücretsiz kelime bulmaca oyunu.">
+<meta property="og:title" content="Harfble - Kelime Bulmaca">
+<meta property="og:description" content="Yan yana harfleri birleştir, Türkçe kelimeler kur, büyülü haritada ilerle.">
+<meta property="og:image" content="https://harfharf.com.tr/img/harfble/simge.webp">
+<link rel="icon" href="img/harfble/simge.webp">
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#1a0f33 url(img/harfble/arka.webp) center/cover;color:#fff;font-family:"Segoe UI",system-ui,sans-serif;text-align:center}
+main{width:min(420px,100%);box-sizing:border-box;padding:28px 20px}
+.logo{width:100%;margin-top:22px;filter:drop-shadow(0 8px 12px #0009)}.simge{width:128px;border-radius:29px;box-shadow:0 6px 18px #000a}
+p{font-size:18px;line-height:1.45;margin:18px 0;text-shadow:0 1px 4px #000}
+.dugme,.yakinda{display:grid;place-items:center;box-sizing:border-box;aspect-ratio:700/200;margin:12px 0;padding:0 60px;background:url(img/harfble/plaka.webp) center/100% 100%;color:#3a1d0b;font-weight:800;font-size:19px;text-decoration:none;text-shadow:0 1px 0 #fff5d299}
+small a{color:#ffe2a0}
+</style>
+</head>
+<body>
+<main>
+  <img class="simge" src="img/harfble/simge.webp" alt="">
+  <img class="logo" src="img/harfble/logo.webp" alt="Harfble">
+  <p>Yan yana harfleri birleştir, Türkçe kelimeler kur, büyülü haritada ilerle. Ücretsiz.</p>
+  <div id="magaza"><p class="yakinda">Çok yakında App Store ve Google Play'de</p></div>
+  <small><a href="harfble-gizlilik.html">Gizlilik ve KVKK</a></small>
+</main>
+<script>
+// Oyun mağazada açılınca adresini yaz: telefon kendi mağazasına gider, bilgisayarda düğmeler görünür.
+const MAGAZA = {
+  ios: "",     // https://apps.apple.com/tr/app/id6852890415
+  android: "", // https://play.google.com/store/apps/details?id=com.rkbmedia.harfble
+};
+const ua = navigator.userAgent, telefon = /android/i.test(ua) ? "android" : /iphone|ipad|ipod/i.test(ua) || (/Mac/.test(ua) && navigator.maxTouchPoints > 1) ? "ios" : "";
+const dugme = (k, ad) => MAGAZA[k] ? `<a class="dugme" href="${MAGAZA[k]}">${ad}</a>` : "";
+const hepsi = dugme("ios", "App Store'dan indir") + dugme("android", "Google Play'den indir");
+if (hepsi) document.getElementById("magaza").innerHTML = hepsi;
+if (MAGAZA[telefon]) location.replace(MAGAZA[telefon]);
+</script>
+</body>
+</html>
