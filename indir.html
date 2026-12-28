@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harf Harf'i indir</title>
+<meta name="description" content="Harf Harf iPhone'da ve Android'de ücretsiz. A'dan Z'ye 28 harf, 28 soru, 3 dakika.">
+<link rel="canonical" href="https://harfharf.com.tr/indir">
+<meta property="og:title" content="Harf Harf: A'dan Z'ye Bilgi">
+<meta property="og:description" content="iPhone'da ve Android'de ücretsiz. 28 harf, 28 soru, 3 dakika. Z'ye kadar gelebilir misin?">
+<meta property="og:image" content="https://harfharf.com.tr/ikon-512.png">
+<meta property="og:url" content="https://harfharf.com.tr/indir">
+<meta property="og:type" content="website">
+<link rel="icon" href="ikon-192.png">
+<meta name="theme-color" content="#131a2b">
+<script>
+// telefona göre doğru mağazaya götürür; geri dönülürse ya da bilgisayarda düğmeler görünür
+(function () {
+  var IOS = "https://apps.apple.com/tr/app/id6847595589";
+  var ANDROID = "https://play.google.com/store/apps/details?id=com.rkbmedia.harfharf";
+  var u = navigator.userAgent;
+  var hedef = /android/i.test(u) ? ANDROID : /iphone|ipad|ipod/i.test(u) || (/macintosh/i.test(u) && navigator.maxTouchPoints > 1) ? IOS : "";
+  if (!hedef) return;
+  try {
+    if (sessionStorage.getItem("indir")) return;
+    sessionStorage.setItem("indir", "1");
+  } catch (e) {}
+  location.href = hedef;
+})();
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:#131a2b;color:#f4f1ec;font:500 17px/1.5 system-ui,sans-serif;text-align:center}
+main{width:100%;max-width:380px}
+.logo{width:240px;max-width:80%;height:auto}
+.maskot{width:170px;height:auto;margin:14px 0 6px}
+h1{font-size:25px;line-height:1.25;margin-bottom:8px}
+p{color:#b6c0d8;margin-bottom:22px}
+a{display:flex;align-items:center;justify-content:center;min-height:58px;margin-bottom:12px;border-radius:18px;background:#ff8a4c;color:#17151f;font-weight:700;font-size:18px;text-decoration:none}
+a.sade{background:none;color:#f4f1ec;min-height:44px;font-size:16px;text-decoration:underline}
+a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="img/logo.webp" alt="Harf Harf">
+  <br><img class="maskot" src="img/maskot-mutlu.webp" alt="">
+  <h1>Z'ye kadar gelebilir misin?</h1>
+  <p>28 harf, 28 soru, 3 dakika. Ücretsiz.</p>
+  <a href="https://apps.apple.com/tr/app/id6847595589">iPhone için indir</a>
+  <a href="https://play.google.com/store/apps/details?id=com.rkbmedia.harfharf">Android için indir</a>
+  <a class="sade" href="https://harfharf.com.tr/">İndirmeden sitede oyna</a>
+</main>
+</body>
+</html>
