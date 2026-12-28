@@ -99,7 +99,7 @@ const cekme = b => Math.min(250, b.offsetTop + 20); // kart desteden ne kadar yÃ
 
 async function kartCek(i) {
   if (mesgul || acikKart !== null) return;
-  scrollTo(0, 0); mesgul = true; acikKart = i; $("deste").classList.add("cekili"); ses("tikla"); titret(12);
+  scrollTo(0, 0); mesgul = true; acikKart = i; $("deste").classList.add("cekili"); ses("kart"); titret(12);
   const k = KARTLAR[i], b = kartlar[i], nesne = b.querySelector(".knesne"), E = $("giris").getBoundingClientRect(), yuk = cekme(b);
   kartlar.forEach((d, j) => { if (j > i) oynat(d, [{ transform: d.style.transform || "none" }, { transform: "translateY(26px)" }], { duration: 260 }); });
   await oynat(b, [{ transform: b.style.transform || "none" }, { transform: "translateY(" + -yuk + "px) rotate(-2.5deg)" }], { duration: 280, easing: "cubic-bezier(.3,.7,.3,1.15)" }).finished.catch(() => {});
@@ -142,7 +142,7 @@ async function kartBirak() {
   if (mesgul || acikKart === null) return;
   if (acikKart === "gunluk") { ses("tikla"); mesgul = true; await gunlukPerde(true); desteSifirla(); $("gunlukGir").focus({ preventScroll: true }); return; }
   const b = kartlar[acikKart], yuk = cekme(b), E = $("giris").clientHeight;
-  ses("tikla"); desteSifirla(); mesgul = true; $("deste").classList.add("cekili"); b.style.zIndex = 30;
+  ses("kart"); desteSifirla(); mesgul = true; $("deste").classList.add("cekili"); b.style.zIndex = 30;
   await oynat(b, [{ transform: "translateY(" + -b.offsetTop + "px)", height: E + "px" }, { transform: "translateY(" + -yuk + "px)", height: b.offsetHeight + "px" }], { duration: 240 }).finished.catch(() => {});
   if (!mesgul) return;
   b.style.zIndex = "";

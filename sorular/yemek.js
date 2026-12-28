@@ -35,7 +35,7 @@ D|Dikey şişte pişirilip ince kesilen et yemeği?|Döner|Domates|Dürüm|Dolma
 D|İçi doldurulan sebzelerle yapılan yemeğin genel adı?|Dolma|Dereotu|Döner|Dondurma
 D|Kahramanmaraş'ın dövme usulüyle ünlü soğuk tatlısı?|Dondurma|Döner|Dolma|Domates
 D|Malzemenin lavaşa sarılmasıyla yapılan yiyecek?|Dürüm|Dolma|Dereotu|Domates
-D|Salçanın en çok yapıldığı kırmızı sebze?|Domates|Dürüm|Dereotu|Döner
+D|Salçanın en çok yapıldığı kırmızı ürün?|Domates|Dürüm|Dereotu|Döner
 D|Turşu ve cacığa koku veren ince yapraklı ot?|Dereotu|Dolma|Dürüm|Domates
 E|Hamurun küçük kesilip kurutulduğu ev makarnası?|Erişte|Erik|Ekmek|Elma
 E|Un, su ve mayayla fırında pişirilen temel yiyecek?|Ekmek|Erik|Enginar|Elma

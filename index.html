@@ -99,6 +99,11 @@ h1.ad{font-size:15px;margin:0}
 .perde{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:16px;background:#0a0e1aaa;backdrop-filter:blur(6px)}
 .kutu{width:min(100%,380px);max-height:calc(100vh - 32px);overflow:auto;padding:22px 18px 18px;border-radius:28px;background:var(--zemin);border:1px solid var(--cizgi);box-shadow:0 20px 40px #0008;text-align:center;animation:gir .18s ease-out}
 .kutu h2{font-size:21px;margin-bottom:6px}
+/* pencere üstü: başlık + çarpı kaydırırken yerinde kalır */
+.pUst{display:flex;flex-wrap:wrap;align-items:center;gap:10px;position:sticky;top:-22px;z-index:3;margin:-22px -18px 8px;padding:14px 12px 10px 20px;text-align:left;background:var(--zemin);background:color-mix(in oklab,var(--zemin) 88%,#fff);box-shadow:0 8px 12px -10px #0009}
+.kutu .pUst h2{flex:1;min-width:0;margin:0;font-size:22px}
+.carpi{width:44px;height:44px;flex:none;display:grid;place-items:center;padding:0;border:2px solid var(--soluk);border:2px solid color-mix(in oklab,var(--yazi) 38%,var(--yuzey));border-radius:14px;background:var(--yuzey);color:var(--yazi);box-shadow:inset 0 1px 0 #ffffff40,0 3px 7px -3px #0007}
+.carpi:active{transform:translateY(1px)}.carpi svg{width:19px;height:19px}
 .not{font-size:12px;margin:12px 0 0}
 .satir{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 4px;border-bottom:1px solid var(--cizgi);text-align:left;font-weight:600}
 .satir input[type=range]{width:50%;accent-color:var(--vurgu)}
@@ -271,7 +276,7 @@ body[data-kat="genel"]::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg
 
 <div class="perde" id="ayarlar" hidden>
   <div class="kutu" role="dialog" aria-modal="true" aria-labelledby="ayarBaslik">
-    <h2 id="ayarBaslik">Ayarlar</h2>
+    <div class="pUst"><h2 id="ayarBaslik">Ayarlar</h2><button class="carpi" id="ayarKapat" aria-label="Kapat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
     <label class="satir"><span>Açık tema</span><input type="checkbox" id="aTema" class="anahtar"></label>
     <label class="satir"><span>Ses efektleri</span><input type="checkbox" id="aSes" class="anahtar"></label>
     <label class="satir"><span>Ses seviyesi</span><input type="range" id="aSeviye" min="0" max="100" step="5"></label>
@@ -286,22 +291,20 @@ body[data-kat="genel"]::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg
     <button class="ana ikincil kucuk" id="gecmisSil">Sorulan soru geçmişini sıfırla</button>
     <a class="ana ikincil kucuk" href="https://docs.google.com/forms/d/e/1FAIpQLSfW93w-iFR8BrzqcI-aM5j7tDmZzhJOBqOMice9qg1foQpmQQ/viewform" target="_blank" rel="noopener">Görüş bildir</a>
     <button class="ana ikincil kucuk" id="indirAc">Android uygulamasını dene</button>
-    <button class="ana" id="ayarKapat">Tamam</button>
     <nav class="ayarBag" aria-label="Site sayfaları"><a href="nasil-oynanir.html">Nasıl oynanır</a><a href="hakkinda.html">Hakkında</a><a href="iletisim.html">İletişim</a><a href="gizlilik.html">Gizlilik</a></nav>
   </div>
 </div>
 
 <div class="perde" id="gunluk" hidden>
   <div class="kutu" role="dialog" aria-modal="true" aria-labelledby="gunlukBaslik">
-    <h2 id="gunlukBaslik"></h2>
+    <div class="pUst"><h2 id="gunlukBaslik"></h2><button class="carpi" id="gunlukKapat" aria-label="Kapat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
     <div id="pencere"></div>
-    <button class="ana ikincil" id="gunlukKapat">Kapat</button>
   </div>
 </div>
 
 <div class="perde" id="indir" hidden>
   <div class="kutu" role="dialog" aria-modal="true" aria-labelledby="indirBaslik">
-    <h2 id="indirBaslik">Android uygulaması</h2>
+    <div class="pUst"><h2 id="indirBaslik">Android uygulaması</h2><button class="carpi" id="indirKapat" aria-label="Kapat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
     <p class="not">Harf Harf Android uygulaması şu an kapalı testte. Denemek için Instagram'dan bize mesaj at, sana katılım bağlantısını gönderelim.</p>
     <div class="adimlar">
       <ol>
@@ -311,7 +314,6 @@ body[data-kat="genel"]::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg
       </ol>
     </div>
     <a class="ana" href="https://ig.me/m/sorununhayati" target="_blank" rel="noopener">Instagram'dan TEST yaz</a>
-    <button class="ana ikincil" id="indirKapat">Kapat</button>
   </div>
 </div>
 <script>
@@ -394,6 +396,9 @@ function KONU(ad, metin) {
 <script src="sorular/codex-turlar19.js"></script>
 <script src="sorular/codex-ek3.js"></script>
 <script src="sorular/ek-25aralik.js"></script>
+<script src="sorular/ek-28aralik.js"></script>
+<script src="sorular/ek-27aralik-2.js"></script>
+<script src="sorular/ek-27aralik.js"></script>
 <script>
 const OYUN_ADI = "Harf Harf"; // geçici ad, yalnız buradan değiştir
 // ---- ayarlar (bu cihazda saklanır) ----
@@ -404,33 +409,42 @@ const ayarKaydet = () => { try { localStorage.setItem(AYAR_KEY, JSON.stringify(A
 let toplamSure = AYAR.sure;
 
 // ---- sesler: dosya yok, tarayıcı kendisi üretir ----
-let sesCtx;
-function ses(tur) {
-  if (!AYAR.ses || AYAR.seviye <= 0) return;
+// Sesler: ses/*.mp3 (sayı: o sesin düzeyi). Tıklama, aynı dokunuşta başka ses çalıyorsa çalmaz.
+const SESLER = { tikla: .6, kart: .7, dogru: .7, yanlis: .8, pas: .6, altin: .7, tik: .45, bitti: .8 };
+const sesTampon = {}, sesHam = {}, sesIniyor = {};
+// dosyalar açılışta iner (inmeyen sonraki dokunuşta yeniden denenir), telefon sesi ilk dokunuşta açar
+function sesIndir() {
+  for (const ad in SESLER) if (!sesTampon[ad] && !sesHam[ad] && !sesIniyor[ad]) {
+    sesIniyor[ad] = 1;
+    fetch("ses/" + ad + ".mp3").then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(b => { sesHam[ad] = b; if (sesCtx) sesHazirla(); }).catch(() => {}).finally(() => { delete sesIniyor[ad]; });
+  }
+}
+let sesCtx, sonSes = 0, sonSesAd = "";
+function sesHazirla() {
+  if (!AYAR.ses) return;
   try {
     sesCtx = sesCtx || new (window.AudioContext || window.webkitAudioContext)();
-    if (sesCtx.state === "suspended") sesCtx.resume();
-    const notalar = {
-      dogru: [[659, 0, .3], [988, .08, .45]],
-      yanlis: [[165, 0, .14], [131, .1, .26]],
-      pas: [[520, 0, .08]],
-      tik: [[1400, 0, .035]],
-      bitti: [[523, 0, .12], [659, .12, .12], [784, .24, .12], [1047, .36, .3]],
-      tikla: [[1400, 0, .03]]
-    }[tur] || [];
-    const t0 = sesCtx.currentTime, hacim = AYAR.seviye / 100 * .25;
-    for (const [frek, bas, sure] of notalar) {
-      const o = sesCtx.createOscillator(), g = sesCtx.createGain();
-      o.type = tur === "dogru" || tur === "bitti" ? "sine" : "triangle";
-      o.frequency.value = frek;
-      g.gain.setValueAtTime(0, t0 + bas);
-      g.gain.linearRampToValueAtTime(hacim, t0 + bas + .01);
-      g.gain.exponentialRampToValueAtTime(.0001, t0 + bas + sure);
-      o.connect(g).connect(sesCtx.destination);
-      o.start(t0 + bas); o.stop(t0 + bas + sure + .02);
-    }
+    sesIndir();
+    for (const ad in sesHam) { const b = sesHam[ad]; delete sesHam[ad]; new Promise((r, x) => sesCtx.decodeAudioData(b, r, x)).then(t => { sesTampon[ad] = t; }).catch(() => {}); }
+    if (sesCtx.state !== "running") sesCtx.resume().catch(() => {});
   } catch (e) {}
 }
+function ses(tur) {
+  if (!AYAR.ses || AYAR.seviye <= 0 || !sesTampon[tur] || document.hidden || sesCtx.state !== "running" || tur === sonSesAd && performance.now() - sonSes < 50) return;
+  try {
+    const k = sesCtx.createBufferSource(), g = sesCtx.createGain();
+    k.buffer = sesTampon[tur]; g.gain.value = AYAR.seviye / 100 * SESLER[tur];
+    k.connect(g).connect(sesCtx.destination); k.start();
+    sonSes = performance.now(); sonSesAd = tur;
+  } catch (e) {}
+}
+sesIndir();
+// reklamdan, telefondan ya da başka uygulamadan dönünce ses geri gelir
+document.addEventListener("visibilitychange", () => { if (!document.hidden && sesCtx) sesHazirla(); });
+for (const o of ["pointerdown", "pointerup", "click", "keydown"]) document.addEventListener(o, sesHazirla, true);
+document.addEventListener("click", e => {
+  if (e.target.closest?.("button") && performance.now() - sonSes > 60) setTimeout(() => { if (performance.now() - sonSes > 60) ses("tikla"); }, 0);
+}, true);
 const titret = desen => { if (AYAR.titresim && navigator.vibrate) try { navigator.vibrate(desen); } catch (e) {} };
 
 // ---- altın ve rozetler (bu cihazda saklanır) ----
@@ -445,6 +459,7 @@ const JOKER_GORUNUM = {
 };
 const jokerCiz = (b, alt) => { const [ad, ikon] = JOKER_GORUNUM[b.dataset.j]; b.innerHTML = ikon + ad + "<span>" + alt + "</span>"; };
 function altinYaz(ek = 0) {
+  if (ek > 1) setTimeout(() => ses("altin"), sonSesAd === "bitti" && performance.now() - sonSes < 1500 ? 1300 : 250);
   CUZDAN.altin += ek;
   try { localStorage.setItem(CUZDAN_KEY, JSON.stringify(CUZDAN)); } catch (e) {}
   document.querySelectorAll(".altin").forEach(e => { e.innerHTML = PARA + CUZDAN.altin; e.classList.remove("don"); if (ek > 0) { e.offsetWidth; e.classList.add("don"); } });
@@ -688,7 +703,7 @@ setTimeout(() => $("yukle").classList.add("bitti"), 850);
 
 // ---- menü ve ayarlar ----
 let oncekiOdak;
-function ac(id) { oncekiOdak = document.activeElement; $(id).hidden = false; $(id).querySelector("button,input")?.focus({ preventScroll: true }); const k = $(id).querySelector(".kutu"); if (k) k.scrollTop = 0; } // uzun pencere baştan açılsın
+function ac(id) { oncekiOdak = document.activeElement; $(id).hidden = false; ($(id).querySelector("button:not(.carpi),input") || $(id).querySelector("button"))?.focus({ preventScroll: true }); const k = $(id).querySelector(".kutu"); if (k) k.scrollTop = 0; } // uzun pencere baştan açılsın
 function kapat(id) { if ($(id).hidden) return; $(id).hidden = true; oncekiOdak?.focus?.(); }
 const oyunda = () => !$("oyun").hidden;
 
@@ -839,8 +854,8 @@ function modSonuc(d) {
   if (ek.length) $("kazanc").textContent += " " + ek.join(" ");
 }
 function paylasMetni() {
-  if (MOD.kod) return OYUN_ADI + " meydan okuması: 28'de " + say("dogru") + " yaptım. Kodu Meydan oku bölümüne yaz: " + MOD.kod;
-  return OYUN_ADI + " (" + konu + "): 28'de " + say("dogru") + " yaptım. Sen kaç yaparsın?";
+  if (MOD.kod) return OYUN_ADI + " meydan okuması: 28'de " + say("dogru") + " yaptım. Kodu Meydan oku bölümüne yaz: " + MOD.kod + "\nhttps://harfharf.com.tr";
+  return OYUN_ADI + " (" + konu + "): 28'de " + say("dogru") + " yaptım. Sen kaç yaparsın?\nhttps://harfharf.com.tr";
 }
 
 const rakipMod = seviye => ({ tip: "rakip", seviye, tohum: yeniTohum(), cevaplar: Array.from({ length: 28 }, () => Math.random() < RAKIP[seviye].oran) });
