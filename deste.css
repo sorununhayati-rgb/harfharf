@@ -202,6 +202,10 @@ body.renkli #son p{color:inherit}
 @media(max-height:720px){#soru.cer{--k:33px;padding-left:22px;padding-right:22px}}
 .cer::after{content:"";position:absolute;inset:calc(var(--k)*-.3);border:var(--k) solid transparent;border-image:var(--cer) 160/var(--k) stretch;pointer-events:none}
 .cer>small{z-index:1}
+.kartli,.cOrnek.kartli,#soru.kartli{color:var(--kartY);background:var(--kart) center/100% 100% no-repeat}
+.cSekme{display:flex;gap:6px;margin:10px 0 0;padding:4px;border-radius:50px;background:var(--yuzey2)}
+.cSekme button{flex:1;min-height:40px;border:0;border-radius:50px;font:inherit;font-weight:700;font-size:14px;color:var(--yazi);background:none}
+.cSekme .secili{color:#fff;background:linear-gradient(178deg,#f5682a,#c93a06)}
 .cOrnek{position:relative;display:grid;place-items:center;min-height:84px;margin:28px 10px 20px;padding:20px 26px 14px;border-radius:26px;font-weight:700;font-size:16px;text-align:center;color:var(--tasY);background:var(--tas);box-shadow:0 12px 20px -10px #0008}
 .cOrnek small{position:absolute;top:-12px;left:50%;transform:translateX(-50%);padding:4px 12px;border-radius:50px;white-space:nowrap;font-size:11px;font-weight:900;color:#fff;background:linear-gradient(178deg,#f5682a,#c93a06)}
 .cListe{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
@@ -210,6 +214,7 @@ body.renkli #son p{color:inherit}
 .cSec small{display:flex;align-items:center;gap:3px;font-size:12px;font-weight:600;color:inherit;opacity:.85}
 .cSec .para{width:14px;height:14px}
 .cMini{display:block;width:54px;height:37px;margin:2px 0 4px;border-radius:9px;background:var(--tas)}
+.cMini.kartli{background:var(--kart) center/100% 100% no-repeat}
 .cMini.cer{--k:17px;border-radius:4px}
 .vs:has(.cer){align-items:stretch}.vs:has(.cer) i{align-self:center}
 .vs b.cer{--k:32px;padding:20px 4px 16px;margin:8px 6px;border-radius:7px;font-size:14px;color:var(--tasY);background:var(--tas)}
